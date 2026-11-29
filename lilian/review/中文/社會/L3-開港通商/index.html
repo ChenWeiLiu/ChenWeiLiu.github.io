@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../site.css">
+<title>開港通商</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  body {
+    font-family: var(--font-sans), "PingFang TC", "Noto Sans TC", sans-serif;
+    color: var(--foreground);
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  button:focus { outline: none; }
+  .wrap { padding: 2px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tabs button {
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--card-foreground);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 650;
+    padding: 8px 2px;
+  }
+  .tabs button.on {
+    border-color: var(--chart-1);
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  .hint {
+    margin: 0 0 10px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+  }
+  .card, .choice, .slot, .chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--card-foreground);
+    border-radius: 12px;
+  }
+  .card {
+    width: 100%;
+    text-align: left;
+    padding: 14px 14px 12px;
+    margin: 0 0 8px;
+    min-height: 92px;
+  }
+  .card .tag, .ey {
+    display: block;
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .card strong, .choice b, .slot b { font-size: 18px; font-weight: 700; }
+  .card .sub { display: block; margin-top: 6px; font-size: 16px; }
+  .row { display: flex; flex-direction: column; gap: 8px; }
+  .choice {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .choice small { display: block; color: var(--muted-foreground); font-size: 14px; margin-top: 2px; }
+  .choice.pick { border-color: var(--chart-1); }
+  .choice.good, .slot.good { border-color: var(--success); }
+  .choice.bad { border-color: var(--destructive); }
+  .choice:disabled { cursor: default; }
+  .slot {
+    min-height: 52px;
+    padding: 8px 12px;
+    margin: 0 0 6px;
+  }
+  .slot .n {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    color: var(--chart-1);
+    font-size: 14px;
+    margin-right: 6px;
+  }
+  .msg {
+    min-height: 24px;
+    margin: 8px 0 0;
+    font-size: 16px;
+  }
+  .msg.good { color: var(--success); }
+  .msg.bad { color: var(--destructive); }
+  .next {
+    margin-top: 10px;
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--chart-2);
+    background: var(--muted);
+    color: var(--foreground);
+    font-size: 16px;
+    font-weight: 650;
+  }
+  .score { margin: 0 0 8px; font-size: 15px; color: var(--muted-foreground); }
+  .year {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<p class="crumb"><a href="../index.html">回社會</a></p>
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button type="button" data-mode="kou" role="tab">口訣</button>
+    <button type="button" data-mode="match" role="tab">配對</button>
+    <button type="button" data-mode="time" role="tab">時間</button>
+    <button type="button" data-mode="quiz" role="tab">小考</button>
+  </div>
+  <div id="panel"></div>
+</div>
+<script>
+(function () {
+  var panel = document.getElementById("panel");
+  var mode = "kou";
+
+  var cards = [
+    { tag: "口訣 1 · 四個港", front: "北雞淡、南安狗", back: "北：雞籠（今基隆）、淡水。南：安平（今臺南）、打狗（今高雄）。淡水當時也叫滬尾。" },
+    { tag: "口訣 2 · 出口", front: "茶腦走淡水，糖走安平、打狗", back: "茶和樟腦產在北部，從淡水出。糖產在南部，從安平、打狗出。" },
+    { tag: "口訣 3 · 兩個人", front: "日本來找沈葆楨，法國來找劉銘傳", back: "1874 日本打牡丹社，沈葆楨來，修砲臺、建恆春城。1884 法國打基隆、淡水，劉銘傳來。1885 臺灣建省，他當第一任巡撫。" },
+    { tag: "口訣 4 · 更早的三港", front: "一府二鹿三艋舺", back: "開港前跟中國做生意：府城、鹿港、艋舺。鹿港不在後來開的四港裡。" }
+  ];
+
+  var sets = [
+    {
+      name: "第 1 組 · 港口",
+      pairs: [
+        ["茶、樟腦", "從淡水出口"],
+        ["糖", "從安平、打狗出口"],
+        ["一府二鹿三艋舺", "開港前，跟中國做生意"],
+        ["雞籠、淡水、安平、打狗", "1860 年代開的四港"]
+      ]
+    },
+    {
+      name: "第 2 組 · 人物",
+      pairs: [
+        ["沈葆楨", "1874 年後來臺，修砲臺、建恆春城"],
+        ["劉銘傳", "1885 年建省，當第一任巡撫"],
+        ["馬偕", "北部淡水：拔牙、辦學"],
+        ["馬雅各", "南部：第一座西式醫館"]
+      ]
+    }
+  ];
+
+  var events = [
+    { y: "1860", t: "四個港開門做生意" },
+    { y: "1874", t: "日本打牡丹社，沈葆楨來" },
+    { y: "1884", t: "法國打基隆、淡水" },
+    { y: "1885", t: "臺灣建省，劉銘傳當巡撫" }
+  ];
+
+  var quiz = [
+    { q: "學校補充寫，開港是哪一年？", options: ["1858 年", "1860 年", "1874 年"], answer: 1, why: "學校補充寫咸豐十年（1860 年）。課本時間軸標的是 1858 年。考卷常寫「1860 年代」。" },
+    { q: "哪些國家逼清帝國開放港口？", options: ["英國、荷蘭", "英國、法國", "英國、美國"], answer: 1, why: "英法聯軍之後，英國和法國逼清帝國開放。" },
+    { q: "哪一個不是 1860 年代開放的港口？", options: ["雞籠", "鹿港", "打狗"], answer: 1, why: "四港是雞籠、淡水、安平、打狗。鹿港在更早的「一府二鹿三艋舺」裡。" },
+    { q: "茶和樟腦從哪裡出口？", options: ["淡水", "安平", "鹿港"], answer: 0, why: "茶和樟腦產在北部，從淡水出口。" },
+    { q: "糖從哪裡出口？", options: ["淡水", "安平、打狗", "雞籠"], answer: 1, why: "糖產在南部，從安平、打狗出口。" },
+    { q: "大稻埕為什麼變熱鬧？", options: ["這裡大量種茶", "茶和樟腦送到這裡集散", "法國在這裡建省"], answer: 1, why: "大稻埕在今天的臺北市大同區，靠近淡水。茶不是種在大稻埕。經濟重心從南邊移到北邊。" },
+    { q: "1874 年，誰出兵攻打牡丹社？", options: ["法國", "日本", "英國"], answer: 1, why: "日本出兵後，沈葆楨來臺，修砲臺、建恆春城。" },
+    { q: "1885 年，劉銘傳做了什麼？", options: ["攻打牡丹社", "臺灣建省，當第一任巡撫", "開放四個港口"], answer: 1, why: "1884 年法國攻打基隆和淡水，劉銘傳來臺。1885 年建省。他修了基隆到新竹的鐵路，也架了電報。" },
+    { q: "在北部淡水傳教、辦學的是誰？", options: ["馬雅各", "馬偕", "斯文豪"], answer: 1, why: "馬偕在淡水拔牙傳教，辦理學堂大書院和淡水女學堂。馬雅各在南部開全臺第一座西式醫館。斯文豪調查動物。" }
+  ];
+
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+  function setTabs() {
+    var buttons = document.querySelectorAll(".tabs button");
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-mode") === mode;
+      buttons[i].className = on ? "on" : "";
+      buttons[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  function renderKou() {
+    clear(panel);
+    panel.appendChild(el("p", "hint", "點卡片翻面。四句都說得出來，再去配對。"));
+    cards.forEach(function (c, i) {
+      var b = el("button", "card");
+      b.type = "button";
+      b.setAttribute("aria-expanded", "false");
+      var tag = el("span", "tag", c.tag);
+      var strong = el("strong", null, c.front);
+      var sub = el("span", "sub", "點一下看意思");
+      b.appendChild(tag);
+      b.appendChild(strong);
+      b.appendChild(sub);
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") === "true";
+        b.setAttribute("aria-expanded", open ? "false" : "true");
+        strong.textContent = open ? c.front : c.back;
+        sub.textContent = open ? "點一下看意思" : "再點一次收起";
+      });
+      panel.appendChild(b);
+    });
+  }
+
+  var setIndex = 0;
+  function renderMatch() {
+    clear(panel);
+    var set = sets[setIndex];
+    var pairs = set.pairs.map(function (p, i) { return { id: i, left: p[0], right: p[1] }; });
+    var left = shuffle(pairs);
+    var right = shuffle(pairs);
+    var picked = null;
+    var done = {};
+    panel.appendChild(el("p", "hint", set.name + " · 先點左邊，再點右邊配得上的。"));
+    var status = el("p", "score", "完成 0／" + pairs.length);
+    panel.appendChild(status);
+    var msg = el("p", "msg", "");
+    var leftBox = el("div", "row");
+    var rightBox = el("div", "row");
+    panel.appendChild(el("p", "ey", "名詞"));
+    panel.appendChild(leftBox);
+    panel.appendChild(el("p", "ey", "說明"));
+    panel.appendChild(rightBox);
+    panel.appendChild(msg);
+
+    function paint() {
+      var n = Object.keys(done).length;
+      status.textContent = "完成 " + n + "／" + pairs.length;
+      clear(leftBox); clear(rightBox);
+      left.forEach(function (item) {
+        var b = el("button", "choice", item.left);
+        b.type = "button";
+        if (done[item.id]) { b.className = "choice good"; b.disabled = true; }
+        else if (picked && picked.side === "l" && picked.id === item.id) b.className = "choice pick";
+        b.addEventListener("click", function () { choose("l", item.id, b); });
+        leftBox.appendChild(b);
+      });
+      right.forEach(function (item) {
+        var b = el("button", "choice", item.right);
+        b.type = "button";
+        if (done[item.id]) { b.className = "choice good"; b.disabled = true; }
+        else if (picked && picked.side === "r" && picked.id === item.id) b.className = "choice pick";
+        b.addEventListener("click", function () { choose("r", item.id, b); });
+        rightBox.appendChild(b);
+      });
+      if (n === pairs.length && !panel.querySelector(".next")) {
+        msg.className = "msg good";
+        msg.textContent = "這一組都會了。";
+        var btn = el("button", "next", setIndex === 0 ? "換人物那一組" : "再練港口");
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          setIndex = setIndex === 0 ? 1 : 0;
+          renderMatch();
+        });
+        panel.appendChild(btn);
+      }
+    }
+    function choose(side, id) {
+      if (done[id]) return;
+      if (!picked) { picked = { side: side, id: id }; msg.textContent = ""; msg.className = "msg"; paint(); return; }
+      if (picked.side === side) { picked = { side: side, id: id }; paint(); return; }
+      if (picked.id === id) {
+        done[id] = true;
+        picked = null;
+        msg.className = "msg good";
+        msg.textContent = "對了。";
+      } else {
+        picked = null;
+        msg.className = "msg bad";
+        msg.textContent = "這兩個不是一組，再試一次。";
+      }
+      paint();
+    }
+    paint();
+  }
+
+  function renderTime() {
+    clear(panel);
+    panel.appendChild(el("p", "hint", "由早到晚，點下一個。點錯會跳開。"));
+    var step = 0;
+    var order = shuffle(events.map(function (e, i) { return i; }));
+    var slots = el("div");
+    var choices = el("div", "row");
+    var msg = el("p", "msg", "先點最早的一件。");
+    panel.appendChild(slots);
+    panel.appendChild(choices);
+    panel.appendChild(msg);
+    function drawSlots() {
+      clear(slots);
+      events.forEach(function (e, i) {
+        var s = el("div", "slot");
+        var n = el("span", "n", String(i + 1));
+        s.appendChild(n);
+        if (i < step) {
+          s.className = "slot good";
+          s.appendChild(el("b", null, e.y + "  " + e.t));
+        } else {
+          s.appendChild(document.createTextNode("？"));
+        }
+        slots.appendChild(s);
+      });
+    }
+    function drawChoices() {
+      clear(choices);
+      if (step >= events.length) {
+        msg.className = "msg good";
+        msg.textContent = "順序對了。課本時間軸把開港寫成 1858 年，學校補充寫 1860 年。";
+        var btn = el("button", "next", "再排一次");
+        btn.type = "button";
+        btn.addEventListener("click", renderTime);
+        panel.appendChild(btn);
+        return;
+      }
+      order.forEach(function (idx) {
+        if (idx < step) return;
+        var e = events[idx];
+        var b = el("button", "choice");
+        b.type = "button";
+        b.appendChild(el("b", null, e.y));
+        b.appendChild(el("small", null, e.t));
+        b.addEventListener("click", function () {
+          if (idx === step) {
+            step += 1;
+            msg.className = "msg good";
+            msg.textContent = "對，接著下一件。";
+            drawSlots();
+            drawChoices();
+          } else {
+            b.className = "choice bad";
+            msg.className = "msg bad";
+            msg.textContent = "還沒到。先找 " + events[step].y + "。";
+            setTimeout(function () {
+              if (b.className === "choice bad") b.className = "choice";
+            }, 450);
+          }
+        });
+        choices.appendChild(b);
+      });
+    }
+    drawSlots();
+    drawChoices();
+  }
+
+  function renderQuiz() {
+    clear(panel);
+    var i = 0;
+    var correct = 0;
+    var locked = false;
+    var qEl = el("p", "hint");
+    var score = el("p", "score");
+    var box = el("div", "row");
+    var why = el("p", "msg");
+    panel.appendChild(score);
+    panel.appendChild(qEl);
+    panel.appendChild(box);
+    panel.appendChild(why);
+    function ask() {
+      locked = false;
+      var item = quiz[i];
+      score.textContent = "第 " + (i + 1) + "／" + quiz.length + " 題 · 答對 " + correct;
+      qEl.textContent = item.q;
+      why.textContent = "";
+      why.className = "msg";
+      clear(box);
+      var again = panel.querySelector(".next");
+      if (again) again.remove();
+      item.options.forEach(function (text, idx) {
+        var b = el("button", "choice", text);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (locked) return;
+          locked = true;
+          var buttons = box.querySelectorAll("button");
+          for (var k = 0; k < buttons.length; k++) buttons[k].disabled = true;
+          if (idx === item.answer) {
+            correct += 1;
+            b.className = "choice good";
+            why.className = "msg good";
+            why.textContent = "對了。" + item.why;
+          } else {
+            b.className = "choice bad";
+            buttons[item.answer].className = "choice good";
+            why.className = "msg";
+            why.textContent = item.why;
+          }
+          score.textContent = "第 " + (i + 1) + "／" + quiz.length + " 題 · 答對 " + correct;
+          var btn = el("button", "next", i === quiz.length - 1 ? "看結果" : "下一題");
+          btn.type = "button";
+          btn.addEventListener("click", function () {
+            if (i === quiz.length - 1) finish();
+            else { i += 1; ask(); }
+          });
+          panel.appendChild(btn);
+        });
+        box.appendChild(b);
+      });
+    }
+    function finish() {
+      clear(panel);
+      panel.appendChild(el("p", "hint", "答對 " + correct + "／" + quiz.length));
+      var note = correct >= 7 ? "可以上考場了。年份記得兩種寫法。" : "錯的那幾題，回口訣再翻一次。";
+      panel.appendChild(el("p", "msg good", note));
+      panel.appendChild(el("p", "hint", "學校補充：1860 年。課本時間軸：1858 年。考卷常寫 1860 年代。"));
+      var retry = el("button", "next", "再考一次");
+      retry.type = "button";
+      retry.addEventListener("click", renderQuiz);
+      panel.appendChild(retry);
+      if (window.openbotPage && window.openbotPage.sendMessage) {
+        var send = el("button", "next", "把分數留在訊息框");
+        send.type = "button";
+        send.style.marginTop = "8px";
+        send.addEventListener("click", function () {
+          window.openbotPage.sendMessage("開港通商小考 " + correct + "/" + quiz.length);
+        });
+        panel.appendChild(send);
+      }
+    }
+    ask();
+  }
+
+  var renderers = { kou: renderKou, match: renderMatch, time: renderTime, quiz: renderQuiz };
+  document.querySelector(".tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    mode = b.getAttribute("data-mode");
+    setTabs();
+    renderers[mode]();
+  });
+  setTabs();
+  renderKou();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* Theme tokens the first lesson already uses, plus the site shell. */
+:root {
+  --font-sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --foreground: #1c1917;
+  --card-foreground: #1c1917;
+  --muted-foreground: #57534e;
+  --border: #d6d3d1;
+  --card: #ffffff;
+  --muted: #f5f5f4;
+  --chart-1: #0f766e;
+  --chart-2: #1d4ed8;
+  --success: #047857;
+  --destructive: #b91c1c;
+  --page: #f6f3ee;
+}
+html, body {
+  background: var(--page) !important;
+}
+body {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.shell {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+.kicker {
+  margin: 0 0 4px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+h1 {
+  margin: 0 0 18px;
+  font-size: 28px;
+  line-height: 1.25;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+a.big {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  min-height: 64px;
+  padding: 16px 18px;
+  font-size: 22px;
+  font-weight: 700;
+}
+a.big small {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+a.home-choice {
+  min-height: 92px;
+  font-size: 32px;
+  border-radius: 16px;
+}
+a.big:focus {
+  outline: 3px solid var(--chart-1);
+  outline-offset: 2px;
+}
+.crumb {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+body > .crumb {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 12px 12px 0;
+}
+.crumb a {
+  color: var(--chart-2);
+  font-weight: 650;
+  text-decoration: none;
+}
+.empty {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--muted-foreground);
+}
