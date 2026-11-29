@@ -33,8 +33,15 @@ body {
   padding: 28px 18px 64px;
 }
 body.home .shell {
-  max-width: 920px;
-  padding-top: 9vh;
+  width: 100%;
+  max-width: 1080px;
+  padding: clamp(36px, 8vh, 96px) 24px;
+}
+body.home {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
 }
 .kicker {
   margin: 0 0 6px;
@@ -94,6 +101,88 @@ a.door.en {
 a.door:focus {
   outline: 3px solid var(--chart-1);
   outline-offset: 3px;
+}
+body.home .home-intro {
+  margin-bottom: 30px;
+  text-align: center;
+}
+body.home .kicker {
+  margin: 0 0 12px;
+  color: var(--chart-2);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+body.home h1 {
+  margin-bottom: 10px;
+  font-size: clamp(64px, 9vw, 82px);
+  line-height: 1.08;
+}
+body.home .lead {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 26px);
+  line-height: 1.45;
+}
+body.home .doors { gap: 20px; }
+body.home a.door {
+  position: relative;
+  justify-content: center;
+  min-height: 330px;
+  padding: 40px;
+  border-radius: 32px;
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.10);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+body.home a.door:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(28, 25, 23, 0.16);
+}
+body.home a.door .door-caption {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body.home a.door strong {
+  margin-top: 16px;
+  font-size: clamp(64px, 8vw, 82px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+body.home a.door .door-arrow {
+  position: absolute;
+  right: 32px;
+  bottom: 20px;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: none;
+  transition: transform 180ms ease;
+}
+body.home a.door:hover .door-arrow { transform: translateX(6px); }
+body.home a.door.zh .door-caption,
+body.home a.door.zh .door-arrow { color: #d6c6aa; }
+body.home a.door.en {
+  background: linear-gradient(145deg, #fffdf8, #f4ecdf);
+}
+body.home a.door:focus-visible {
+  outline: 4px solid var(--chart-1);
+  outline-offset: 5px;
+}
+@media (max-width: 759px) {
+  body.home .shell { padding: 36px 18px 48px; }
+  body.home .home-intro { margin-bottom: 24px; }
+  body.home a.door {
+    min-height: 210px;
+    padding: 24px;
+    border-radius: 24px;
+  }
+  body.home a.door strong { margin-top: 10px; }
+  body.home a.door .door-arrow { right: 22px; bottom: 16px; font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.home a.door, body.home a.door .door-arrow { transition: none; }
+  body.home a.door:hover { transform: none; }
 }
 .grid {
   display: grid;

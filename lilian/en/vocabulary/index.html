@@ -4,66 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vocabulary</title>
-<link rel="stylesheet" href="../../review/site.css">
+<style>
+    * { box-sizing: border-box; }
+    body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 32px 16px;
+        color: #1e293b;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .container {
+        width: min(860px, 100%);
+        margin: 0 auto;
+        padding: 36px;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+    }
+    .back { color: #5364bd; font-weight: 700; text-decoration: none; }
+    h1 { margin: 16px 0 6px; color: #667eea; text-align: center; font-size: clamp(30px, 7vw, 38px); }
+    .subtitle { margin: 0 0 30px; color: #718096; text-align: center; font-size: 17px; }
+    .category-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 28px 4px 12px;
+        color: #2d3748;
+        font-size: 20px;
+        font-weight: 800;
+    }
+    .badge-count, .tag {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #edf2f7;
+        color: #4a5568;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .item {
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        border-left: 6px solid var(--accent, #667eea);
+        border-radius: 14px;
+        background: #f8fafc;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102, 126, 234, .16); }
+    .item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 68px;
+        padding: 13px 18px;
+    }
+    .item-main { min-width: 0; color: #1e293b; text-decoration: none; }
+    .item-title { display: block; color: var(--accent, #667eea); font-weight: 750; line-height: 1.4; }
+    .item-note { display: block; margin-top: 4px; color: #64748b; font-size: 13px; line-height: 1.4; }
+    .actions { display: flex; flex: none; align-items: center; gap: 8px; }
+    .button {
+        display: inline-flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        border-radius: 9px;
+        background: #eef2ff;
+        color: #4f46a5;
+        font-size: 13px;
+        font-weight: 750;
+        text-decoration: none;
+    }
+    .button:hover, .button:focus-visible { background: #e0e7ff; outline: 2px solid #667eea; outline-offset: 2px; }
+    .button.write { background: #0284c7; color: white; }
+    .button.write:hover, .button.write:focus-visible { background: #0369a1; }
+    @media (max-width: 560px) {
+        body { padding: 12px 8px; }
+        .container { padding: 22px 14px; border-radius: 18px; }
+        .item-row { align-items: flex-start; flex-direction: column; gap: 10px; padding: 14px; }
+        .actions { width: 100%; }
+        .button { flex: 1; }
+        .badge-count { margin-left: auto; }
+    }
+</style>
 </head>
 <body>
-<main class="shell">
-<p class="crumb"><a href="../index.html">English</a></p>
-<h1>Vocabulary</h1>
-<section class="unit">
-<h2>Grade 5</h2>
-<article class="item"><h3>September 18, 2026</h3><div class="actions"><a href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-18.html">Open</a></div></article>
-<article class="item"><h3>September 11, 2026</h3><div class="actions"><a href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-11.html">Open</a></div></article>
-<article class="item"><h3>September 4, 2026</h3><div class="actions"><a href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-04.html">Open</a></div></article>
-</section>
-<section class="unit">
-<h2>Grade 4</h2>
-<article class="item"><h3>Spelling Bee</h3><div class="actions"><a href="../../G4_Spelling_Bee/index.html">Open</a></div></article>
-<article class="item"><h3>Spelling Bee by word</h3><div class="actions"><a href="../../G4_Spelling_Bee_for_word/index.html">Open</a></div></article>
-<article class="item"><h3>Second term, June 18, 2026</h3><div class="actions"><a href="../../G4%20sem2/2026-06-18.html">Open</a></div></article>
-<article class="item"><h3>First term</h3><div class="actions"><a href="../../g4%20sem1/">Open</a></div></article>
-<article class="item"><h3>Words to review</h3><div class="actions"><a href="../../review-of-incorrect-words.html">Open</a></div></article>
-</section>
-<section class="unit">
-<h2>Practice</h2>
-<article class="item"><h3>Handwriting</h3><p>Write on the lines. Check the letter shape. Print a page.</p><div class="actions"><a class="pen" href="../../../English/Handwriting_Practice.html">Open</a></div></article>
-<article class="item"><h3>Learning Hub</h3><p>Stars and words to practice again.</p><div class="actions"><a href="../../../English/index.html">Open</a></div></article>
-</section>
-<div id="more" hidden>
-<section class="unit"><h2>More word lists</h2><div id="more-list"></div></section>
-</div>
+<main class="container">
+    <a class="back" href="../index.html">← English</a>
+    <h1>📚 Vocabulary</h1>
+    <p class="subtitle">Choose a word list to practice.</p>
+
+    <h2 class="category-title">🌋 Eruption <span class="badge-count">3 lists</span></h2>
+    <ul class="list">
+        <li class="item" style="--accent:#f97316"><div class="item-row"><a class="item-main" href="../../5.1%20M3%20L4%20Eruption%20Spelling%20List%201.html"><span class="item-title">Eruption — Spelling List 1</span><span class="item-note">Vocabulary practice · Week 1</span></a><div class="actions"><a class="button" href="../../5.1%20M3%20L4%20Eruption%20Spelling%20List%201.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_eruption_1&amp;student=Lilian">Handwriting</a></div></div></li>
+        <li class="item" style="--accent:#f97316"><div class="item-row"><a class="item-main" href="../../5.1%20M3%20L4%20Eruption%20Spelling%20List%202.html"><span class="item-title">Eruption — Spelling List 2</span><span class="item-note">Vocabulary practice · Week 2</span></a><div class="actions"><a class="button" href="../../5.1%20M3%20L4%20Eruption%20Spelling%20List%202.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_eruption_2&amp;student=Lilian">Handwriting</a></div></div></li>
+        <li class="item" style="--accent:#f97316"><div class="item-row"><a class="item-main" href="../../5.1%20M3%20L4%20Eruption%20Spelling%20List%203.html"><span class="item-title">Eruption — Spelling List 3</span><span class="item-note">Vocabulary practice · Week 3</span></a><div class="actions"><a class="button" href="../../5.1%20M3%20L4%20Eruption%20Spelling%20List%203.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_eruption_3&amp;student=Lilian">Handwriting</a></div></div></li>
+    </ul>
+
+    <h2 class="category-title">🌸 The Miracle of Spring <span class="badge-count">3 lists</span></h2>
+    <ul class="list">
+        <li class="item" style="--accent:#db2777"><div class="item-row"><a class="item-main" href="../../5.1%20M2%20L3%20Miracle%20of%20Spring%20Spelling%20List%201.html"><span class="item-title">The Miracle of Spring — Spelling List 1</span><span class="item-note">Vocabulary practice · Week 1</span></a><div class="actions"><a class="button" href="../../5.1%20M2%20L3%20Miracle%20of%20Spring%20Spelling%20List%201.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_miracle_1&amp;student=Lilian">Handwriting</a></div></div></li>
+        <li class="item" style="--accent:#db2777"><div class="item-row"><a class="item-main" href="../../5.1%20M2%20L3%20Miracle%20of%20Spring%20Spelling%20List%202.html"><span class="item-title">The Miracle of Spring — Spelling List 2</span><span class="item-note">Vocabulary practice · Week 2</span></a><div class="actions"><a class="button" href="../../5.1%20M2%20L3%20Miracle%20of%20Spring%20Spelling%20List%202.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_miracle_2&amp;student=Lilian">Handwriting</a></div></div></li>
+        <li class="item" style="--accent:#db2777"><div class="item-row"><a class="item-main" href="../../5.1%20M2%20L3%20Miracle%20of%20Spring%20Spelling%20List%203.html"><span class="item-title">The Miracle of Spring — Spelling List 3</span><span class="item-note">Vocabulary practice · Week 3</span></a><div class="actions"><a class="button" href="../../5.1%20M2%20L3%20Miracle%20of%20Spring%20Spelling%20List%203.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_miracle_3&amp;student=Lilian">Handwriting</a></div></div></li>
+    </ul>
+
+    <h2 class="category-title">🚀 Captain Arsenio <span class="badge-count">3 lists</span></h2>
+    <ul class="list">
+        <li class="item" style="--accent:#0ea5e9"><div class="item-row"><a class="item-main" href="../../G5%E6%9C%9F%E4%B8%AD/5.1%20M1%20L2%20Captain%20Arsenio%20Spelling%20List%201.html"><span class="item-title">Captain Arsenio — Spelling List 1</span><span class="item-note">Vocabulary practice · Week 1</span></a><div class="actions"><a class="button" href="../../G5%E6%9C%9F%E4%B8%AD/5.1%20M1%20L2%20Captain%20Arsenio%20Spelling%20List%201.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_arsenio_1&amp;student=Lilian">Handwriting</a></div></div></li>
+        <li class="item" style="--accent:#0ea5e9"><div class="item-row"><a class="item-main" href="../../G5%E6%9C%9F%E4%B8%AD/5.1%20M1%20L2%20Captain%20Arsenio%20Spelling%20List%202.html"><span class="item-title">Captain Arsenio — Spelling List 2</span><span class="item-note">Vocabulary practice · Week 2</span></a><div class="actions"><a class="button" href="../../G5%E6%9C%9F%E4%B8%AD/5.1%20M1%20L2%20Captain%20Arsenio%20Spelling%20List%202.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_arsenio_2&amp;student=Lilian">Handwriting</a></div></div></li>
+        <li class="item" style="--accent:#0ea5e9"><div class="item-row"><a class="item-main" href="../../G5%E6%9C%9F%E4%B8%AD/5.1%20M1%20L2%20Captain%20Arsenio%20Spelling%20List%203.html"><span class="item-title">Captain Arsenio — Spelling List 3</span><span class="item-note">Vocabulary practice · Week 3</span></a><div class="actions"><a class="button" href="../../G5%E6%9C%9F%E4%B8%AD/5.1%20M1%20L2%20Captain%20Arsenio%20Spelling%20List%203.html">Listen</a><a class="button write" href="../../../English/Handwriting_Practice.html?unit=g5_arsenio_3&amp;student=Lilian">Handwriting</a></div></div></li>
+    </ul>
+
+    <h2 class="category-title">📅 Recent Word Lists</h2>
+    <ul class="list">
+        <li class="item" style="--accent:#667eea"><div class="item-row"><a class="item-main" href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-18.html"><span class="item-title">September 18, 2026</span><span class="item-note">Word list</span></a><a class="button" href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-18.html">Open</a></div></li>
+        <li class="item" style="--accent:#667eea"><div class="item-row"><a class="item-main" href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-11.html"><span class="item-title">September 11, 2026</span><span class="item-note">Word list</span></a><a class="button" href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-11.html">Open</a></div></li>
+        <li class="item" style="--accent:#667eea"><div class="item-row"><a class="item-main" href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-04.html"><span class="item-title">September 4, 2026</span><span class="item-note">Word list</span></a><a class="button" href="../../G5%E6%9C%9F%E4%B8%AD/2026-09-04.html">Open</a></div></li>
+    </ul>
+    <section id="more" hidden>
+        <h2 class="category-title">📚 More Word Lists</h2>
+        <ul class="list" id="more-list"></ul>
+    </section>
+
+    <h2 class="category-title">📂 More Vocabulary</h2>
+    <ul class="list">
+        <li class="item" style="--accent:#ff9f43"><div class="item-row"><a class="item-main" href="../../G4_Spelling_Bee/index.html"><span class="item-title">Spelling Bee</span><span class="item-note">Grade 4 word practice</span></a><a class="button" href="../../G4_Spelling_Bee/index.html">Open</a></div></li>
+        <li class="item" style="--accent:#2ecc71"><div class="item-row"><a class="item-main" href="../../G4_Spelling_Bee_for_word/index.html"><span class="item-title">Spelling Bee by Word</span><span class="item-note">Practice one word at a time</span></a><a class="button" href="../../G4_Spelling_Bee_for_word/index.html">Open</a></div></li>
+        <li class="item" style="--accent:#3b82f6"><div class="item-row"><a class="item-main" href="../../G4%20sem2/2026-06-18.html"><span class="item-title">June 18, 2026</span><span class="item-note">Word list</span></a><a class="button" href="../../G4%20sem2/2026-06-18.html">Open</a></div></li>
+        <li class="item" style="--accent:#3b82f6"><div class="item-row"><a class="item-main" href="../../g4%20sem1/"><span class="item-title">Earlier Word Lists</span><span class="item-note">Grade 4 vocabulary</span></a><a class="button" href="../../g4%20sem1/">Open</a></div></li>
+        <li class="item" style="--accent:#e74c3c"><div class="item-row"><a class="item-main" href="../../review-of-incorrect-words.html"><span class="item-title">Words to Review</span><span class="item-note">Review missed words</span></a><a class="button" href="../../review-of-incorrect-words.html">Open</a></div></li>
+    </ul>
+
+    <h2 class="category-title">✍️ Practice</h2>
+    <ul class="list">
+        <li class="item" style="--accent:#0284c7"><div class="item-row"><a class="item-main" href="../../../English/Handwriting_Practice.html"><span class="item-title">Handwriting</span><span class="item-note">Write on the lines, check letter shapes, and print a page.</span></a><a class="button write" href="../../../English/Handwriting_Practice.html">Open</a></div></li>
+        <li class="item" style="--accent:#3f6212"><div class="item-row"><a class="item-main" href="../../../English/index.html"><span class="item-title">Learning Hub</span><span class="item-note">Stars and words to practice again.</span></a><a class="button" href="../../../English/index.html">Open</a></div></li>
+    </ul>
+</main>
 <script>
 (function () {
-  fetch("https://api.github.com/repos/ChenWeiLiu/ChenWeiLiu.github.io/contents/lilian")
-    .then(function (r) { return r.ok ? r.json() : []; })
-    .then(function (files) {
-      var dates = files.filter(function (f) {
-        return f.type === "file" && /^\d{4}-\d{2}-\d{2}\.html$/.test(f.name);
-      }).map(function (f) { return f.name.replace(".html", ""); }).sort().reverse();
-      if (!dates.length) return;
-      var box = document.getElementById("more-list");
-      dates.forEach(function (date) {
-        var art = document.createElement("article");
-        art.className = "item";
-        var h = document.createElement("h3");
-        var d = new Date(date + "T00:00:00");
-        h.textContent = d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-        var actions = document.createElement("div");
-        actions.className = "actions";
-        var a = document.createElement("a");
-        a.href = "../../" + date + ".html";
-        a.textContent = "Open";
-        actions.appendChild(a);
-        art.appendChild(h);
-        art.appendChild(actions);
-        box.appendChild(art);
-      });
-      document.getElementById("more").hidden = false;
-    })
-    .catch(function () {});
+    fetch("https://api.github.com/repos/ChenWeiLiu/ChenWeiLiu.github.io/contents/lilian")
+        .then(function (response) { return response.ok ? response.json() : []; })
+        .then(function (files) {
+            var dates = files.filter(function (file) {
+                return file.type === "file" && /^\d{4}-\d{2}-\d{2}\.html$/.test(file.name);
+            }).map(function (file) { return file.name.replace(".html", ""); }).sort().reverse();
+            if (!dates.length) return;
+            var list = document.getElementById("more-list");
+            dates.forEach(function (date) {
+                var item = document.createElement("li");
+                item.className = "item";
+                item.style.setProperty("--accent", "#667eea");
+                var row = document.createElement("div");
+                row.className = "item-row";
+                var link = document.createElement("a");
+                link.className = "item-main";
+                link.href = "../../" + date + ".html";
+                var title = document.createElement("span");
+                title.className = "item-title";
+                title.textContent = new Date(date + "T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+                var note = document.createElement("span");
+                note.className = "item-note";
+                note.textContent = "Word list";
+                link.append(title, note);
+                var open = document.createElement("a");
+                open.className = "button";
+                open.href = link.href;
+                open.textContent = "Open";
+                row.append(link, open);
+                item.appendChild(row);
+                list.appendChild(item);
+            });
+            document.getElementById("more").hidden = false;
+        })
+        .catch(function () {});
 })();
 </script>
-
-</main>
 </body>
 </html>
