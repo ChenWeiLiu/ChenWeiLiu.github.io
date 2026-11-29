@@ -14,7 +14,7 @@
   --destructive: #9f1239;
   --page: #f4efe6;
 }
-html, body {
+body:not(.home) {
   background:
     radial-gradient(900px 420px at 0% -10%, #efe2cc 0%, transparent 55%),
     radial-gradient(700px 380px at 100% 0%, #e4eee6 0%, transparent 50%),
@@ -34,14 +34,22 @@ body {
 }
 body.home .shell {
   width: 100%;
-  max-width: 1080px;
-  padding: clamp(36px, 8vh, 96px) 24px;
+  max-width: 920px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 28px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
 }
 body.home {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
   align-items: center;
+  background: #f4f7fb;
+  color: #1e293b;
+  font-size: 20px;
+  line-height: 1.6;
 }
 .kicker {
   margin: 0 0 6px;
@@ -103,82 +111,99 @@ a.door:focus {
   outline-offset: 3px;
 }
 body.home .home-intro {
-  margin-bottom: 30px;
-  text-align: center;
+  margin-bottom: 20px;
+  padding: 34px 36px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+  border-radius: 24px;
+  box-shadow: 0 14px 32px rgba(15, 118, 110, 0.2);
 }
 body.home .kicker {
-  margin: 0 0 12px;
-  color: var(--chart-2);
+  margin: 0 0 6px;
+  color: rgba(255, 255, 255, 0.92);
   font-size: 18px;
-  font-weight: 750;
-  letter-spacing: 0.16em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 body.home h1 {
-  margin-bottom: 10px;
-  font-size: clamp(64px, 9vw, 82px);
-  line-height: 1.08;
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: clamp(56px, 8vw, 72px);
+  line-height: 1.16;
 }
 body.home .lead {
   margin: 0;
+  color: rgba(255, 255, 255, 0.95);
   font-size: clamp(22px, 3vw, 26px);
-  line-height: 1.45;
+  line-height: 1.55;
 }
-body.home .doors { gap: 20px; }
+body.home .doors { gap: 16px; }
 body.home a.door {
   position: relative;
-  justify-content: center;
-  min-height: 330px;
-  padding: 40px;
-  border-radius: 32px;
-  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.10);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  justify-content: space-between;
+  min-height: 230px;
+  padding: 26px;
+  border: 2px solid var(--door-border);
+  border-radius: 20px;
+  background: var(--door-bg);
+  color: var(--door-accent);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 body.home a.door:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(28, 25, 23, 0.16);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
 }
 body.home a.door .door-caption {
-  font-size: 24px;
-  font-weight: 650;
+  color: var(--text-muted, #475569);
+  font-size: 22px;
+  font-weight: 750;
   letter-spacing: 0;
   text-transform: none;
 }
 body.home a.door strong {
-  margin-top: 16px;
-  font-size: clamp(64px, 8vw, 82px);
+  margin-top: 8px;
+  font-size: clamp(56px, 7vw, 68px);
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
 body.home a.door .door-arrow {
   position: absolute;
-  right: 32px;
-  bottom: 20px;
-  font-size: 44px;
-  font-weight: 500;
+  right: 20px;
+  bottom: 18px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 32px;
+  font-weight: 700;
   line-height: 1;
   text-transform: none;
   transition: transform 180ms ease;
 }
 body.home a.door:hover .door-arrow { transform: translateX(6px); }
-body.home a.door.zh .door-caption,
-body.home a.door.zh .door-arrow { color: #d6c6aa; }
-body.home a.door.en {
-  background: linear-gradient(145deg, #fffdf8, #f4ecdf);
-}
+body.home a.door.zh { --door-accent: #0f766e; --door-bg: #f0fdfa; --door-border: #5eead4; }
+body.home a.door.en { --door-accent: #4338ca; --door-bg: #eef2ff; --door-border: #a5b4fc; }
 body.home a.door:focus-visible {
-  outline: 4px solid var(--chart-1);
-  outline-offset: 5px;
+  outline: 4px solid #b45309;
+  outline-offset: 4px;
 }
 @media (max-width: 759px) {
-  body.home .shell { padding: 36px 18px 48px; }
-  body.home .home-intro { margin-bottom: 24px; }
+  body.home .shell { padding: 14px; border-radius: 22px; }
+  body.home .home-intro { margin-bottom: 14px; padding: 28px 20px; border-radius: 18px; }
+  body.home .kicker { font-size: 16px; }
+  body.home h1 { font-size: clamp(48px, 12vw, 62px); }
+  body.home .lead { font-size: 22px; }
   body.home a.door {
-    min-height: 210px;
-    padding: 24px;
-    border-radius: 24px;
+    min-height: 170px;
+    padding: 20px;
+    border-radius: 18px;
   }
-  body.home a.door strong { margin-top: 10px; }
-  body.home a.door .door-arrow { right: 22px; bottom: 16px; font-size: 36px; }
+  body.home a.door .door-caption { font-size: 20px; }
+  body.home a.door strong { font-size: clamp(48px, 12vw, 60px); }
+  body.home a.door .door-arrow { right: 14px; bottom: 14px; width: 42px; height: 42px; font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.home a.door, body.home a.door .door-arrow { transition: none; }
