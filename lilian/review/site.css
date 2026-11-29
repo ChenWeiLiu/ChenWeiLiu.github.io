@@ -261,6 +261,10 @@ body > .crumb {
   border-radius: 18px;
   color: var(--muted-foreground);
 }
+.empty a {
+  color: var(--chart-2);
+  font-weight: 650;
+}
 .unit { margin: 8px 0 26px; }
 .unit h2 {
   margin: 0 0 10px;
