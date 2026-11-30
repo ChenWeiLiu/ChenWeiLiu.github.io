@@ -6,148 +6,1004 @@
 <link rel="stylesheet" href="../../../site.css">
 <title>開港通商</title>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0 !important;
+    width: 100%;
+    background: var(--page);
+    overflow-x: hidden;
+  }
+
   body {
-    font-family: var(--font-sans), "PingFang TC", "Noto Sans TC", sans-serif;
+    font-family: var(--font-sans);
     color: var(--foreground);
-    font-size: 17px;
-    line-height: 1.45;
+    font-size: 18px;
+    line-height: 1.6;
   }
-  button { font-family: inherit; cursor: pointer; }
-  button:focus { outline: none; }
-  .wrap { padding: 2px; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-  .tabs button {
-    flex: 1;
-    min-height: 44px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--card-foreground);
-    border-radius: 10px;
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .social-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Full-bleed gradient hero header */
+  .social-hero {
+    width: 100%;
+    margin: 0;
+    padding: 18px 20px 22px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.18);
+  }
+
+  .social-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .social-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff;
     font-size: 16px;
-    font-weight: 650;
-    padding: 8px 2px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 150ms ease;
   }
+
+  .social-back:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .social-back:focus-visible {
+    outline: 4px solid #fcd34d;
+    outline-offset: 2px;
+  }
+
+  .social-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .lesson-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+
+  .lesson-lead {
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, 0.94);
+    font-size: clamp(16px, 2.2vw, 19px);
+    line-height: 1.5;
+  }
+
+  /* Full-bleed sticky mode tabs */
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tabs button {
+    min-height: 52px;
+    padding: 10px 6px;
+    border: 0;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 17px;
+    font-weight: 800;
+    transition: background 150ms ease, color 150ms ease;
+  }
+
+  .tabs button:last-child {
+    border-right: 0;
+  }
+
+  .tabs button:hover {
+    background: var(--indigo-bg);
+    color: var(--indigo);
+  }
+
   .tabs button.on {
-    border-color: var(--chart-1);
-    background: var(--muted);
-    color: var(--foreground);
+    background: var(--teal);
+    color: #ffffff;
   }
-  .hint {
-    margin: 0 0 10px;
+
+  /* Full-bleed main panel: zero left/right margin */
+  #panel {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Mind Map full-bleed stage */
+  .mm-stage {
+    width: 100%;
+    min-height: calc(100vh - 190px);
+    padding: 0 0 28px;
+    background-color: #f4f7fb;
+    background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .mm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .mm-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mm-tool-btn {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--foreground);
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .mm-tool-btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-bg);
+    color: var(--teal);
+  }
+
+  .mm-tool-btn.active {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #ffffff;
+  }
+
+  .mm-tip {
+    margin: 0;
     color: var(--muted-foreground);
     font-size: 15px;
+    font-weight: 600;
   }
-  .card, .choice, .slot, .chip {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--card-foreground);
-    border-radius: 12px;
+
+  .mm-canvas {
+    position: relative;
+    width: 100%;
+    padding: 20px 0 12px;
   }
+
+  .mm-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .mm-board {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr);
+    align-items: center;
+    gap: 44px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .mm-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .mm-center-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .mm-root {
+    width: 100%;
+    padding: 22px 16px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(15, 118, 110, 0.28);
+    border: 3px solid rgba(255, 255, 255, 0.72);
+  }
+
+  .mm-root-kicker {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+    margin-bottom: 4px;
+  }
+
+  .mm-root strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .mm-root span {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.95;
+  }
+
+  /* Branch layout: left side puts leaves on outer-left and main node near center; right side puts main node near center and leaves on outer-right */
+  .mm-branch {
+    display: grid;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    transition: opacity 180ms ease;
+  }
+
+  .mm-branch.dimmed {
+    opacity: 0.28;
+  }
+
+  .mm-col-left .mm-branch {
+    grid-template-columns: minmax(0, 1.35fr) minmax(175px, 0.78fr);
+  }
+
+  .mm-col-right .mm-branch {
+    grid-template-columns: minmax(175px, 0.78fr) minmax(0, 1.35fr);
+  }
+
+  .mm-branch-head {
+    width: 100%;
+    text-align: left;
+    padding: 15px 16px;
+    border-radius: 16px;
+    border: 2.5px solid var(--b-border);
+    background: var(--b-bg);
+    color: var(--b-color);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .mm-branch-head:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.13);
+  }
+
+  .mm-branch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mm-branch-tag {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+  }
+
+  .mm-toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--b-color);
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .mm-branch-head strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .mm-branch-head small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .mm-leaves {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .mm-branch.collapsed .mm-leaves {
+    display: none;
+  }
+
+  .mm-leaf {
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1.5px solid var(--b-border);
+    border-left: 5px solid var(--b-color);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Flush edge feel on outer leaves */
+  .mm-col-left .mm-leaf {
+    border-left-width: 6px;
+    border-radius: 0 14px 14px 0;
+  }
+
+  .mm-col-right .mm-leaf {
+    border-left-width: 1.5px;
+    border-right: 6px solid var(--b-color);
+    border-radius: 14px 0 0 14px;
+  }
+
+  .mm-leaf b {
+    display: block;
+    color: var(--b-color);
+    font-size: 16px;
+    font-weight: 850;
+    line-height: 1.35;
+  }
+
+  .mm-leaf p {
+    margin: 3px 0 0;
+    color: var(--foreground);
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .mm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .mm-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--b-bg);
+    border: 1px solid var(--b-border);
+    color: var(--b-color);
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  /* Branch tone tokens */
+  .b-teal { --b-color: #0f766e; --b-bg: #f0fdfa; --b-border: #5eead4; }
+  .b-blue { --b-color: #1d4ed8; --b-bg: #eff6ff; --b-border: #93c5fd; }
+  .b-amber { --b-color: #b45309; --b-bg: #fffbeb; --b-border: #fcd34d; }
+  .b-rose { --b-color: #be123c; --b-bg: #fff1f2; --b-border: #fda4af; }
+  .b-purple { --b-color: #6d28d9; --b-bg: #f5f3ff; --b-border: #c4b5fd; }
+
+  /* Full-bleed inner section wrapper for Notes / Kou / Match / Time / Quiz */
+  .mode-body {
+    width: 100%;
+    padding: 18px 0 36px;
+  }
+
+  .hint {
+    margin: 0 0 14px;
+    padding: 12px 18px;
+    background: var(--teal-bg);
+    border-top: 1.5px solid var(--teal-border);
+    border-bottom: 1.5px solid var(--teal-border);
+    color: var(--teal);
+    font-size: 17px;
+    font-weight: 750;
+  }
+
+  .score {
+    margin: 0 0 12px;
+    padding: 0 18px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--indigo);
+  }
+
+  .ey {
+    display: block;
+    margin: 14px 18px 8px;
+    font-size: 15px;
+    font-weight: 850;
+    color: var(--muted-foreground);
+    letter-spacing: 0.04em;
+  }
+
+  /* Notes full-bleed responsive card grid */
+  .sheets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 14px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .sheet {
+    background: #ffffff;
+    border-top: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+    border-left: 6px solid var(--teal);
+    border-right: 1.5px solid var(--border);
+    border-radius: 0;
+    padding: 20px 20px 18px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .sheet .tag {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    font-size: 14px;
+    color: var(--teal);
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .sheet h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--foreground);
+  }
+
+  .sheet p {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .sheet p:last-child {
+    margin-bottom: 0;
+  }
+
+  .years,
+  .ports {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+
+  .years div,
+  .ports div {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .years b,
+  .ports b {
+    display: block;
+    font-size: 21px;
+    color: var(--indigo);
+  }
+
+  .years span,
+  .ports span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* Kou flip cards & interactive choices */
+  .kou-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  .card,
+  .choice,
+  .slot {
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: var(--foreground);
+    border-radius: 0;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
   .card {
     width: 100%;
     text-align: left;
-    padding: 14px 14px 12px;
-    margin: 0 0 8px;
-    min-height: 92px;
+    padding: 20px 22px;
+    min-height: 132px;
+    border-left: 6px solid var(--chart-2);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
   }
-  .card .tag, .ey {
+
+  .card:hover {
+    background: #f8fafc;
+    border-color: #93c5fd;
+  }
+
+  .card[aria-expanded="true"] {
+    background: var(--teal-bg);
+    border-color: var(--teal-border);
+    border-left-color: var(--teal);
+  }
+
+  .card .tag {
     display: block;
-    font-size: 13px;
-    color: var(--muted-foreground);
-    margin-bottom: 4px;
-  }
-  .card strong, .choice b, .slot b { font-size: 18px; font-weight: 700; }
-  .card .sub { display: block; margin-top: 6px; font-size: 16px; }
-  .row { display: flex; flex-direction: column; gap: 8px; }
-  .choice {
-    width: 100%;
-    text-align: left;
-    padding: 12px 14px;
-    min-height: 48px;
-    font-size: 16px;
-  }
-  .choice small { display: block; color: var(--muted-foreground); font-size: 14px; margin-top: 2px; }
-  .choice.pick { border-color: var(--chart-1); }
-  .choice.good, .slot.good { border-color: var(--success); }
-  .choice.bad { border-color: var(--destructive); }
-  .choice:disabled { cursor: default; }
-  .slot {
-    min-height: 52px;
-    padding: 8px 12px;
-    margin: 0 0 6px;
-  }
-  .slot .n {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    color: var(--chart-1);
     font-size: 14px;
-    margin-right: 6px;
+    font-weight: 800;
+    color: var(--chart-2);
+    margin-bottom: 6px;
   }
-  .msg {
-    min-height: 24px;
-    margin: 8px 0 0;
-    font-size: 16px;
+
+  .card strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 850;
+    line-height: 1.4;
   }
-  .msg.good { color: var(--success); }
-  .msg.bad { color: var(--destructive); }
-  .next {
+
+  .card .sub {
+    display: block;
     margin-top: 10px;
-    width: 100%;
-    min-height: 46px;
-    border-radius: 12px;
-    border: 1px solid var(--chart-2);
-    background: var(--muted);
-    color: var(--foreground);
-    font-size: 16px;
-    font-weight: 650;
-  }
-  .score { margin: 0 0 8px; font-size: 15px; color: var(--muted-foreground); }
-  .year {
-    font-family: var(--font-mono), ui-monospace, monospace;
+    color: var(--muted-foreground);
+    font-size: 15px;
     font-weight: 700;
   }
 
-  .lesson-title { margin: 4px 2px 0; font-size: 34px; letter-spacing: -0.03em; line-height: 1.15; }
-  .lesson-lead { margin: 4px 2px 14px; color: var(--muted-foreground); font-size: 15px; }
-  .tabs { flex-wrap: wrap; }
-  .tabs button { flex: 1 1 18%; }
-  .sheet {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px 16px 14px;
-    margin: 0 0 12px;
-    box-shadow: inset 4px 0 0 var(--chart-1);
+  .match-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%;
   }
-  .sheet .tag { display: block; font-size: 13px; color: var(--chart-1); font-weight: 700; margin-bottom: 4px; }
-  .sheet h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; }
-  .sheet p { margin: 0 0 8px; }
-  .sheet p:last-child { margin-bottom: 0; }
-  .years, .ports { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-  .years div, .ports div { background: var(--muted); border-radius: 12px; padding: 10px 12px; }
-  .years b, .ports b { display: block; font-size: 18px; }
-  .years span, .ports span { display: block; margin-top: 2px; color: var(--muted-foreground); font-size: 14px; }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .choice {
+    width: 100%;
+    text-align: left;
+    padding: 15px 18px;
+    min-height: 56px;
+    font-size: 18px;
+    font-weight: 700;
+    border-left: 5px solid #cbd5e1;
+  }
+
+  .choice:hover:not(:disabled) {
+    background: var(--indigo-bg);
+    border-color: var(--indigo-border);
+    border-left-color: var(--indigo);
+  }
+
+  .choice b,
+  .slot b {
+    font-size: 20px;
+    font-weight: 850;
+  }
+
+  .choice small {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .choice.pick {
+    background: var(--indigo-bg);
+    border-color: var(--indigo);
+    border-left-color: var(--indigo);
+    color: var(--indigo);
+  }
+
+  .choice.good,
+  .slot.good {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    border-left-color: var(--success);
+    color: #065f46;
+  }
+
+  .choice.bad {
+    background: var(--destructive-bg);
+    border-color: var(--destructive-border);
+    border-left-color: var(--destructive);
+    color: var(--destructive);
+  }
+
+  .choice:disabled {
+    cursor: default;
+  }
+
+  .slot {
+    min-height: 56px;
+    padding: 12px 18px;
+    margin: 0 0 8px;
+    font-size: 18px;
+    border-left: 5px solid var(--chart-2);
+  }
+
+  .slot .n {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    border-radius: 999px;
+    background: var(--indigo-bg);
+    color: var(--indigo);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .msg {
+    min-height: 28px;
+    margin: 12px 18px 0;
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.55;
+  }
+
+  .msg.good {
+    color: var(--success);
+  }
+
+  .msg.bad {
+    color: var(--destructive);
+  }
+
+  .next {
+    margin-top: 14px;
+    width: 100%;
+    min-height: 54px;
+    border: 0;
+    border-radius: 0;
+    background: var(--chart-2);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 850;
+    transition: background 150ms ease;
+  }
+
+  .next:hover {
+    background: #0369a1;
+  }
+
+  .quiz-q {
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    font-size: 22px;
+    font-weight: 850;
+    color: var(--foreground);
+  }
+
+  /* Responsive: stack mind map cleanly edge-to-edge on tablets & phones */
+  @media (max-width: 959px) {
+    .mm-lines {
+      display: none;
+    }
+
+    .mm-board {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .mm-center-wrap {
+      order: -1;
+    }
+
+    .mm-root {
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      padding: 18px 16px;
+    }
+
+    .mm-col-left .mm-branch,
+    .mm-col-right .mm-branch {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .mm-col-left .mm-branch-head {
+      order: -1;
+    }
+
+    .mm-branch-head {
+      border-radius: 0;
+      border-left: 6px solid var(--b-color);
+      border-right: 0;
+    }
+
+    .mm-col-left .mm-leaf,
+    .mm-col-right .mm-leaf {
+      border-radius: 0;
+      border-left: 6px solid var(--b-color);
+      border-right: 0;
+    }
+
+    .match-cols {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .social-hero {
+      padding: 14px 14px 18px;
+    }
+
+    .tabs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tabs button {
+      min-height: 46px;
+      font-size: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheets-grid,
+    .kou-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social-back,
+    .tabs button,
+    .mm-tool-btn,
+    .mm-branch,
+    .mm-branch-head,
+    .card,
+    .choice,
+    .next {
+      transition: none;
+    }
+
+    .mm-branch-head:hover {
+      transform: none;
+    }
+  }
 </style>
 </head>
 <body>
-<p class="crumb"><a href="../index.html">回社會</a></p>
-<div class="wrap">
-  <h1 class="lesson-title">開港通商</h1>
-  <p class="lesson-lead">先讀講義，再練口訣。</p>
-  <div class="tabs" role="tablist">
-    <button type="button" data-mode="note" role="tab">講義</button>
-    <button type="button" data-mode="kou" role="tab">口訣</button>
-    <button type="button" data-mode="match" role="tab">配對</button>
-    <button type="button" data-mode="time" role="tab">時間</button>
-    <button type="button" data-mode="quiz" role="tab">小考</button>
-  </div>
+<main class="social-page">
+  <header class="social-hero">
+    <div class="social-hero-top">
+      <a class="social-back" href="../index.html">← 回社會</a>
+      <span class="social-badge">中文 · 社會 · 心智圖滿版</span>
+    </div>
+    <h1 class="lesson-title">開港通商</h1>
+    <p class="lesson-lead">先看心智圖掌握脈絡，再讀講義、練口訣、配對、時間和小考。</p>
+  </header>
+
+  <nav class="tabs-bar" aria-label="學習模式">
+    <div class="tabs" role="tablist">
+      <button type="button" data-mode="mindmap" role="tab">心智圖</button>
+      <button type="button" data-mode="note" role="tab">講義</button>
+      <button type="button" data-mode="kou" role="tab">口訣</button>
+      <button type="button" data-mode="match" role="tab">配對</button>
+      <button type="button" data-mode="time" role="tab">時間</button>
+      <button type="button" data-mode="quiz" role="tab">小考</button>
+    </div>
+  </nav>
+
   <div id="panel"></div>
-</div>
+</main>
 <script>
 (function () {
   var panel = document.getElementById("panel");
-  var mode = "note";
+  var mode = "mindmap";
+  var collapsedBranches = {};
+  var activeBranchFilter = "all";
+
+  var mindMapBranches = [
+    {
+      id: "open",
+      side: "left",
+      tone: "b-teal",
+      stroke: "#0f766e",
+      tag: "分支 1 · 背景與年份",
+      title: "被迫開港",
+      summary: "英法聯軍後開門做生意",
+      leaves: [
+        {
+          title: "誰逼清帝國開放？",
+          body: "清帝國統治後一度少了西方往來；英法聯軍之後，英國和法國迫使清帝國開放港口。"
+        },
+        {
+          title: "開港年份（兩種都要記）",
+          body: "講義與課本時間軸寫法不同，考卷常寫「1860 年代」。",
+          pills: ["講義：咸豐十年（1860）", "課本時間軸：1858"]
+        }
+      ]
+    },
+    {
+      id: "ports",
+      side: "left",
+      tone: "b-blue",
+      stroke: "#1d4ed8",
+      tag: "分支 2 · 四港與貿易",
+      title: "北雞淡、南安狗",
+      summary: "經濟重心從南部移向北部",
+      leaves: [
+        {
+          title: "北部兩港：雞籠、淡水（滬尾）",
+          body: "出口茶和樟腦。大稻埕靠近淡水，成為茶和樟腦集散地，臺北慢慢成為經濟中心。",
+          pills: ["雞籠＝今基隆", "滬尾＝今淡水", "出口：茶、樟腦"]
+        },
+        {
+          title: "南部兩港：安平、打狗",
+          body: "南部盛產糖，從安平、打狗出口。",
+          pills: ["安平＝今臺南", "打狗＝今高雄", "出口：糖"]
+        },
+        {
+          title: "辨別更早的三港",
+          body: "「一府二鹿三艋舺」是開港前跟中國做生意的港口，鹿港不在開港四港裡。"
+        }
+      ]
+    },
+    {
+      id: "shen",
+      side: "right",
+      tone: "b-amber",
+      stroke: "#b45309",
+      tag: "分支 3 · 1874 牡丹社事件",
+      title: "日本來 → 沈葆楨",
+      summary: "清帝國開始重視臺灣海防與開墾",
+      leaves: [
+        {
+          title: "事件起因",
+          body: "琉球漁民遇風漂到恆春被牡丹社殺害；1874 年日本出兵登陸恆春，清帝國派沈葆楨來臺處理。"
+        },
+        {
+          title: "海防與行政",
+          body: "修築二鯤鯓砲臺（億載金城，第一座西式砲臺）；南部增設恆春縣，北部增設臺北府。"
+        },
+        {
+          title: "交通與開發",
+          body: "修東西山路、廢除渡臺限制、鼓勵東部開墾，並用機器開採煤礦。"
+        }
+      ]
+    },
+    {
+      id: "liu",
+      side: "right",
+      tone: "b-rose",
+      stroke: "#be123c",
+      tag: "分支 4 · 1884–1885 建省",
+      title: "法國來 → 劉銘傳",
+      summary: "1885 臺灣建省，第一任巡撫",
+      leaves: [
+        {
+          title: "戰事與建省",
+          body: "1884 年法國侵擾澎湖、攻打基隆與淡水，劉銘傳來臺防衛；1885 年臺灣建省，任第一任巡撫。"
+        },
+        {
+          title: "三府一州一廳",
+          body: "臺北府、臺灣府、臺南府、臺東直隸州、澎湖廳。"
+        },
+        {
+          title: "現代化建設",
+          body: "清理土地、修基隆到新竹鐵路與獅球嶺隧道（最早火車隧道）、架設電報線。"
+        }
+      ]
+    },
+    {
+      id: "west",
+      side: "right",
+      tone: "b-purple",
+      stroke: "#6d28d9",
+      tag: "分支 5 · 西方人來臺",
+      title: "貿易、調查、醫療、辦學",
+      summary: "留下影像、生態紀錄與新式醫校",
+      leaves: [
+        {
+          title: "影像與生態調查",
+          body: "約翰湯姆生拍下打狗港與山區影像；斯文豪以外交官身分調查臺灣自然生態。"
+        },
+        {
+          title: "北部：馬偕（淡水）",
+          body: "拔牙傳教，創辦理學堂大書院、淡水女學堂，並建北部第一所西醫院「滬尾偕醫館」。"
+        },
+        {
+          title: "南部：馬雅各、巴克禮",
+          body: "馬雅各開全臺第一座西式醫館（新樓醫院前身）；巴克禮辦臺南神學院並做閩南語聖經。"
+        }
+      ]
+    }
+  ];
 
   var cards = [
     { tag: "口訣 1 · 四個港", front: "北雞淡、南安狗", back: "北：雞籠（今基隆）、淡水。南：安平（今臺南）、打狗（今高雄）。淡水當時也叫滬尾。" },
@@ -204,15 +1060,18 @@
     }
     return a;
   }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
   }
+
   function clear(node) {
     while (node.firstChild) node.removeChild(node.firstChild);
   }
+
   function setTabs() {
     var buttons = document.querySelectorAll(".tabs button");
     for (var i = 0; i < buttons.length; i++) {
@@ -222,6 +1081,189 @@
     }
   }
 
+  function drawMindMapLines() {
+    var canvas = panel.querySelector(".mm-canvas");
+    var svg = panel.querySelector(".mm-lines");
+    var root = panel.querySelector(".mm-root");
+    if (!canvas || !svg || !root) return;
+    if (window.innerWidth < 960) {
+      svg.innerHTML = "";
+      return;
+    }
+    var base = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(canvas.scrollWidth));
+    var h = Math.max(1, Math.round(canvas.scrollHeight));
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+
+    var rBox = root.getBoundingClientRect();
+    var rLeftX = rBox.left - base.left;
+    var rRightX = rBox.right - base.left;
+    var rMidY = rBox.top - base.top + rBox.height / 2;
+
+    var paths = [];
+    mindMapBranches.forEach(function (b) {
+      var branchEl = canvas.querySelector('[data-branch-id="' + b.id + '"]');
+      var headEl = branchEl && branchEl.querySelector(".mm-branch-head");
+      if (!branchEl || !headEl) return;
+      var dim = activeBranchFilter !== "all" && activeBranchFilter !== b.id;
+      var opacity = dim ? "0.22" : "0.88";
+
+      var hBox = headEl.getBoundingClientRect();
+      var hMidY = hBox.top - base.top + hBox.height / 2;
+      var sx = b.side === "left" ? rLeftX : rRightX;
+      var ex = b.side === "left" ? (hBox.right - base.left) : (hBox.left - base.left);
+      var cx = (sx + ex) / 2;
+      paths.push(
+        '<path d="M ' + sx.toFixed(1) + ' ' + rMidY.toFixed(1) +
+        ' C ' + cx.toFixed(1) + ' ' + rMidY.toFixed(1) + ', ' +
+        cx.toFixed(1) + ' ' + hMidY.toFixed(1) + ', ' +
+        ex.toFixed(1) + ' ' + hMidY.toFixed(1) +
+        '" fill="none" stroke="' + b.stroke + '" stroke-width="3.5" stroke-linecap="round" opacity="' + opacity + '" />'
+      );
+
+      if (!collapsedBranches[b.id]) {
+        var leaves = branchEl.querySelectorAll(".mm-leaf");
+        for (var i = 0; i < leaves.length; i++) {
+          var lBox = leaves[i].getBoundingClientRect();
+          var lMidY = lBox.top - base.top + lBox.height / 2;
+          var lsx = b.side === "left" ? (hBox.left - base.left) : (hBox.right - base.left);
+          var lex = b.side === "left" ? (lBox.right - base.left) : (lBox.left - base.left);
+          var lcx = (lsx + lex) / 2;
+          paths.push(
+            '<path d="M ' + lsx.toFixed(1) + ' ' + hMidY.toFixed(1) +
+            ' C ' + lcx.toFixed(1) + ' ' + hMidY.toFixed(1) + ', ' +
+            lcx.toFixed(1) + ' ' + lMidY.toFixed(1) + ', ' +
+            lex.toFixed(1) + ' ' + lMidY.toFixed(1) +
+            '" fill="none" stroke="' + b.stroke + '" stroke-width="2.5" stroke-linecap="round" opacity="' + (dim ? "0.18" : "0.65") + '" />'
+          );
+        }
+      }
+    });
+    svg.innerHTML = paths.join("");
+  }
+
+  function renderMindMap() {
+    clear(panel);
+    var stage = el("section", "mm-stage");
+    var toolbar = el("div", "mm-toolbar");
+
+    var leftTools = el("div", "mm-toolbar-group");
+    var expandAll = el("button", "mm-tool-btn", "全部展開");
+    expandAll.type = "button";
+    expandAll.addEventListener("click", function () {
+      collapsedBranches = {};
+      renderMindMap();
+    });
+    var collapseAll = el("button", "mm-tool-btn", "只看主幹");
+    collapseAll.type = "button";
+    collapseAll.addEventListener("click", function () {
+      mindMapBranches.forEach(function (b) { collapsedBranches[b.id] = true; });
+      renderMindMap();
+    });
+    leftTools.appendChild(expandAll);
+    leftTools.appendChild(collapseAll);
+
+    var filterTools = el("div", "mm-toolbar-group");
+    var allBtn = el("button", "mm-tool-btn" + (activeBranchFilter === "all" ? " active" : ""), "全部主題");
+    allBtn.type = "button";
+    allBtn.addEventListener("click", function () {
+      activeBranchFilter = "all";
+      renderMindMap();
+    });
+    filterTools.appendChild(allBtn);
+    mindMapBranches.forEach(function (b) {
+      var fb = el("button", "mm-tool-btn" + (activeBranchFilter === b.id ? " active" : ""), b.title);
+      fb.type = "button";
+      fb.addEventListener("click", function () {
+        activeBranchFilter = activeBranchFilter === b.id ? "all" : b.id;
+        if (activeBranchFilter === b.id) collapsedBranches[b.id] = false;
+        renderMindMap();
+      });
+      filterTools.appendChild(fb);
+    });
+
+    toolbar.appendChild(leftTools);
+    toolbar.appendChild(filterTools);
+    stage.appendChild(toolbar);
+
+    var canvas = el("div", "mm-canvas");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "mm-lines");
+    svg.setAttribute("aria-hidden", "true");
+    canvas.appendChild(svg);
+
+    var board = el("div", "mm-board");
+    var leftCol = el("div", "mm-col mm-col-left");
+    var centerWrap = el("div", "mm-center-wrap");
+    var rightCol = el("div", "mm-col mm-col-right");
+
+    var root = el("div", "mm-root");
+    root.appendChild(el("span", "mm-root-kicker", "核心主題"));
+    root.appendChild(el("strong", null, "開港通商"));
+    root.appendChild(el("span", null, "講義 1860 · 時間軸 1858"));
+    centerWrap.appendChild(root);
+
+    function buildBranch(b) {
+      var isCollapsed = !!collapsedBranches[b.id];
+      var isDimmed = activeBranchFilter !== "all" && activeBranchFilter !== b.id;
+      var branch = el("div", "mm-branch " + b.tone + (isCollapsed ? " collapsed" : "") + (isDimmed ? " dimmed" : ""));
+      branch.setAttribute("data-branch-id", b.id);
+
+      var head = el("button", "mm-branch-head");
+      head.type = "button";
+      head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+      var top = el("div", "mm-branch-top");
+      top.appendChild(el("span", "mm-branch-tag", b.tag));
+      top.appendChild(el("span", "mm-toggle-chip", isCollapsed ? "+" : "−"));
+      head.appendChild(top);
+      head.appendChild(el("strong", null, b.title));
+      head.appendChild(el("small", null, b.summary));
+      head.addEventListener("click", function () {
+        collapsedBranches[b.id] = !collapsedBranches[b.id];
+        renderMindMap();
+      });
+
+      var leaves = el("div", "mm-leaves");
+      b.leaves.forEach(function (leaf) {
+        var box = el("article", "mm-leaf");
+        box.appendChild(el("b", null, leaf.title));
+        box.appendChild(el("p", null, leaf.body));
+        if (leaf.pills && leaf.pills.length) {
+          var pills = el("div", "mm-pills");
+          leaf.pills.forEach(function (txt) {
+            pills.appendChild(el("span", "mm-pill", txt));
+          });
+          box.appendChild(pills);
+        }
+        leaves.appendChild(box);
+      });
+
+      if (b.side === "left") {
+        branch.appendChild(leaves);
+        branch.appendChild(head);
+      } else {
+        branch.appendChild(head);
+        branch.appendChild(leaves);
+      }
+      return branch;
+    }
+
+    mindMapBranches.forEach(function (b) {
+      if (b.side === "left") leftCol.appendChild(buildBranch(b));
+      else rightCol.appendChild(buildBranch(b));
+    });
+
+    board.appendChild(leftCol);
+    board.appendChild(centerWrap);
+    board.appendChild(rightCol);
+    canvas.appendChild(board);
+    stage.appendChild(canvas);
+    panel.appendChild(stage);
+
+    requestAnimationFrame(drawMindMapLines);
+  }
 
   function sheet(tag, title) {
     var box = el("section", "sheet");
@@ -229,12 +1271,17 @@
     box.appendChild(el("h2", null, title));
     return box;
   }
+
   function para(box, text) {
     box.appendChild(el("p", null, text));
   }
+
   function renderNotes() {
     clear(panel);
-    panel.appendChild(el("p", "hint", "這是這一課的重點。看完再去翻口訣。"));
+    var body = el("div", "mode-body");
+    body.appendChild(el("p", "hint", "這是這一課的重點。看完再去翻口訣。"));
+    var grid = el("div", "sheets-grid");
+
     var open = sheet("開港", "清帝國被迫開門做生意");
     para(open, "清帝國統治以後，臺灣一度跟西方少了來往。許多國家想做生意。英法聯軍之後，英國和法國迫使清帝國開放港口。");
     var years = el("div", "years");
@@ -245,38 +1292,47 @@
       years.appendChild(d);
     });
     open.appendChild(years);
-    panel.appendChild(open);
+    grid.appendChild(open);
+
     var ports = sheet("四個港", "北雞淡，南安狗");
     para(ports, "茶和樟腦產在北部，從淡水出口。糖產在南部，從安平、打狗出口。外國商人出錢，鼓勵農民多產茶和樟腦。臺北慢慢變成經濟中心，重心從南邊移到北邊。");
-    var grid = el("div", "ports");
+    var portGrid = el("div", "ports");
     [["雞籠", "今基隆，北部"], ["滬尾", "今淡水，北部"], ["安平", "今臺南，南部"], ["打狗", "今高雄，南部"]].forEach(function (pair) {
       var d = el("div");
       d.appendChild(el("b", null, pair[0]));
       d.appendChild(el("span", null, pair[1]));
-      grid.appendChild(d);
+      portGrid.appendChild(d);
     });
-    ports.appendChild(grid);
+    ports.appendChild(portGrid);
     para(ports, "一府二鹿三艋舺是開港前跟中國做生意的港口。鹿港不在這四港裡。");
-    panel.appendChild(ports);
+    grid.appendChild(ports);
+
     var shen = sheet("1874", "日本打牡丹社，沈葆楨來");
     para(shen, "琉球漁民遇風漂到恆春附近，被牡丹社的人殺害。1874 年日本出兵，在恆春附近登陸。清帝國派沈葆楨來處理，開始看重臺灣的位置。");
     para(shen, "他修砲臺。二鯤鯓砲臺是第一座，也叫億載金城。南部增設恆春縣，北部增設臺北府。他修東部和西部之間的山路，廢除渡臺限制，鼓勵人到東部開墾，也用機器開採煤礦。");
-    panel.appendChild(shen);
+    grid.appendChild(shen);
+
     var liu = sheet("1884–1885", "法國打來，劉銘傳建省");
     para(liu, "1884 年法國侵擾澎湖，並攻打基隆、淡水。劉銘傳來臺負責防衛。1885 年臺灣建省，他是第一任巡撫。");
     para(liu, "建省後的分區是三府一州一廳：臺北府、臺灣府、臺南府、臺東直隸州、澎湖廳。他清理土地，修基隆到新竹的鐵路，架電報線，也修了獅球嶺隧道，那是臺灣最早的火車隧道。");
-    panel.appendChild(liu);
+    grid.appendChild(liu);
+
     var people = sheet("西方人", "貿易、調查、看病、辦學");
     para(people, "清帝國後期，西方人可以來臺灣做生意、調查、辦外交、傳教。");
     para(people, "約翰湯姆生進山拍攝，留下打狗港的影像。斯文豪以外交官的身分來，調查自然生態。");
     para(people, "馬偕在北部淡水辦理學堂大書院和淡水女學堂，並建北部第一所西醫院，滬尾偕醫館。馬雅各在南部開全臺第一座西式醫館，就是新樓醫院的前身。巴克禮辦臺南神學院，也做了閩南語聖經。");
-    panel.appendChild(people);
+    grid.appendChild(people);
+
+    body.appendChild(grid);
+    panel.appendChild(body);
   }
 
   function renderKou() {
     clear(panel);
-    panel.appendChild(el("p", "hint", "點卡片翻面。四句都說得出來，再去配對。"));
-    cards.forEach(function (c, i) {
+    var body = el("div", "mode-body");
+    body.appendChild(el("p", "hint", "點卡片翻面。四句都說得出來，再去配對。"));
+    var grid = el("div", "kou-grid");
+    cards.forEach(function (c) {
       var b = el("button", "card");
       b.type = "button";
       b.setAttribute("aria-expanded", "false");
@@ -292,30 +1348,40 @@
         strong.textContent = open ? c.front : c.back;
         sub.textContent = open ? "點一下看意思" : "再點一次收起";
       });
-      panel.appendChild(b);
+      grid.appendChild(b);
     });
+    body.appendChild(grid);
+    panel.appendChild(body);
   }
 
   var setIndex = 0;
   function renderMatch() {
     clear(panel);
+    var body = el("div", "mode-body");
     var set = sets[setIndex];
     var pairs = set.pairs.map(function (p, i) { return { id: i, left: p[0], right: p[1] }; });
     var left = shuffle(pairs);
     var right = shuffle(pairs);
     var picked = null;
     var done = {};
-    panel.appendChild(el("p", "hint", set.name + " · 先點左邊，再點右邊配得上的。"));
+    body.appendChild(el("p", "hint", set.name + " · 先點左邊，再點右邊配得上的。"));
     var status = el("p", "score", "完成 0／" + pairs.length);
-    panel.appendChild(status);
+    body.appendChild(status);
     var msg = el("p", "msg", "");
+    var cols = el("div", "match-cols");
+    var leftWrap = el("div");
+    var rightWrap = el("div");
     var leftBox = el("div", "row");
     var rightBox = el("div", "row");
-    panel.appendChild(el("p", "ey", "名詞"));
-    panel.appendChild(leftBox);
-    panel.appendChild(el("p", "ey", "說明"));
-    panel.appendChild(rightBox);
-    panel.appendChild(msg);
+    leftWrap.appendChild(el("p", "ey", "名詞"));
+    leftWrap.appendChild(leftBox);
+    rightWrap.appendChild(el("p", "ey", "說明"));
+    rightWrap.appendChild(rightBox);
+    cols.appendChild(leftWrap);
+    cols.appendChild(rightWrap);
+    body.appendChild(cols);
+    body.appendChild(msg);
+    panel.appendChild(body);
 
     function paint() {
       var n = Object.keys(done).length;
@@ -326,7 +1392,7 @@
         b.type = "button";
         if (done[item.id]) { b.className = "choice good"; b.disabled = true; }
         else if (picked && picked.side === "l" && picked.id === item.id) b.className = "choice pick";
-        b.addEventListener("click", function () { choose("l", item.id, b); });
+        b.addEventListener("click", function () { choose("l", item.id); });
         leftBox.appendChild(b);
       });
       right.forEach(function (item) {
@@ -334,10 +1400,10 @@
         b.type = "button";
         if (done[item.id]) { b.className = "choice good"; b.disabled = true; }
         else if (picked && picked.side === "r" && picked.id === item.id) b.className = "choice pick";
-        b.addEventListener("click", function () { choose("r", item.id, b); });
+        b.addEventListener("click", function () { choose("r", item.id); });
         rightBox.appendChild(b);
       });
-      if (n === pairs.length && !panel.querySelector(".next")) {
+      if (n === pairs.length && !body.querySelector(".next")) {
         msg.className = "msg good";
         msg.textContent = "這一組都會了。";
         var btn = el("button", "next", setIndex === 0 ? "換人物那一組" : "再練港口");
@@ -346,7 +1412,7 @@
           setIndex = setIndex === 0 ? 1 : 0;
           renderMatch();
         });
-        panel.appendChild(btn);
+        body.appendChild(btn);
       }
     }
     function choose(side, id) {
@@ -370,15 +1436,18 @@
 
   function renderTime() {
     clear(panel);
-    panel.appendChild(el("p", "hint", "由早到晚，點下一個。點錯會跳開。"));
+    var body = el("div", "mode-body");
+    body.appendChild(el("p", "hint", "由早到晚，點下一個。點錯會跳開。"));
     var step = 0;
     var order = shuffle(events.map(function (e, i) { return i; }));
     var slots = el("div");
     var choices = el("div", "row");
     var msg = el("p", "msg", "先點最早的一件。");
-    panel.appendChild(slots);
-    panel.appendChild(choices);
-    panel.appendChild(msg);
+    body.appendChild(slots);
+    body.appendChild(choices);
+    body.appendChild(msg);
+    panel.appendChild(body);
+
     function drawSlots() {
       clear(slots);
       events.forEach(function (e, i) {
@@ -402,7 +1471,7 @@
         var btn = el("button", "next", "再排一次");
         btn.type = "button";
         btn.addEventListener("click", renderTime);
-        panel.appendChild(btn);
+        body.appendChild(btn);
         return;
       }
       order.forEach(function (idx) {
@@ -437,17 +1506,20 @@
 
   function renderQuiz() {
     clear(panel);
+    var body = el("div", "mode-body");
     var i = 0;
     var correct = 0;
     var locked = false;
-    var qEl = el("p", "hint");
+    var qEl = el("p", "quiz-q");
     var score = el("p", "score");
     var box = el("div", "row");
     var why = el("p", "msg");
-    panel.appendChild(score);
-    panel.appendChild(qEl);
-    panel.appendChild(box);
-    panel.appendChild(why);
+    body.appendChild(score);
+    body.appendChild(qEl);
+    body.appendChild(box);
+    body.appendChild(why);
+    panel.appendChild(body);
+
     function ask() {
       locked = false;
       var item = quiz[i];
@@ -456,7 +1528,7 @@
       why.textContent = "";
       why.className = "msg";
       clear(box);
-      var again = panel.querySelector(".next");
+      var again = body.querySelector(".next");
       if (again) again.remove();
       item.options.forEach(function (text, idx) {
         var b = el("button", "choice", text);
@@ -484,21 +1556,21 @@
             if (i === quiz.length - 1) finish();
             else { i += 1; ask(); }
           });
-          panel.appendChild(btn);
+          body.appendChild(btn);
         });
         box.appendChild(b);
       });
     }
     function finish() {
-      clear(panel);
-      panel.appendChild(el("p", "hint", "答對 " + correct + "／" + quiz.length));
+      clear(body);
+      body.appendChild(el("p", "hint", "答對 " + correct + "／" + quiz.length));
       var note = correct >= 7 ? "可以上考場了。年份記得兩種寫法。" : "錯的那幾題，回口訣再翻一次。";
-      panel.appendChild(el("p", "msg good", note));
-      panel.appendChild(el("p", "hint", "學校補充：1860 年。課本時間軸：1858 年。考卷常寫 1860 年代。"));
+      body.appendChild(el("p", "msg good", note));
+      body.appendChild(el("p", "hint", "學校補充：1860 年。課本時間軸：1858 年。考卷常寫 1860 年代。"));
       var retry = el("button", "next", "再考一次");
       retry.type = "button";
       retry.addEventListener("click", renderQuiz);
-      panel.appendChild(retry);
+      body.appendChild(retry);
       if (window.openbotPage && window.openbotPage.sendMessage) {
         var send = el("button", "next", "把分數留在訊息框");
         send.type = "button";
@@ -506,13 +1578,21 @@
         send.addEventListener("click", function () {
           window.openbotPage.sendMessage("開港通商小考 " + correct + "/" + quiz.length);
         });
-        panel.appendChild(send);
+        body.appendChild(send);
       }
     }
     ask();
   }
 
-  var renderers = { note: renderNotes, kou: renderKou, match: renderMatch, time: renderTime, quiz: renderQuiz };
+  var renderers = {
+    mindmap: renderMindMap,
+    note: renderNotes,
+    kou: renderKou,
+    match: renderMatch,
+    time: renderTime,
+    quiz: renderQuiz
+  };
+
   document.querySelector(".tabs").addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
@@ -520,8 +1600,13 @@
     setTabs();
     renderers[mode]();
   });
+
+  window.addEventListener("resize", function () {
+    if (mode === "mindmap") drawMindMapLines();
+  });
+
   setTabs();
-  renderNotes();
+  renderMindMap();
 })();
 </script>
 </body>
