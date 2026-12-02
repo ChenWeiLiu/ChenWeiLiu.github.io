@@ -124,7 +124,7 @@
 
   .tabs {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     gap: 0;
     width: 100%;
     margin: 0;
@@ -455,6 +455,454 @@
   .b-amber { --b-color: #b45309; --b-bg: #fffbeb; --b-border: #fcd34d; }
   .b-rose { --b-color: #be123c; --b-bg: #fff1f2; --b-border: #fda4af; }
   .b-purple { --b-color: #6d28d9; --b-bg: #f5f3ff; --b-border: #c4b5fd; }
+  .b-slate { --b-color: #475569; --b-bg: #f8fafc; --b-border: #94a3b8; }
+
+  /* Full-bleed Timeline Fishbone Diagram */
+  .fb-stage {
+    width: 100%;
+    min-height: calc(100vh - 190px);
+    padding: 0 0 32px;
+    background-color: #f4f7fb;
+    background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .fb-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .fb-cta-btn {
+    min-height: 38px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--chart-2);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 150ms ease;
+  }
+
+  .fb-cta-btn:hover {
+    background: #0369a1;
+  }
+
+  .fb-canvas {
+    position: relative;
+    width: 100%;
+    padding: 20px 0 18px;
+  }
+
+  .fb-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .fb-diagram {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+  }
+
+  .fb-top-ribs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 230px;
+    align-items: end;
+    gap: 20px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .fb-spine-row {
+    display: grid;
+    grid-template-columns: 185px repeat(4, minmax(0, 1fr)) 195px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 34px 0;
+  }
+
+  .fb-bottom-ribs {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .fb-tail {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2.5px dashed #64748b;
+    border-left: 0;
+    border-radius: 0 22px 22px 0;
+    background: #f8fafc;
+    color: #334155;
+    text-align: left;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    transition: transform 150ms ease, opacity 180ms ease, box-shadow 150ms ease;
+  }
+
+  .fb-tail:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+  }
+
+  .fb-tail span {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #64748b;
+  }
+
+  .fb-tail strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .fb-head {
+    width: 100%;
+    padding: 16px 16px;
+    border: 3px solid rgba(255, 255, 255, 0.72);
+    border-right: 0;
+    border-radius: 22px 0 0 22px;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    color: #ffffff;
+    text-align: left;
+    box-shadow: 0 12px 26px rgba(15, 118, 110, 0.24);
+  }
+
+  .fb-head span {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    opacity: 0.92;
+  }
+
+  .fb-head strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.28;
+  }
+
+  .fb-node-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .fb-node {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 124px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 3px solid var(--b-color);
+    background: #ffffff;
+    color: var(--b-color);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+    transition: transform 150ms ease, background 150ms ease, color 150ms ease, opacity 180ms ease;
+  }
+
+  .fb-node:hover {
+    transform: translateY(-2px);
+    background: var(--b-bg);
+  }
+
+  .fb-node.active {
+    background: var(--b-color);
+    color: #ffffff;
+    transform: scale(1.04);
+  }
+
+  .fb-node.dimmed {
+    opacity: 0.3;
+  }
+
+  .fb-node b {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .fb-node small {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0.9;
+  }
+
+  .fb-rib {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 2px solid var(--b-border);
+    border-top: 6px solid var(--b-color);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    transition: opacity 180ms ease, box-shadow 180ms ease;
+  }
+
+  .fb-top-ribs .fb-rib:first-child {
+    border-left-width: 0;
+    border-radius: 0 18px 18px 0;
+  }
+
+  .fb-bottom-ribs .fb-rib:last-child {
+    border-right-width: 0;
+    border-radius: 18px 0 0 18px;
+  }
+
+  .fb-rib.dimmed,
+  .fb-side-card.dimmed,
+  .fb-tail.dimmed {
+    opacity: 0.28;
+  }
+
+  .fb-rib.focused {
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  }
+
+  .fb-rib-head {
+    width: 100%;
+    padding: 14px 16px;
+    border: 0;
+    background: var(--b-bg);
+    color: var(--b-color);
+    text-align: left;
+    transition: background 150ms ease;
+  }
+
+  .fb-rib-head:hover {
+    filter: brightness(0.98);
+  }
+
+  .fb-rib-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .fb-year-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--b-color);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 850;
+  }
+
+  .fb-rib-head strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.28;
+    color: var(--b-color);
+  }
+
+  .fb-rib-head small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .fb-subbones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 14px;
+    background: #ffffff;
+  }
+
+  .fb-rib.collapsed .fb-subbones {
+    display: none;
+  }
+
+  .fb-subbone {
+    padding: 11px 13px;
+    background: #f8fafc;
+    border: 1.5px solid var(--b-border);
+    border-left: 5px solid var(--b-color);
+    border-radius: 12px;
+  }
+
+  .fb-subbone-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .fb-role-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--b-bg);
+    border: 1px solid var(--b-border);
+    color: var(--b-color);
+    font-size: 12.5px;
+    font-weight: 850;
+  }
+
+  .fb-subbone b {
+    color: var(--b-color);
+    font-size: 16px;
+    font-weight: 850;
+    line-height: 1.35;
+  }
+
+  .fb-subbone p {
+    margin: 5px 0 0;
+    color: var(--foreground);
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .fb-side-card {
+    width: 100%;
+    padding: 15px 16px;
+    background: #ffffff;
+    border: 2px dashed var(--b-border);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    transition: opacity 180ms ease;
+  }
+
+  .fb-pre-card {
+    border-left: 6px solid #475569;
+    border-radius: 0 18px 18px 0;
+    background: #f8fafc;
+  }
+
+  .fb-impact-card {
+    border: 2px solid #93c5fd;
+    border-right: 6px solid #4f46e5;
+    border-radius: 18px 0 0 18px;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  }
+
+  .fb-side-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 850;
+    background: var(--b-bg);
+    border: 1px solid var(--b-border);
+    color: var(--b-color);
+  }
+
+  .fb-side-card strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--foreground);
+  }
+
+  .fb-side-card p {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--foreground);
+  }
+
+  .fb-warn-note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    color: #92400e;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .fb-impact-list {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fb-impact-list li {
+    padding: 6px 9px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .time-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 12px 18px;
+    background: var(--indigo-bg);
+    border-top: 1.5px solid var(--indigo-border);
+    border-bottom: 1.5px solid var(--indigo-border);
+    color: var(--indigo);
+    font-size: 16px;
+    font-weight: 750;
+  }
+
+  .time-banner button {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--indigo);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .time-banner button:hover {
+    background: #3730a3;
+  }
 
   /* Full-bleed inner section wrapper for Notes / Kou / Match / Time / Quiz */
   .mode-body {
@@ -768,10 +1216,57 @@
     color: var(--foreground);
   }
 
-  /* Responsive: stack mind map cleanly edge-to-edge on tablets & phones */
+  /* Responsive: stack mind map and fishbone cleanly edge-to-edge on tablets & phones */
   @media (max-width: 959px) {
-    .mm-lines {
+    .mm-lines,
+    .fb-lines {
       display: none;
+    }
+
+    .fb-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 0;
+    }
+
+    .fb-top-ribs,
+    .fb-spine-row,
+    .fb-bottom-ribs {
+      display: contents;
+    }
+
+    .fb-tail,
+    .fb-head,
+    .fb-node-wrap {
+      display: none;
+    }
+
+    .fb-pre-card {
+      order: 1;
+      border-radius: 0;
+      border-right: 0;
+    }
+
+    .fb-rib[data-rib-id="open"] { order: 2; }
+    .fb-rib[data-rib-id="shen"] { order: 3; }
+    .fb-rib[data-rib-id="liu"] { order: 4; }
+    .fb-rib[data-rib-id="west"] { order: 5; }
+
+    .fb-impact-card {
+      order: 6;
+      border-radius: 0;
+      border-right: 0;
+      border-left: 6px solid #4f46e5;
+    }
+
+    .fb-top-ribs .fb-rib:first-child,
+    .fb-bottom-ribs .fb-rib:last-child,
+    .fb-rib {
+      border-radius: 0;
+      border-left: 6px solid var(--b-color);
+      border-right: 0;
+      border-top-width: 2px;
     }
 
     .mm-board {
@@ -824,13 +1319,20 @@
     }
 
     .tabs {
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      flex-wrap: wrap;
     }
 
     .tabs button {
+      flex: 1 1 25%;
       min-height: 46px;
-      font-size: 16px;
+      font-size: 15px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .tabs button:nth-child(4),
+    .tabs button:last-child {
+      border-right: 0;
     }
 
     .sheets-grid,
@@ -843,6 +1345,11 @@
     .social-back,
     .tabs button,
     .mm-tool-btn,
+    .fb-cta-btn,
+    .fb-tail,
+    .fb-node,
+    .fb-rib,
+    .fb-side-card,
     .mm-branch,
     .mm-branch-head,
     .card,
@@ -851,7 +1358,10 @@
       transition: none;
     }
 
-    .mm-branch-head:hover {
+    .mm-branch-head:hover,
+    .fb-tail:hover,
+    .fb-node:hover,
+    .fb-node.active {
       transform: none;
     }
   }
@@ -865,12 +1375,13 @@
       <span class="social-badge">中文 · 社會 · 心智圖滿版</span>
     </div>
     <h1 class="lesson-title">開港通商</h1>
-    <p class="lesson-lead">先看心智圖掌握脈絡，再讀講義、練口訣、配對、時間和小考。</p>
+    <p class="lesson-lead">先看心智圖與時間魚骨圖掌握脈絡，再讀講義、練口訣、配對、時間和小考。</p>
   </header>
 
   <nav class="tabs-bar" aria-label="學習模式">
     <div class="tabs" role="tablist">
       <button type="button" data-mode="mindmap" role="tab">心智圖</button>
+      <button type="button" data-mode="fishbone" role="tab">時間魚骨圖</button>
       <button type="button" data-mode="note" role="tab">講義</button>
       <button type="button" data-mode="kou" role="tab">口訣</button>
       <button type="button" data-mode="match" role="tab">配對</button>
@@ -887,6 +1398,133 @@
   var mode = "mindmap";
   var collapsedBranches = {};
   var activeBranchFilter = "all";
+  var collapsedRibs = {};
+  var activeFishboneFilter = "all";
+
+  var fishboneRibs = [
+    {
+      id: "open",
+      position: "top",
+      tone: "b-teal",
+      stroke: "#0f766e",
+      year: "1858 / 1860",
+      nodeSub: "開港通商",
+      filterLabel: "1858/1860 開港",
+      title: "被迫開港：北雞淡、南安狗",
+      summary: "英法聯軍後開放四港，經濟重心由南移北",
+      subbones: [
+        {
+          role: "原因與年份",
+          title: "三種年份寫法要對照記",
+          body: "英法聯軍後，英國和法國迫使清帝國開放臺灣四港。不同教材標記的年份略有差異，都要記住：",
+          pills: ["講義／補充：咸豐十年（1860）", "課本時間軸：1858", "習作常見：1860 年代"]
+        },
+        {
+          role: "北部兩港",
+          title: "雞籠（基隆）、淡水（滬尾）→ 茶、樟腦",
+          body: "外商鼓勵農民種茶、製樟腦，集中到靠近淡水的大稻埕再出口，臺北逐漸成為經濟中心。",
+          pills: ["出口：茶、樟腦", "大稻埕集散", "經濟重心北移"]
+        },
+        {
+          role: "南部兩港",
+          title: "安平（臺南）、打狗（高雄）→ 糖",
+          body: "南部氣候適合種甘蔗，盛產的糖主要從安平與打狗出口到海外。",
+          pills: ["安平＝今臺南", "打狗＝今高雄", "出口：糖"]
+        }
+      ]
+    },
+    {
+      id: "shen",
+      position: "bottom",
+      tone: "b-amber",
+      stroke: "#b45309",
+      year: "1874",
+      nodeSub: "沈葆楨來臺",
+      filterLabel: "1874 沈葆楨",
+      title: "牡丹社事件 → 沈葆楨",
+      summary: "日本出兵恆春，清帝國開始積極治理臺灣",
+      subbones: [
+        {
+          role: "原因",
+          title: "琉球漁民事件 → 日本出兵恆春",
+          body: "琉球漁民遇風漂流到恆春被牡丹社殺害；1874 年日本藉此出兵登陸恆春，清帝國派沈葆楨來臺處理。"
+        },
+        {
+          role: "海防與行政",
+          title: "修二鯤鯓砲臺、增設恆春縣與臺北府",
+          body: "修築二鯤鯓砲臺（億載金城，第一座西式砲臺），並在南部增設恆春縣、北部增設臺北府。",
+          pills: ["二鯤鯓砲臺（億載金城）", "恆春縣", "臺北府"]
+        },
+        {
+          role: "開發與交通",
+          title: "開山撫番、廢除渡臺限制、機器採煤",
+          body: "修築東西向山路、廢除渡臺限制鼓勵前往東部開墾，並引進機器開採煤礦。",
+          pills: ["開山撫番／修山路", "廢除渡臺限制", "機器採煤"]
+        }
+      ]
+    },
+    {
+      id: "liu",
+      position: "top",
+      tone: "b-rose",
+      stroke: "#be123c",
+      year: "1884–1885",
+      nodeSub: "建省・劉銘傳",
+      filterLabel: "1884–1885 劉銘傳",
+      title: "清法戰爭與臺灣建省 → 劉銘傳",
+      summary: "法國攻臺後臺灣建省，推動多項現代化建設",
+      subbones: [
+        {
+          role: "戰事與建省",
+          title: "1884 法國攻臺 → 1885 臺灣建省",
+          body: "1884 年法國攻打基隆、淡水並侵擾澎湖；1885 年臺灣正式建省，由劉銘傳擔任首任巡撫。",
+          pills: ["1884 攻基隆・淡水・澎湖", "1885 臺灣建省", "首任巡撫"]
+        },
+        {
+          role: "行政區劃",
+          title: "設立「三府一州一廳」",
+          body: "劃分為臺北府、臺灣府、臺南府、臺東直隸州、澎湖廳，強化全臺治理。"
+        },
+        {
+          role: "現代化建設",
+          title: "清賦、鐵路、獅球嶺隧道、電報線",
+          body: "推動清賦（清理土地稅收），修築基隆到新竹鐵路與臺灣最早火車隧道「獅球嶺隧道」，並架設電報線。",
+          pills: ["清賦", "基隆—新竹鐵路", "獅球嶺隧道", "電報線"]
+        }
+      ]
+    },
+    {
+      id: "west",
+      position: "bottom",
+      tone: "b-purple",
+      stroke: "#6d28d9",
+      year: "同時期",
+      nodeSub: "西方人來臺",
+      filterLabel: "同時期 西方人",
+      title: "開港後同時期：西方人來臺",
+      summary: "貫穿 1860–1880 年代：貿易、調查、醫療與辦學",
+      subbones: [
+        {
+          role: "影像與調查",
+          title: "約翰湯姆生攝影、斯文豪生態調查",
+          body: "約翰湯姆生拍下打狗港與臺灣山區珍貴影像；斯文豪以外交官身分調查臺灣自然生態。",
+          pills: ["約翰湯姆生（攝影）", "斯文豪（生態調查）"]
+        },
+        {
+          role: "北部醫療與辦學",
+          title: "馬偕（淡水）",
+          body: "一邊拔牙一邊傳教，建北部第一所西醫院「滬尾偕醫館」，創辦理學堂大書院與淡水女學堂。",
+          pills: ["滬尾偕醫館", "理學堂大書院", "淡水女學堂"]
+        },
+        {
+          role: "南部醫療與辦學",
+          title: "馬雅各、巴克禮（臺南）",
+          body: "馬雅各開全臺第一座西式醫館（新樓醫院前身）；巴克禮創辦臺南神學院並翻譯閩南語聖經。",
+          pills: ["馬雅各（新樓醫院前身）", "巴克禮（臺南神學院）", "閩南語聖經"]
+        }
+      ]
+    }
+  ];
 
   var mindMapBranches = [
     {
@@ -1265,6 +1903,304 @@
     requestAnimationFrame(drawMindMapLines);
   }
 
+  function drawFishboneLines() {
+    var canvas = panel.querySelector(".fb-canvas");
+    var svg = panel.querySelector(".fb-lines");
+    var tail = panel.querySelector(".fb-tail");
+    var head = panel.querySelector(".fb-head");
+    if (!canvas || !svg || !tail || !head) return;
+    if (window.innerWidth < 960) {
+      svg.innerHTML = "";
+      return;
+    }
+    var base = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(canvas.scrollWidth));
+    var h = Math.max(1, Math.round(canvas.scrollHeight));
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+
+    var tBox = tail.getBoundingClientRect();
+    var hBox = head.getBoundingClientRect();
+    var spineStartX = tBox.right - base.left;
+    var spineEndX = hBox.left - base.left;
+    var spineY = tBox.top - base.top + tBox.height / 2;
+
+    var parts = [
+      '<defs>' +
+        '<linearGradient id="fbSpineGrad" gradientUnits="userSpaceOnUse" x1="' + spineStartX.toFixed(1) + '" y1="' + spineY.toFixed(1) + '" x2="' + spineEndX.toFixed(1) + '" y2="' + spineY.toFixed(1) + '">' +
+          '<stop offset="0%" stop-color="#0f766e" />' +
+          '<stop offset="55%" stop-color="#0284c7" />' +
+          '<stop offset="100%" stop-color="#4f46e5" />' +
+        '</linearGradient>' +
+      '</defs>'
+    ];
+
+    /* Main horizontal timeline spine + arrow into fish head */
+    parts.push(
+      '<line x1="' + spineStartX.toFixed(1) + '" y1="' + spineY.toFixed(1) +
+      '" x2="' + (spineEndX - 10).toFixed(1) + '" y2="' + spineY.toFixed(1) +
+      '" stroke="url(#fbSpineGrad)" stroke-width="6" stroke-linecap="round" />'
+    );
+    parts.push(
+      '<polygon points="' +
+      spineEndX.toFixed(1) + ',' + spineY.toFixed(1) + ' ' +
+      (spineEndX - 14).toFixed(1) + ',' + (spineY - 9).toFixed(1) + ' ' +
+      (spineEndX - 14).toFixed(1) + ',' + (spineY + 9).toFixed(1) +
+      '" fill="#4f46e5" />'
+    );
+
+    /* Dashed connector from fishtail down to pre-opening card */
+    var preCard = canvas.querySelector(".fb-pre-card");
+    if (preCard) {
+      var pBox = preCard.getBoundingClientRect();
+      var px = tBox.left - base.left + tBox.width * 0.45;
+      var py1 = tBox.bottom - base.top;
+      var py2 = pBox.top - base.top;
+      var preDim = activeFishboneFilter !== "all" && activeFishboneFilter !== "pre";
+      parts.push(
+        '<line x1="' + px.toFixed(1) + '" y1="' + py1.toFixed(1) +
+        '" x2="' + px.toFixed(1) + '" y2="' + py2.toFixed(1) +
+        '" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 5" opacity="' + (preDim ? "0.25" : "0.85") + '" />'
+      );
+    }
+
+    /* Accent connector from fish head up to impact summary card */
+    var impactCard = canvas.querySelector(".fb-impact-card");
+    if (impactCard) {
+      var iBox = impactCard.getBoundingClientRect();
+      var ix = hBox.left - base.left + hBox.width * 0.55;
+      var iy1 = hBox.top - base.top;
+      var iy2 = iBox.bottom - base.top;
+      parts.push(
+        '<line x1="' + ix.toFixed(1) + '" y1="' + iy1.toFixed(1) +
+        '" x2="' + ix.toFixed(1) + '" y2="' + iy2.toFixed(1) +
+        '" stroke="#4f46e5" stroke-width="3" opacity="0.72" />'
+      );
+    }
+
+    /* Slanted fishbone ribs connecting each card to its timeline node */
+    fishboneRibs.forEach(function (r) {
+      var ribEl = canvas.querySelector('[data-rib-id="' + r.id + '"]');
+      var nodeEl = canvas.querySelector('[data-node-id="' + r.id + '"]');
+      if (!ribEl || !nodeEl) return;
+      var cBox = ribEl.getBoundingClientRect();
+      var nBox = nodeEl.getBoundingClientRect();
+      var nx = nBox.left - base.left + nBox.width / 2;
+      var cLeft = cBox.left - base.left;
+      var cRight = cBox.right - base.left;
+      var attachX = Math.max(cLeft + 44, Math.min(nx - 26, cRight - 44));
+      var cy = r.position === "top" ? (cBox.bottom - base.top) : (cBox.top - base.top);
+      var ny = r.position === "top" ? (nBox.top - base.top) : (nBox.bottom - base.top);
+      var dim = activeFishboneFilter !== "all" && activeFishboneFilter !== r.id;
+      var opacity = dim ? "0.22" : "0.92";
+
+      parts.push(
+        '<line x1="' + attachX.toFixed(1) + '" y1="' + cy.toFixed(1) +
+        '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) +
+        '" stroke="' + r.stroke + '" stroke-width="4" stroke-linecap="round" opacity="' + opacity + '" />'
+      );
+      parts.push(
+        '<circle cx="' + attachX.toFixed(1) + '" cy="' + cy.toFixed(1) +
+        '" r="5.5" fill="' + r.stroke + '" opacity="' + opacity + '" />'
+      );
+    });
+
+    svg.innerHTML = parts.join("");
+  }
+
+  function renderFishbone() {
+    clear(panel);
+    var stage = el("section", "fb-stage");
+    var toolbar = el("div", "fb-toolbar");
+
+    var leftTools = el("div", "mm-toolbar-group");
+    var expandAll = el("button", "mm-tool-btn", "全部展開");
+    expandAll.type = "button";
+    expandAll.addEventListener("click", function () {
+      collapsedRibs = {};
+      renderFishbone();
+    });
+    var collapseAll = el("button", "mm-tool-btn", "只看主骨");
+    collapseAll.type = "button";
+    collapseAll.addEventListener("click", function () {
+      fishboneRibs.forEach(function (r) { collapsedRibs[r.id] = true; });
+      renderFishbone();
+    });
+    leftTools.appendChild(expandAll);
+    leftTools.appendChild(collapseAll);
+
+    var filterTools = el("div", "mm-toolbar-group");
+    var allBtn = el("button", "mm-tool-btn" + (activeFishboneFilter === "all" ? " active" : ""), "全部時期");
+    allBtn.type = "button";
+    allBtn.addEventListener("click", function () {
+      activeFishboneFilter = "all";
+      renderFishbone();
+    });
+    filterTools.appendChild(allBtn);
+
+    var preBtn = el("button", "mm-tool-btn" + (activeFishboneFilter === "pre" ? " active" : ""), "開港前（三港）");
+    preBtn.type = "button";
+    preBtn.addEventListener("click", function () {
+      activeFishboneFilter = activeFishboneFilter === "pre" ? "all" : "pre";
+      renderFishbone();
+    });
+    filterTools.appendChild(preBtn);
+
+    fishboneRibs.forEach(function (r) {
+      var fb = el("button", "mm-tool-btn" + (activeFishboneFilter === r.id ? " active" : ""), r.filterLabel);
+      fb.type = "button";
+      fb.addEventListener("click", function () {
+        activeFishboneFilter = activeFishboneFilter === r.id ? "all" : r.id;
+        if (activeFishboneFilter === r.id) collapsedRibs[r.id] = false;
+        renderFishbone();
+      });
+      filterTools.appendChild(fb);
+    });
+
+    var goTime = el("button", "fb-cta-btn", "去做時間排序 →");
+    goTime.type = "button";
+    goTime.addEventListener("click", function () {
+      mode = "time";
+      setTabs();
+      renderers[mode]();
+    });
+
+    toolbar.appendChild(leftTools);
+    toolbar.appendChild(filterTools);
+    toolbar.appendChild(goTime);
+    stage.appendChild(toolbar);
+
+    var canvas = el("div", "fb-canvas");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "fb-lines");
+    svg.setAttribute("aria-hidden", "true");
+    canvas.appendChild(svg);
+
+    var diagram = el("div", "fb-diagram");
+    var topRow = el("div", "fb-top-ribs");
+    var spineRow = el("div", "fb-spine-row");
+    var bottomRow = el("div", "fb-bottom-ribs");
+
+    function buildRib(r) {
+      var isCollapsed = !!collapsedRibs[r.id];
+      var isDimmed = activeFishboneFilter !== "all" && activeFishboneFilter !== r.id;
+      var isFocused = activeFishboneFilter === r.id;
+      var rib = el(
+        "article",
+        "fb-rib " + r.tone + (isCollapsed ? " collapsed" : "") + (isDimmed ? " dimmed" : "") + (isFocused ? " focused" : "")
+      );
+      rib.setAttribute("data-rib-id", r.id);
+
+      var headBtn = el("button", "fb-rib-head");
+      headBtn.type = "button";
+      headBtn.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+      var meta = el("div", "fb-rib-meta");
+      meta.appendChild(el("span", "fb-year-badge", r.year));
+      meta.appendChild(el("span", "mm-toggle-chip", isCollapsed ? "+" : "−"));
+      headBtn.appendChild(meta);
+      headBtn.appendChild(el("strong", null, r.title));
+      headBtn.appendChild(el("small", null, r.summary));
+      headBtn.addEventListener("click", function () {
+        collapsedRibs[r.id] = !collapsedRibs[r.id];
+        renderFishbone();
+      });
+      rib.appendChild(headBtn);
+
+      var subs = el("div", "fb-subbones");
+      r.subbones.forEach(function (sb) {
+        var box = el("div", "fb-subbone");
+        var top = el("div", "fb-subbone-top");
+        top.appendChild(el("span", "fb-role-tag", sb.role));
+        top.appendChild(el("b", null, sb.title));
+        box.appendChild(top);
+        box.appendChild(el("p", null, sb.body));
+        if (sb.pills && sb.pills.length) {
+          var pills = el("div", "mm-pills");
+          sb.pills.forEach(function (txt) {
+            pills.appendChild(el("span", "mm-pill", txt));
+          });
+          box.appendChild(pills);
+        }
+        subs.appendChild(box);
+      });
+      rib.appendChild(subs);
+      return rib;
+    }
+
+    /* Top row: 1858/1860 + 1884-1885 + core impact summary above fish head */
+    topRow.appendChild(buildRib(fishboneRibs[0]));
+    topRow.appendChild(buildRib(fishboneRibs[2]));
+
+    var impactCard = el("aside", "fb-side-card fb-impact-card b-blue");
+    impactCard.appendChild(el("span", "fb-side-tag", "魚頭總結 · 影響"));
+    impactCard.appendChild(el("strong", null, "開港後的三大改變"));
+    var impactList = el("ul", "fb-impact-list");
+    [
+      "① 經濟重心由南移向北部（臺北、大稻埕）",
+      "② 外患促成重視海防與 1885 臺灣建省",
+      "③ 鐵路、電報與西式醫療辦學進來"
+    ].forEach(function (line) {
+      impactList.appendChild(el("li", null, line));
+    });
+    impactCard.appendChild(impactList);
+    topRow.appendChild(impactCard);
+
+    /* Spine row: Fishtail -> 4 interactive year nodes -> Fish head */
+    var preDim = activeFishboneFilter !== "all" && activeFishboneFilter !== "pre";
+    var tailBtn = el("button", "fb-tail" + (preDim ? " dimmed" : ""));
+    tailBtn.type = "button";
+    tailBtn.appendChild(el("span", null, "魚尾 · 更早背景"));
+    tailBtn.appendChild(el("strong", null, "開港前：一府二鹿三艋舺"));
+    tailBtn.addEventListener("click", function () {
+      activeFishboneFilter = activeFishboneFilter === "pre" ? "all" : "pre";
+      renderFishbone();
+    });
+    spineRow.appendChild(tailBtn);
+
+    fishboneRibs.forEach(function (r) {
+      var wrap = el("div", "fb-node-wrap");
+      var isAct = activeFishboneFilter === r.id;
+      var isDim = activeFishboneFilter !== "all" && activeFishboneFilter !== r.id;
+      var node = el("button", "fb-node " + r.tone + (isAct ? " active" : "") + (isDim ? " dimmed" : ""));
+      node.type = "button";
+      node.setAttribute("data-node-id", r.id);
+      node.appendChild(el("b", null, r.year));
+      node.appendChild(el("small", null, r.nodeSub));
+      node.addEventListener("click", function () {
+        activeFishboneFilter = activeFishboneFilter === r.id ? "all" : r.id;
+        if (activeFishboneFilter === r.id) collapsedRibs[r.id] = false;
+        renderFishbone();
+      });
+      wrap.appendChild(node);
+      spineRow.appendChild(wrap);
+    });
+
+    var headBox = el("div", "fb-head");
+    headBox.appendChild(el("span", null, "魚頭 · 時間軸結果"));
+    headBox.appendChild(el("strong", null, "臺灣邁向現代化與世界舞臺"));
+    spineRow.appendChild(headBox);
+
+    /* Bottom row: Pre-opening contrast card under fishtail + 1874 + Westerners */
+    var preCard = el("aside", "fb-side-card fb-pre-card b-slate" + (preDim ? " dimmed" : ""));
+    preCard.appendChild(el("span", "fb-side-tag", "開港前 · 更早三港"));
+    preCard.appendChild(el("strong", null, "一府二鹿三艋舺"));
+    preCard.appendChild(el("p", null, "開港前與中國對渡貿易的三大港口：府城（臺南）、鹿港、艋舺。"));
+    preCard.appendChild(el("p", "fb-warn-note", "區別提醒：鹿港屬於開港前的三港，不在後來開放的四港（北雞淡、南安狗）裡面！"));
+    bottomRow.appendChild(preCard);
+    bottomRow.appendChild(buildRib(fishboneRibs[1]));
+    bottomRow.appendChild(buildRib(fishboneRibs[3]));
+
+    diagram.appendChild(topRow);
+    diagram.appendChild(spineRow);
+    diagram.appendChild(bottomRow);
+    canvas.appendChild(diagram);
+    stage.appendChild(canvas);
+    panel.appendChild(stage);
+
+    requestAnimationFrame(drawFishboneLines);
+  }
+
   function sheet(tag, title) {
     var box = el("section", "sheet");
     box.appendChild(el("span", "tag", tag));
@@ -1437,6 +2373,17 @@
   function renderTime() {
     clear(panel);
     var body = el("div", "mode-body");
+    var banner = el("div", "time-banner");
+    banner.appendChild(el("span", null, "想先看 1858／1860 到 1885 的完整時間因果脈絡？"));
+    var toFishbone = el("button", null, "查看時間魚骨圖 →");
+    toFishbone.type = "button";
+    toFishbone.addEventListener("click", function () {
+      mode = "fishbone";
+      setTabs();
+      renderers[mode]();
+    });
+    banner.appendChild(toFishbone);
+    body.appendChild(banner);
     body.appendChild(el("p", "hint", "由早到晚，點下一個。點錯會跳開。"));
     var step = 0;
     var order = shuffle(events.map(function (e, i) { return i; }));
@@ -1586,6 +2533,7 @@
 
   var renderers = {
     mindmap: renderMindMap,
+    fishbone: renderFishbone,
     note: renderNotes,
     kou: renderKou,
     match: renderMatch,
@@ -1603,6 +2551,7 @@
 
   window.addEventListener("resize", function () {
     if (mode === "mindmap") drawMindMapLines();
+    if (mode === "fishbone") drawFishboneLines();
   });
 
   setTabs();
