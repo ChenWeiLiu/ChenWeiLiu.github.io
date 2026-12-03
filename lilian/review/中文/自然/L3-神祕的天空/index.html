@@ -252,6 +252,13 @@
     flex-shrink: 0;
   }
 
+  .mm-tip {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
   .mm-canvas {
     position: relative;
     width: 100%;
@@ -1122,6 +1129,42 @@
     font-weight: 700;
   }
 
+  .card .kou-back {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1.5px dashed var(--teal-border);
+    color: var(--foreground);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .export-canvas {
+    width: 100%;
+    padding: 0;
+  }
+
+  .export-canvas.export-one-col {
+    width: 820px;
+    padding: 16px;
+  }
+
+  .export-canvas.export-one-col .sheets-grid,
+  .export-canvas.export-one-col .kou-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .export-canvas.export-one-col .sheet,
+  .export-canvas.export-one-col .card {
+    border-radius: 14px;
+    min-height: 0;
+  }
+
+  .export-canvas.export-one-col .card .sub {
+    display: none;
+  }
+
   .match-cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1443,6 +1486,7 @@
   var activeBranchFilter = "all";
   var collapsedRibs = {};
   var activeFishboneFilter = "all";
+  var expandedKou = {};
 
   var fishboneRibs = [
     {
@@ -1939,6 +1983,31 @@
   }
 
   function getDiagramExportMeta(kind) {
+    if (kind === "note") {
+      var sheetCount = panel.querySelectorAll(".sheet").length;
+      return {
+        title: "神祕的天空 · 重點講義",
+        stateText: "一張一行 · 共 " + sheetCount + " 張",
+        filename: "神祕的天空-講義-一張一行.png"
+      };
+    }
+
+    if (kind === "kou") {
+      var kouOpen = 0;
+      cards.forEach(function (_, idx) {
+        if (expandedKou[idx]) kouOpen += 1;
+      });
+      var kouState = kouOpen === cards.length
+        ? "全部含意思 · 一張一行"
+        : (kouOpen === 0 ? "只看口訣 · 一張一行" : "部分含意思（" + kouOpen + "／" + cards.length + "）");
+      var kouFile = kouOpen === cards.length ? "含意思" : (kouOpen === 0 ? "只看口訣" : "目前狀態");
+      return {
+        title: "神祕的天空 · 口訣卡",
+        stateText: kouState,
+        filename: "神祕的天空-口訣-" + kouFile + "-一張一行.png"
+      };
+    }
+
     if (kind === "mindmap") {
       var expandedCount = 0;
       mindMapBranches.forEach(function (b) {
@@ -2229,187 +2298,195 @@
 
   function renderDiagramCanvas(kind) {
     if (kind === "mindmap") drawMindMapLines();
-    else drawFishboneLines();
+    else if (kind === "fishbone") drawFishboneLines();
 
-    var canvasEl = panel.querySelector(kind === "mindmap" ? ".mm-canvas" : ".fb-canvas");
+    var isCardList = kind === "note" || kind === "kou";
+    var canvasEl = panel.querySelector(
+      kind === "mindmap" ? ".mm-canvas" : (kind === "fishbone" ? ".fb-canvas" : ".export-canvas")
+    );
     if (!canvasEl) return null;
 
-    var meta = getDiagramExportMeta(kind);
-    var base = canvasEl.getBoundingClientRect();
-    var contentW = Math.ceil(Math.max(canvasEl.scrollWidth, base.width));
-    var contentH = Math.ceil(Math.max(canvasEl.scrollHeight, base.height));
-    var headerH = 74;
-    var padBottom = 18;
-    var outW = Math.max(320, contentW);
-    var outH = headerH + contentH + padBottom;
+    if (isCardList) canvasEl.classList.add("export-one-col");
+    try {
+      var meta = getDiagramExportMeta(kind);
+      var base = canvasEl.getBoundingClientRect();
+      var contentW = Math.ceil(Math.max(canvasEl.scrollWidth, base.width));
+      var contentH = Math.ceil(Math.max(canvasEl.scrollHeight, base.height));
+      var headerH = 74;
+      var padBottom = 18;
+      var outW = Math.max(320, contentW);
+      var outH = headerH + contentH + padBottom;
 
-    var scale = 2;
-    if (outW * outH * scale * scale > 16000000) {
-      scale = Math.max(1, Math.floor(Math.sqrt(16000000 / (outW * outH)) * 10) / 10);
-    }
+      var scale = 2;
+      if (outW * outH * scale * scale > 16000000) {
+        scale = Math.max(1, Math.floor(Math.sqrt(16000000 / (outW * outH)) * 10) / 10);
+      }
 
-    var out = document.createElement("canvas");
-    out.width = Math.round(outW * scale);
-    out.height = Math.round(outH * scale);
-    var ctx = out.getContext("2d");
-    ctx.scale(scale, scale);
+      var out = document.createElement("canvas");
+      out.width = Math.round(outW * scale);
+      out.height = Math.round(outH * scale);
+      var ctx = out.getContext("2d");
+      ctx.scale(scale, scale);
 
-    /* Transparent background behind diagram cards */
-    ctx.clearRect(0, 0, outW, outH);
+      /* Transparent background behind diagram cards */
+      ctx.clearRect(0, 0, outW, outH);
 
-    var hGrad = ctx.createLinearGradient(0, 0, outW, headerH);
-    hGrad.addColorStop(0, "#0f766e");
-    hGrad.addColorStop(0.55, "#0284c7");
-    hGrad.addColorStop(1, "#4f46e5");
-    ctx.fillStyle = hGrad;
-    ctx.fillRect(0, 0, outW, headerH);
+      var hGrad = ctx.createLinearGradient(0, 0, outW, headerH);
+      hGrad.addColorStop(0, "#0f766e");
+      hGrad.addColorStop(0.55, "#0284c7");
+      hGrad.addColorStop(1, "#4f46e5");
+      ctx.fillStyle = hGrad;
+      ctx.fillRect(0, 0, outW, headerH);
 
-    var fontStack = '"Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif';
-    ctx.fillStyle = "#ffffff";
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
-    ctx.font = (outW < 520 ? "900 20px " : "900 26px ") + fontStack;
-    ctx.fillText(meta.title, 20, headerH / 2);
-
-    ctx.font = (outW < 520 ? "800 12px " : "800 14px ") + fontStack;
-    var badgeText = meta.stateText;
-    var badgeW = Math.min(outW * 0.52, ctx.measureText(badgeText).width + 26);
-    var badgeH = 32;
-    var badgeX = outW - badgeW - 18;
-    var badgeY = (headerH - badgeH) / 2;
-    roundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, [16, 16, 16, 16]);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "center";
-    ctx.fillText(badgeText, badgeX + badgeW / 2, headerH / 2 + 0.5, badgeW - 14);
-    ctx.textAlign = "left";
-
-    var svgEl = canvasEl.querySelector("svg");
-    drawSvgLayerToCanvas(ctx, svgEl, headerH);
-
-    var range = document.createRange();
-
-    function drawTextNode(textNode, parentCs) {
-      var str = textNode.data;
-      if (!str || !str.trim()) return;
-      ctx.save();
-      ctx.font = parentCs.fontWeight + " " + parentCs.fontSize + " " + parentCs.fontFamily;
-      ctx.fillStyle = parentCs.color;
+      var fontStack = '"Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif';
+      ctx.fillStyle = "#ffffff";
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
+      ctx.font = (outW < 520 ? "900 20px " : "900 26px ") + fontStack;
+      ctx.fillText(meta.title, 20, headerH / 2);
 
-      var lineText = "";
-      var lineLeft = Infinity;
-      var lineTop = null;
-      var lineHeight = 0;
+      ctx.font = (outW < 520 ? "800 12px " : "800 14px ") + fontStack;
+      var badgeText = meta.stateText;
+      var badgeW = Math.min(outW * 0.52, ctx.measureText(badgeText).width + 26);
+      var badgeH = 32;
+      var badgeX = outW - badgeW - 18;
+      var badgeY = (headerH - badgeH) / 2;
+      roundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, [16, 16, 16, 16]);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(badgeText, badgeX + badgeW / 2, headerH / 2 + 0.5, badgeW - 14);
+      ctx.textAlign = "left";
 
-      function flushLine() {
-        var outText = lineText.replace(/^\s+|\s+$/g, "");
-        if (outText && lineLeft < Infinity && lineTop !== null) {
-          ctx.fillText(outText, lineLeft - base.left, headerH + lineTop - base.top + lineHeight / 2);
-        }
-        lineText = "";
-        lineLeft = Infinity;
-        lineTop = null;
-        lineHeight = 0;
-      }
+      var svgEl = canvasEl.querySelector("svg");
+      drawSvgLayerToCanvas(ctx, svgEl, headerH);
 
-      for (var i = 0; i < str.length; i++) {
-        var ch = str[i];
-        if (ch === "\n" || ch === "\r" || ch === "\t") ch = " ";
-        range.setStart(textNode, i);
-        range.setEnd(textNode, i + 1);
-        var cr = range.getBoundingClientRect();
-        if (cr.width === 0 && cr.height === 0) continue;
-        if (lineTop !== null && Math.abs(cr.top - lineTop) > Math.max(4, cr.height * 0.45)) {
-          flushLine();
-        }
-        if (lineTop === null) {
-          lineTop = cr.top;
-          lineHeight = cr.height;
-        } else {
-          if (cr.height > lineHeight) lineHeight = cr.height;
-        }
-        if (ch !== " " || lineText.length > 0) {
-          if (cr.left < lineLeft) lineLeft = cr.left;
-          lineText += ch;
-        }
-      }
-      flushLine();
-      ctx.restore();
-    }
+      var range = document.createRange();
 
-    function walk(node) {
-      if (node.nodeType !== 1) return;
-      if (node.tagName.toLowerCase() === "svg") return;
-      var cs = window.getComputedStyle(node);
-      if (cs.display === "none" || cs.visibility === "hidden") return;
-
-      var op = parseFloat(cs.opacity);
-      if (isNaN(op)) op = 1;
-      if (op <= 0) return;
-
-      var rect = node.getBoundingClientRect();
-      var hasBox = rect.width > 0 && rect.height > 0;
-      var x = rect.left - base.left;
-      var y = headerH + rect.top - base.top;
-      var w = rect.width;
-      var h = rect.height;
-      var radii = hasBox ? parseRadii(cs, w, h) : [0, 0, 0, 0];
-
-      ctx.save();
-      ctx.globalAlpha *= op;
-
-      var hasBgColor = cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
-      var grad = hasBox ? parseLinearGradient(ctx, cs.backgroundImage, x, y, w, h) : null;
-
-      if (hasBox && (hasBgColor || grad)) {
+      function drawTextNode(textNode, parentCs) {
+        var str = textNode.data;
+        if (!str || !str.trim()) return;
         ctx.save();
-        if (cs.boxShadow && cs.boxShadow !== "none") {
-          ctx.shadowColor = "rgba(15, 23, 42, 0.1)";
-          ctx.shadowBlur = 12;
-          ctx.shadowOffsetX = 0;
-          ctx.shadowOffsetY = 4;
+        ctx.font = parentCs.fontWeight + " " + parentCs.fontSize + " " + parentCs.fontFamily;
+        ctx.fillStyle = parentCs.color;
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+
+        var lineText = "";
+        var lineLeft = Infinity;
+        var lineTop = null;
+        var lineHeight = 0;
+
+        function flushLine() {
+          var outText = lineText.replace(/^\s+|\s+$/g, "");
+          if (outText && lineLeft < Infinity && lineTop !== null) {
+            ctx.fillText(outText, lineLeft - base.left, headerH + lineTop - base.top + lineHeight / 2);
+          }
+          lineText = "";
+          lineLeft = Infinity;
+          lineTop = null;
+          lineHeight = 0;
         }
-        roundedRectPath(ctx, x, y, w, h, radii);
-        ctx.fillStyle = grad || cs.backgroundColor;
-        ctx.fill();
+
+        for (var i = 0; i < str.length; i++) {
+          var ch = str[i];
+          if (ch === "\n" || ch === "\r" || ch === "\t") ch = " ";
+          range.setStart(textNode, i);
+          range.setEnd(textNode, i + 1);
+          var cr = range.getBoundingClientRect();
+          if (cr.width === 0 && cr.height === 0) continue;
+          if (lineTop !== null && Math.abs(cr.top - lineTop) > Math.max(4, cr.height * 0.45)) {
+            flushLine();
+          }
+          if (lineTop === null) {
+            lineTop = cr.top;
+            lineHeight = cr.height;
+          } else {
+            if (cr.height > lineHeight) lineHeight = cr.height;
+          }
+          if (ch !== " " || lineText.length > 0) {
+            if (cr.left < lineLeft) lineLeft = cr.left;
+            lineText += ch;
+          }
+        }
+        flushLine();
         ctx.restore();
       }
 
-      var clipChildren = hasBox && (cs.overflow === "hidden" || cs.overflowX === "hidden");
-      if (clipChildren) {
+      function walk(node) {
+        if (node.nodeType !== 1) return;
+        if (node.tagName.toLowerCase() === "svg") return;
+        var cs = window.getComputedStyle(node);
+        if (cs.display === "none" || cs.visibility === "hidden") return;
+
+        var op = parseFloat(cs.opacity);
+        if (isNaN(op)) op = 1;
+        if (op <= 0) return;
+
+        var rect = node.getBoundingClientRect();
+        var hasBox = rect.width > 0 && rect.height > 0;
+        var x = rect.left - base.left;
+        var y = headerH + rect.top - base.top;
+        var w = rect.width;
+        var h = rect.height;
+        var radii = hasBox ? parseRadii(cs, w, h) : [0, 0, 0, 0];
+
         ctx.save();
-        roundedRectPath(ctx, x, y, w, h, radii);
-        ctx.clip();
-      }
+        ctx.globalAlpha *= op;
 
-      for (var c = 0; c < node.childNodes.length; c++) {
-        var child = node.childNodes[c];
-        if (child.nodeType === 1) walk(child);
-        else if (child.nodeType === 3) drawTextNode(child, cs);
-      }
+        var hasBgColor = cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
+        var grad = hasBox ? parseLinearGradient(ctx, cs.backgroundImage, x, y, w, h) : null;
 
-      if (clipChildren) {
+        if (hasBox && (hasBgColor || grad)) {
+          ctx.save();
+          if (cs.boxShadow && cs.boxShadow !== "none") {
+            ctx.shadowColor = "rgba(15, 23, 42, 0.1)";
+            ctx.shadowBlur = 12;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 4;
+          }
+          roundedRectPath(ctx, x, y, w, h, radii);
+          ctx.fillStyle = grad || cs.backgroundColor;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        var clipChildren = hasBox && (cs.overflow === "hidden" || cs.overflowX === "hidden");
+        if (clipChildren) {
+          ctx.save();
+          roundedRectPath(ctx, x, y, w, h, radii);
+          ctx.clip();
+        }
+
+        for (var c = 0; c < node.childNodes.length; c++) {
+          var child = node.childNodes[c];
+          if (child.nodeType === 1) walk(child);
+          else if (child.nodeType === 3) drawTextNode(child, cs);
+        }
+
+        if (clipChildren) {
+          ctx.restore();
+        }
+
+        if (hasBox) {
+          drawElementBorders(ctx, cs, x, y, w, h, radii);
+        }
+
         ctx.restore();
       }
 
-      if (hasBox) {
-        drawElementBorders(ctx, cs, x, y, w, h, radii);
+      for (var k = 0; k < canvasEl.children.length; k++) {
+        walk(canvasEl.children[k]);
       }
 
-      ctx.restore();
+      return { canvas: out, meta: meta };
+    } finally {
+      if (isCardList) canvasEl.classList.remove("export-one-col");
     }
-
-    for (var k = 0; k < canvasEl.children.length; k++) {
-      walk(canvasEl.children[k]);
-    }
-
-    return { canvas: out, meta: meta };
   }
 
   function downloadCurrentDiagram(kind, btn) {
@@ -2972,8 +3049,16 @@
 
   function renderNotes() {
     clear(panel);
+    var toolbar = el("div", "mm-toolbar");
+    var leftTools = el("div", "mm-toolbar-group");
+    leftTools.appendChild(makeDownloadButton("note"));
+    toolbar.appendChild(leftTools);
+    toolbar.appendChild(el("p", "mm-tip", "下載時自動排成「一張卡片一行」透明背景圖"));
+    panel.appendChild(toolbar);
+
     var body = el("div", "mode-body");
     body.appendChild(el("p", "hint", "這是自然 L3 的全部重點（含課本與補充教材）。看完再去翻口訣。"));
+    var exportCanvas = el("div", "export-canvas");
     var grid = el("div", "sheets-grid");
 
     var s1 = sheet("活動 1 · 觀測太陽", "太陽高度角、影子與觀測工具");
@@ -3080,34 +3165,57 @@
     s6.appendChild(f6);
     grid.appendChild(s6);
 
-    body.appendChild(grid);
+    exportCanvas.appendChild(grid);
+    body.appendChild(exportCanvas);
     panel.appendChild(body);
   }
 
   function renderKou() {
     clear(panel);
+    var toolbar = el("div", "mm-toolbar");
+    var leftTools = el("div", "mm-toolbar-group");
+    var showAllBtn = el("button", "mm-tool-btn", "全部看意思");
+    showAllBtn.type = "button";
+    showAllBtn.addEventListener("click", function () {
+      cards.forEach(function (_, idx) { expandedKou[idx] = true; });
+      renderKou();
+    });
+    var frontOnlyBtn = el("button", "mm-tool-btn", "只看口訣");
+    frontOnlyBtn.type = "button";
+    frontOnlyBtn.addEventListener("click", function () {
+      expandedKou = {};
+      renderKou();
+    });
+    leftTools.appendChild(showAllBtn);
+    leftTools.appendChild(frontOnlyBtn);
+    leftTools.appendChild(makeDownloadButton("kou"));
+    toolbar.appendChild(leftTools);
+    toolbar.appendChild(el("p", "mm-tip", "下載時自動排成「一張卡片一行」透明背景圖"));
+    panel.appendChild(toolbar);
+
     var body = el("div", "mode-body");
-    body.appendChild(el("p", "hint", "點卡片翻面。六句都背熟了，再去配對與排序。"));
+    body.appendChild(el("p", "hint", "點卡片展開意思。六句都背熟了，再去配對與排序。"));
+    var exportCanvas = el("div", "export-canvas");
     var grid = el("div", "kou-grid");
-    cards.forEach(function (c) {
+    cards.forEach(function (c, idx) {
+      var open = !!expandedKou[idx];
       var b = el("button", "card");
       b.type = "button";
-      b.setAttribute("aria-expanded", "false");
-      var tag = el("span", "tag", c.tag);
-      var strong = el("strong", null, c.front);
-      var sub = el("span", "sub", "點一下看意思");
-      b.appendChild(tag);
-      b.appendChild(strong);
-      b.appendChild(sub);
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.appendChild(el("span", "tag", c.tag));
+      b.appendChild(el("strong", null, c.front));
+      if (open) {
+        b.appendChild(el("p", "kou-back", c.back));
+      }
+      b.appendChild(el("span", "sub", open ? "再點一次收起" : "點一下看意思"));
       b.addEventListener("click", function () {
-        var open = b.getAttribute("aria-expanded") === "true";
-        b.setAttribute("aria-expanded", open ? "false" : "true");
-        strong.textContent = open ? c.front : c.back;
-        sub.textContent = open ? "點一下看意思" : "再點一次收起";
+        expandedKou[idx] = !expandedKou[idx];
+        renderKou();
       });
       grid.appendChild(b);
     });
-    body.appendChild(grid);
+    exportCanvas.appendChild(grid);
+    body.appendChild(exportCanvas);
     panel.appendChild(body);
   }
 
