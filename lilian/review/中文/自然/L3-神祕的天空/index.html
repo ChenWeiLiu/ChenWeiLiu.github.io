@@ -2254,16 +2254,8 @@
     var ctx = out.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#f4f7fb";
-    ctx.fillRect(0, 0, outW, outH);
-    ctx.fillStyle = "#cbd5e1";
-    for (var dy = headerH + 12; dy < outH; dy += 24) {
-      for (var dx = 12; dx < outW; dx += 24) {
-        ctx.beginPath();
-        ctx.arc(dx, dy, 1.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
+    /* Transparent background behind diagram cards */
+    ctx.clearRect(0, 0, outW, outH);
 
     var hGrad = ctx.createLinearGradient(0, 0, outW, headerH);
     hGrad.addColorStop(0, "#0f766e");
