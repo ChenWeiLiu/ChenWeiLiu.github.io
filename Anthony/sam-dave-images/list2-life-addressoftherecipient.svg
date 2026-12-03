@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="Envelope highlighting the address of the recipient in the center">
+  <rect width="360" height="210" rx="18" fill="#f3f0ff"/>
+  <!-- Envelope body -->
+  <rect x="28" y="22" width="304" height="154" rx="12" fill="#ffffff" stroke="#a695d8" stroke-width="3"/>
+  <!-- Stamp top right -->
+  <rect x="272" y="36" width="42" height="48" rx="4" fill="#ffe5d0" stroke="#e07a3f" stroke-width="2" stroke-dasharray="4 2"/>
+  <circle cx="293" cy="58" r="10" fill="#f59e0b"/>
+  <!-- Faded return address top left -->
+  <line x1="48" y1="46" x2="110" y2="46" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="48" y1="58" x2="128" y2="58" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="48" y1="70" x2="100" y2="70" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Recipient address highlighted box (center) -->
+  <rect x="112" y="92" width="178" height="68" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <line x1="128" y1="112" x2="236" y2="112" stroke="#5b21b6" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="128" y1="128" x2="270" y2="128" stroke="#5b21b6" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="128" y1="144" x2="246" y2="144" stroke="#5b21b6" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Bottom label pill -->
+  <rect x="86" y="172" width="210" height="28" rx="14" fill="#6d28d9"/>
+  <text x="191" y="191" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="800" fill="#ffffff">ADDRESS OF THE RECIPIENT</text>
+  <path d="M191 160 L191 172" stroke="#6d28d9" stroke-width="3"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="Envelope showing a highlighted zip code or postal code">
+  <rect width="360" height="210" rx="18" fill="#fffbeb"/>
+  <!-- Envelope body -->
+  <rect x="24" y="24" width="312" height="162" rx="12" fill="#ffffff" stroke="#d9a04a" stroke-width="3"/>
+  <!-- Stamp -->
+  <rect x="278" y="38" width="40" height="46" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 2"/>
+  <!-- Address lines -->
+  <line x1="52" y1="70" x2="180" y2="70" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="52" y1="88" x2="220" y2="88" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="52" y1="106" x2="152" y2="106" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Highlighted ZIP / Postal Code box -->
+  <rect x="164" y="96" width="144" height="52" rx="10" fill="#fef08a" stroke="#d97706" stroke-width="3.5"/>
+  <text x="236" y="129" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="26" font-weight="900" fill="#92400e">10001</text>
+  <!-- Bottom badge -->
+  <rect x="52" y="152" width="256" height="26" rx="13" fill="#d97706"/>
+  <text x="180" y="170" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="800" fill="#ffffff">ZIP CODE / POSTAL CODE</text>
+</svg>

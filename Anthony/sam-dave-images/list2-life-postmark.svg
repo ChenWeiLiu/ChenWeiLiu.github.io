@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="Postage stamp cancelled with a round dated postmark and wavy lines">
+  <rect width="360" height="210" rx="18" fill="#f1f5f9"/>
+  <!-- Envelope corner -->
+  <rect x="26" y="24" width="308" height="162" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <!-- Postage stamp on right -->
+  <rect x="234" y="42" width="76" height="90" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 4"/>
+  <rect x="245" y="54" width="54" height="52" rx="4" fill="#60a5fa"/>
+  <circle cx="272" cy="76" r="12" fill="#fef08a"/>
+  <path d="M245 106 Q272 86 299 106 Z" fill="#1d4ed8"/>
+  <text x="272" y="124" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="11" font-weight="800" fill="#1e3a8a">POSTAGE</text>
+  <!-- Circular Postmark stamp -->
+  <g stroke="#0f172a" fill="none">
+    <circle cx="132" cy="96" r="46" stroke-width="3.5"/>
+    <circle cx="132" cy="96" r="34" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <text x="132" y="88" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="11" font-weight="900" fill="#0f172a" stroke="none">POST OFFICE</text>
+    <text x="132" y="106" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="900" fill="#0f172a" stroke="none">NOV 24</text>
+    <text x="132" y="121" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800" fill="#0f172a" stroke="none">2026</text>
+    <!-- Wavy cancellation lines crossing onto stamp -->
+    <path d="M180 72 Q198 62 216 72 T252 72 T288 72" stroke-width="3" stroke-linecap="round"/>
+    <path d="M180 88 Q198 78 216 88 T252 88 T288 88" stroke-width="3" stroke-linecap="round"/>
+    <path d="M180 104 Q198 94 216 104 T252 104 T288 104" stroke-width="3" stroke-linecap="round"/>
+    <path d="M180 120 Q198 110 216 120 T252 120 T288 120" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Label pill -->
+  <rect x="86" y="152" width="136" height="24" rx="12" fill="#0f172a"/>
+  <text x="154" y="168" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="12" font-weight="800" fill="#ffffff">POSTMARK</text>
+</svg>
