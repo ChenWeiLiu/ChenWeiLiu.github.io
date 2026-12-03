@@ -217,6 +217,42 @@
     color: #ffffff;
   }
 
+  .mm-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    border: 1.5px solid #4338ca;
+    background: #4338ca;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .mm-download-btn:hover:not(:disabled) {
+    background: #3730a3;
+    border-color: #3730a3;
+  }
+
+  .mm-download-btn.done {
+    background: #047857;
+    border-color: #047857;
+  }
+
+  .mm-download-btn:disabled {
+    opacity: 0.72;
+    cursor: wait;
+  }
+
+  .mm-download-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
   .mm-tip {
     margin: 0;
     color: var(--muted-foreground);
@@ -1345,6 +1381,7 @@
     .social-back,
     .tabs button,
     .mm-tool-btn,
+    .mm-download-btn,
     .fb-cta-btn,
     .fb-tail,
     .fb-node,
@@ -1710,6 +1747,569 @@
     while (node.firstChild) node.removeChild(node.firstChild);
   }
 
+  function sanitizeFilenamePart(str) {
+    return String(str || "")
+      .replace(/[→←·・／\/\\:*?"<>|（）()\s]+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function makeDownloadIcon() {
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 20 20");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML =
+      '<path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />';
+    return icon;
+  }
+
+  function getDiagramExportMeta(kind) {
+    if (kind === "mindmap") {
+      var expandedCount = 0;
+      mindMapBranches.forEach(function (b) {
+        if (!collapsedBranches[b.id]) expandedCount += 1;
+      });
+      var expandLabel = expandedCount === mindMapBranches.length
+        ? "全部展開"
+        : (expandedCount === 0 ? "只看主幹" : "部分展開（" + expandedCount + "／" + mindMapBranches.length + "）");
+      var filterLabel = "全部主題";
+      if (activeBranchFilter !== "all") {
+        mindMapBranches.forEach(function (b) {
+          if (b.id === activeBranchFilter) filterLabel = b.title;
+        });
+      }
+      var stateText = activeBranchFilter === "all" ? expandLabel : ("聚焦：" + filterLabel + " · " + expandLabel);
+      var fileState = activeBranchFilter === "all"
+        ? (expandedCount === mindMapBranches.length ? "全部展開" : (expandedCount === 0 ? "只看主幹" : "自訂展開"))
+        : (sanitizeFilenamePart(filterLabel) + "-" + (expandedCount === 0 ? "只看主幹" : "目前狀態"));
+      return {
+        title: "開港通商 · 心智圖",
+        stateText: stateText,
+        filename: "開港通商-心智圖-" + fileState + ".png"
+      };
+    }
+
+    var openRibs = 0;
+    fishboneRibs.forEach(function (r) {
+      if (!collapsedRibs[r.id]) openRibs += 1;
+    });
+    var fbExpandLabel = openRibs === fishboneRibs.length
+      ? "全部展開"
+      : (openRibs === 0 ? "只看主骨" : "部分展開（" + openRibs + "／" + fishboneRibs.length + "）");
+    var fbFilterLabel = "全部時期";
+    if (activeFishboneFilter === "pre") {
+      fbFilterLabel = "開港前（三港）";
+    } else if (activeFishboneFilter !== "all") {
+      fishboneRibs.forEach(function (r) {
+        if (r.id === activeFishboneFilter) fbFilterLabel = r.filterLabel;
+      });
+    }
+    var fbStateText = activeFishboneFilter === "all" ? fbExpandLabel : ("聚焦：" + fbFilterLabel + " · " + fbExpandLabel);
+    var fbFileState = activeFishboneFilter === "all"
+      ? (openRibs === fishboneRibs.length ? "全部展開" : (openRibs === 0 ? "只看主骨" : "自訂展開"))
+      : (sanitizeFilenamePart(fbFilterLabel) + "-" + (openRibs === 0 ? "只看主骨" : "目前狀態"));
+    return {
+      title: "開港通商 · 時間魚骨圖",
+      stateText: fbStateText,
+      filename: "開港通商-時間魚骨圖-" + fbFileState + ".png"
+    };
+  }
+
+  function roundedRectPath(ctx, x, y, w, h, radii) {
+    var tl = Math.min(radii[0], w / 2, h / 2);
+    var tr = Math.min(radii[1], w / 2, h / 2);
+    var br = Math.min(radii[2], w / 2, h / 2);
+    var bl = Math.min(radii[3], w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + tl, y);
+    ctx.lineTo(x + w - tr, y);
+    if (tr > 0) ctx.arcTo(x + w, y, x + w, y + tr, tr);
+    ctx.lineTo(x + w, y + h - br);
+    if (br > 0) ctx.arcTo(x + w, y + h, x + w - br, y + h, br);
+    ctx.lineTo(x + bl, y + h);
+    if (bl > 0) ctx.arcTo(x, y + h, x, y + h - bl, bl);
+    ctx.lineTo(x, y + tl);
+    if (tl > 0) ctx.arcTo(x, y, x + tl, y, tl);
+    ctx.closePath();
+  }
+
+  function parseRadii(cs, w, h) {
+    var cap = Math.min(w, h) / 2;
+    function px(v) {
+      var n = parseFloat(v) || 0;
+      return Math.max(0, Math.min(n, cap));
+    }
+    return [
+      px(cs.borderTopLeftRadius),
+      px(cs.borderTopRightRadius),
+      px(cs.borderBottomRightRadius),
+      px(cs.borderBottomLeftRadius)
+    ];
+  }
+
+  function parseLinearGradient(ctx, bgImage, x, y, w, h) {
+    if (!bgImage || bgImage === "none" || bgImage.indexOf("linear-gradient(") !== 0) return null;
+    var inner = bgImage.slice(bgImage.indexOf("(") + 1, bgImage.lastIndexOf(")"));
+    var angle = 180;
+    var angleMatch = inner.match(/^\s*(-?\d+(?:\.\d+)?)deg\s*,/);
+    if (angleMatch) {
+      angle = parseFloat(angleMatch[1]);
+      inner = inner.slice(angleMatch[0].length);
+    }
+    var stopRegex = /(rgba?\([^)]+\)|#[0-9a-fA-F]{3,8})(?:\s+(\d+(?:\.\d+)?)%)?/g;
+    var stops = [];
+    var m;
+    while ((m = stopRegex.exec(inner)) !== null) {
+      stops.push({ color: m[1], pos: m[2] != null ? parseFloat(m[2]) / 100 : null });
+    }
+    if (stops.length < 2) return null;
+    var rad = (angle - 90) * Math.PI / 180;
+    var cx = x + w / 2;
+    var cy = y + h / 2;
+    var len = (Math.abs(w * Math.cos(rad)) + Math.abs(h * Math.sin(rad))) / 2;
+    var gx0 = cx - Math.cos(rad) * len;
+    var gy0 = cy - Math.sin(rad) * len;
+    var gx1 = cx + Math.cos(rad) * len;
+    var gy1 = cy + Math.sin(rad) * len;
+    var grad = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+    stops.forEach(function (s, idx) {
+      var p = s.pos != null ? s.pos : (idx / (stops.length - 1));
+      grad.addColorStop(Math.max(0, Math.min(1, p)), s.color);
+    });
+    return grad;
+  }
+
+  function drawSvgLayerToCanvas(ctx, svgEl, offsetY) {
+    if (!svgEl) return;
+    var grads = {};
+    var lgNodes = svgEl.querySelectorAll("linearGradient");
+    for (var g = 0; g < lgNodes.length; g++) {
+      var lg = lgNodes[g];
+      var id = lg.getAttribute("id");
+      if (!id) continue;
+      var x1 = parseFloat(lg.getAttribute("x1")) || 0;
+      var y1 = (parseFloat(lg.getAttribute("y1")) || 0) + offsetY;
+      var x2 = parseFloat(lg.getAttribute("x2")) || 1;
+      var y2 = (parseFloat(lg.getAttribute("y2")) || 0) + offsetY;
+      var cg = ctx.createLinearGradient(x1, y1, x2, y2);
+      var stops = lg.querySelectorAll("stop");
+      for (var s = 0; s < stops.length; s++) {
+        var off = parseFloat(stops[s].getAttribute("offset")) || 0;
+        if (String(stops[s].getAttribute("offset")).indexOf("%") !== -1) off = off / 100;
+        cg.addColorStop(Math.max(0, Math.min(1, off)), stops[s].getAttribute("stop-color") || "#0f766e");
+      }
+      grads[id] = cg;
+    }
+
+    function resolvePaint(val) {
+      if (!val || val === "none") return null;
+      var um = val.match(/^url\(#([^)]+)\)$/);
+      if (um && grads[um[1]]) return grads[um[1]];
+      return val;
+    }
+
+    var children = svgEl.children;
+    for (var i = 0; i < children.length; i++) {
+      var node = children[i];
+      var tag = node.tagName.toLowerCase();
+      if (tag === "defs") continue;
+      ctx.save();
+      var op = node.getAttribute("opacity");
+      if (op != null && op !== "") ctx.globalAlpha *= parseFloat(op);
+
+      var dash = node.getAttribute("stroke-dasharray");
+      if (dash) {
+        var dashArr = dash.trim().split(/[\s,]+/).map(Number).filter(function (n) { return !isNaN(n); });
+        if (dashArr.length) ctx.setLineDash(dashArr);
+      }
+
+      if (tag === "path") {
+        var d = node.getAttribute("d") || "";
+        var nums = d.match(/-?\d+(?:\.\d+)?/g);
+        if (nums && nums.length >= 8) {
+          ctx.beginPath();
+          ctx.moveTo(parseFloat(nums[0]), parseFloat(nums[1]) + offsetY);
+          ctx.bezierCurveTo(
+            parseFloat(nums[2]), parseFloat(nums[3]) + offsetY,
+            parseFloat(nums[4]), parseFloat(nums[5]) + offsetY,
+            parseFloat(nums[6]), parseFloat(nums[7]) + offsetY
+          );
+          var pStroke = resolvePaint(node.getAttribute("stroke"));
+          if (pStroke) {
+            ctx.strokeStyle = pStroke;
+            ctx.lineWidth = parseFloat(node.getAttribute("stroke-width")) || 2;
+            ctx.lineCap = node.getAttribute("stroke-linecap") || "round";
+            ctx.stroke();
+          }
+        }
+      } else if (tag === "line") {
+        ctx.beginPath();
+        ctx.moveTo(parseFloat(node.getAttribute("x1")) || 0, (parseFloat(node.getAttribute("y1")) || 0) + offsetY);
+        ctx.lineTo(parseFloat(node.getAttribute("x2")) || 0, (parseFloat(node.getAttribute("y2")) || 0) + offsetY);
+        var lStroke = resolvePaint(node.getAttribute("stroke"));
+        if (lStroke) {
+          ctx.strokeStyle = lStroke;
+          ctx.lineWidth = parseFloat(node.getAttribute("stroke-width")) || 2;
+          ctx.lineCap = node.getAttribute("stroke-linecap") || "butt";
+          ctx.stroke();
+        }
+      } else if (tag === "polygon") {
+        var pts = (node.getAttribute("points") || "").trim().split(/\s+/);
+        if (pts.length >= 3) {
+          ctx.beginPath();
+          pts.forEach(function (pair, idx) {
+            var xy = pair.split(",");
+            var px = parseFloat(xy[0]) || 0;
+            var py = (parseFloat(xy[1]) || 0) + offsetY;
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
+          var polyFill = resolvePaint(node.getAttribute("fill"));
+          if (polyFill) {
+            ctx.fillStyle = polyFill;
+            ctx.fill();
+          }
+        }
+      } else if (tag === "circle") {
+        ctx.beginPath();
+        ctx.arc(
+          parseFloat(node.getAttribute("cx")) || 0,
+          (parseFloat(node.getAttribute("cy")) || 0) + offsetY,
+          parseFloat(node.getAttribute("r")) || 4,
+          0,
+          Math.PI * 2
+        );
+        var cFill = resolvePaint(node.getAttribute("fill"));
+        if (cFill) {
+          ctx.fillStyle = cFill;
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawElementBorders(ctx, cs, x, y, w, h, radii) {
+    var sides = [
+      { name: "top", width: parseFloat(cs.borderTopWidth) || 0, style: cs.borderTopStyle, color: cs.borderTopColor },
+      { name: "right", width: parseFloat(cs.borderRightWidth) || 0, style: cs.borderRightStyle, color: cs.borderRightColor },
+      { name: "bottom", width: parseFloat(cs.borderBottomWidth) || 0, style: cs.borderBottomStyle, color: cs.borderBottomColor },
+      { name: "left", width: parseFloat(cs.borderLeftWidth) || 0, style: cs.borderLeftStyle, color: cs.borderLeftColor }
+    ];
+    var visible = sides.filter(function (s) {
+      return s.width > 0 && s.style !== "none" && s.style !== "hidden" && s.color !== "rgba(0, 0, 0, 0)" && s.color !== "transparent";
+    });
+    if (!visible.length) return;
+
+    var uniform = visible.length === 4 &&
+      sides[0].width === sides[1].width &&
+      sides[0].width === sides[2].width &&
+      sides[0].width === sides[3].width &&
+      sides[0].color === sides[1].color &&
+      sides[0].color === sides[2].color &&
+      sides[0].color === sides[3].color &&
+      sides[0].style === sides[1].style &&
+      sides[0].style === sides[2].style &&
+      sides[0].style === sides[3].style;
+
+    if (uniform) {
+      var bw = sides[0].width;
+      ctx.save();
+      if (sides[0].style === "dashed") ctx.setLineDash([7, 5]);
+      roundedRectPath(ctx, x + bw / 2, y + bw / 2, Math.max(0, w - bw), Math.max(0, h - bw), radii.map(function (r) { return Math.max(0, r - bw / 2); }));
+      ctx.strokeStyle = sides[0].color;
+      ctx.lineWidth = bw;
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    ctx.save();
+    roundedRectPath(ctx, x, y, w, h, radii);
+    ctx.clip();
+
+    /* Draw thin base borders around rounded corners first, then thick accent edges cleanly clipped inside */
+    var thinSides = visible.filter(function (s) { return s.width < 4; });
+    if (thinSides.length) {
+      var base = thinSides[0];
+      ctx.save();
+      if (base.style === "dashed") ctx.setLineDash([7, 5]);
+      roundedRectPath(ctx, x + base.width / 2, y + base.width / 2, Math.max(0, w - base.width), Math.max(0, h - base.width), radii.map(function (r) { return Math.max(0, r - base.width / 2); }));
+      ctx.strokeStyle = base.color;
+      ctx.lineWidth = base.width;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    visible.forEach(function (s) {
+      if (s.width < 4) return;
+      ctx.fillStyle = s.color;
+      if (s.name === "top") ctx.fillRect(x, y, w, s.width);
+      else if (s.name === "bottom") ctx.fillRect(x, y + h - s.width, w, s.width);
+      else if (s.name === "left") ctx.fillRect(x, y, s.width, h);
+      else if (s.name === "right") ctx.fillRect(x + w - s.width, y, s.width, h);
+    });
+    ctx.restore();
+  }
+
+  function renderDiagramCanvas(kind) {
+    if (kind === "mindmap") drawMindMapLines();
+    else drawFishboneLines();
+
+    var canvasEl = panel.querySelector(kind === "mindmap" ? ".mm-canvas" : ".fb-canvas");
+    if (!canvasEl) return null;
+
+    var meta = getDiagramExportMeta(kind);
+    var base = canvasEl.getBoundingClientRect();
+    var contentW = Math.ceil(Math.max(canvasEl.scrollWidth, base.width));
+    var contentH = Math.ceil(Math.max(canvasEl.scrollHeight, base.height));
+    var headerH = 74;
+    var padBottom = 18;
+    var outW = Math.max(320, contentW);
+    var outH = headerH + contentH + padBottom;
+
+    var scale = 2;
+    if (outW * outH * scale * scale > 16000000) {
+      scale = Math.max(1, Math.floor(Math.sqrt(16000000 / (outW * outH)) * 10) / 10);
+    }
+
+    var out = document.createElement("canvas");
+    out.width = Math.round(outW * scale);
+    out.height = Math.round(outH * scale);
+    var ctx = out.getContext("2d");
+    ctx.scale(scale, scale);
+
+    /* 1. Dotted background */
+    ctx.fillStyle = "#f4f7fb";
+    ctx.fillRect(0, 0, outW, outH);
+    ctx.fillStyle = "#cbd5e1";
+    for (var dy = headerH + 12; dy < outH; dy += 24) {
+      for (var dx = 12; dx < outW; dx += 24) {
+        ctx.beginPath();
+        ctx.arc(dx, dy, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    /* 2. Gradient title banner with active state pill */
+    var hGrad = ctx.createLinearGradient(0, 0, outW, headerH);
+    hGrad.addColorStop(0, "#0f766e");
+    hGrad.addColorStop(0.55, "#0284c7");
+    hGrad.addColorStop(1, "#4f46e5");
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, 0, outW, headerH);
+
+    var fontStack = '"Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif';
+    ctx.fillStyle = "#ffffff";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.font = (outW < 520 ? "900 20px " : "900 26px ") + fontStack;
+    ctx.fillText(meta.title, 20, headerH / 2);
+
+    ctx.font = (outW < 520 ? "800 12px " : "800 14px ") + fontStack;
+    var badgeText = meta.stateText;
+    var badgeW = Math.min(outW * 0.52, ctx.measureText(badgeText).width + 26);
+    var badgeH = 32;
+    var badgeX = outW - badgeW - 18;
+    var badgeY = (headerH - badgeH) / 2;
+    roundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, [16, 16, 16, 16]);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText(badgeText, badgeX + badgeW / 2, headerH / 2 + 0.5, badgeW - 14);
+    ctx.textAlign = "left";
+
+    /* 3. SVG connector lines behind cards */
+    var svgEl = canvasEl.querySelector("svg");
+    drawSvgLayerToCanvas(ctx, svgEl, headerH);
+
+    /* 4. Paint DOM boxes & Range-measured text in exact paint order */
+    var range = document.createRange();
+
+    function drawTextNode(textNode, parentCs) {
+      var str = textNode.data;
+      if (!str || !str.trim()) return;
+      ctx.save();
+      ctx.font = parentCs.fontWeight + " " + parentCs.fontSize + " " + parentCs.fontFamily;
+      ctx.fillStyle = parentCs.color;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+
+      var lineText = "";
+      var lineLeft = Infinity;
+      var lineTop = null;
+      var lineHeight = 0;
+
+      function flushLine() {
+        var outText = lineText.replace(/^\s+|\s+$/g, "");
+        if (outText && lineLeft < Infinity && lineTop !== null) {
+          ctx.fillText(outText, lineLeft - base.left, headerH + lineTop - base.top + lineHeight / 2);
+        }
+        lineText = "";
+        lineLeft = Infinity;
+        lineTop = null;
+        lineHeight = 0;
+      }
+
+      for (var i = 0; i < str.length; i++) {
+        var ch = str[i];
+        if (ch === "\n" || ch === "\r" || ch === "\t") ch = " ";
+        range.setStart(textNode, i);
+        range.setEnd(textNode, i + 1);
+        var cr = range.getBoundingClientRect();
+        if (cr.width === 0 && cr.height === 0) continue;
+        if (lineTop !== null && Math.abs(cr.top - lineTop) > Math.max(4, cr.height * 0.45)) {
+          flushLine();
+        }
+        if (lineTop === null) {
+          lineTop = cr.top;
+          lineHeight = cr.height;
+        } else {
+          if (cr.height > lineHeight) lineHeight = cr.height;
+        }
+        if (ch !== " " || lineText.length > 0) {
+          if (cr.left < lineLeft) lineLeft = cr.left;
+          lineText += ch;
+        }
+      }
+      flushLine();
+      ctx.restore();
+    }
+
+    function walk(node) {
+      if (node.nodeType !== 1) return;
+      if (node.tagName.toLowerCase() === "svg") return;
+      var cs = window.getComputedStyle(node);
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+
+      var op = parseFloat(cs.opacity);
+      if (isNaN(op)) op = 1;
+      if (op <= 0) return;
+
+      var rect = node.getBoundingClientRect();
+      var hasBox = rect.width > 0 && rect.height > 0;
+      var x = rect.left - base.left;
+      var y = headerH + rect.top - base.top;
+      var w = rect.width;
+      var h = rect.height;
+      var radii = hasBox ? parseRadii(cs, w, h) : [0, 0, 0, 0];
+
+      ctx.save();
+      ctx.globalAlpha *= op;
+
+      var hasBgColor = cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
+      var grad = hasBox ? parseLinearGradient(ctx, cs.backgroundImage, x, y, w, h) : null;
+
+      if (hasBox && (hasBgColor || grad)) {
+        ctx.save();
+        if (cs.boxShadow && cs.boxShadow !== "none") {
+          ctx.shadowColor = "rgba(15, 23, 42, 0.1)";
+          ctx.shadowBlur = 12;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 4;
+        }
+        roundedRectPath(ctx, x, y, w, h, radii);
+        ctx.fillStyle = grad || cs.backgroundColor;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      var clipChildren = hasBox && (cs.overflow === "hidden" || cs.overflowX === "hidden");
+      if (clipChildren) {
+        ctx.save();
+        roundedRectPath(ctx, x, y, w, h, radii);
+        ctx.clip();
+      }
+
+      for (var c = 0; c < node.childNodes.length; c++) {
+        var child = node.childNodes[c];
+        if (child.nodeType === 1) walk(child);
+        else if (child.nodeType === 3) drawTextNode(child, cs);
+      }
+
+      if (clipChildren) {
+        ctx.restore();
+      }
+
+      if (hasBox) {
+        drawElementBorders(ctx, cs, x, y, w, h, radii);
+      }
+
+      ctx.restore();
+    }
+
+    for (var k = 0; k < canvasEl.children.length; k++) {
+      walk(canvasEl.children[k]);
+    }
+
+    return { canvas: out, meta: meta };
+  }
+
+  function downloadCurrentDiagram(kind, btn) {
+    if (btn) btn.disabled = true;
+    try {
+      var res = renderDiagramCanvas(kind);
+      if (!res) {
+        if (btn) btn.disabled = false;
+        return;
+      }
+      var filename = res.meta.filename;
+      function triggerLink(url, revoke) {
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (revoke) {
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.add("done");
+          var label = btn.querySelector("span");
+          if (label) label.textContent = "已下載 PNG ✓";
+          setTimeout(function () {
+            btn.classList.remove("done");
+            if (label) label.textContent = "下載目前圖片";
+          }, 2200);
+        }
+      }
+      if (res.canvas.toBlob) {
+        res.canvas.toBlob(function (blob) {
+          if (blob) {
+            triggerLink(URL.createObjectURL(blob), true);
+          } else {
+            triggerLink(res.canvas.toDataURL("image/png"), false);
+          }
+        }, "image/png");
+      } else {
+        triggerLink(res.canvas.toDataURL("image/png"), false);
+      }
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      console.error("PNG export failed:", err);
+    }
+  }
+
+  function makeDownloadButton(kind) {
+    var btn = el("button", "mm-download-btn");
+    btn.type = "button";
+    btn.setAttribute("data-export-kind", kind);
+    btn.appendChild(makeDownloadIcon());
+    btn.appendChild(el("span", null, "下載目前圖片"));
+    btn.addEventListener("click", function () {
+      downloadCurrentDiagram(kind, btn);
+    });
+    return btn;
+  }
+
   function setTabs() {
     var buttons = document.querySelectorAll(".tabs button");
     for (var i = 0; i < buttons.length; i++) {
@@ -1802,6 +2402,7 @@
     });
     leftTools.appendChild(expandAll);
     leftTools.appendChild(collapseAll);
+    leftTools.appendChild(makeDownloadButton("mindmap"));
 
     var filterTools = el("div", "mm-toolbar-group");
     var allBtn = el("button", "mm-tool-btn" + (activeBranchFilter === "all" ? " active" : ""), "全部主題");
@@ -2029,6 +2630,7 @@
     });
     leftTools.appendChild(expandAll);
     leftTools.appendChild(collapseAll);
+    leftTools.appendChild(makeDownloadButton("fishbone"));
 
     var filterTools = el("div", "mm-toolbar-group");
     var allBtn = el("button", "mm-tool-btn" + (activeFishboneFilter === "all" ? " active" : ""), "全部時期");
