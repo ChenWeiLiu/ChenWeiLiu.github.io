@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../site.css">
+<title>神祕的天空</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0 !important;
+    width: 100%;
+    background: var(--page);
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .science-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Full-bleed gradient hero header */
+  .science-hero {
+    width: 100%;
+    margin: 0;
+    padding: 18px 20px 22px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.18);
+  }
+
+  .science-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .science-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 150ms ease;
+  }
+
+  .science-back:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .science-back:focus-visible {
+    outline: 4px solid #fcd34d;
+    outline-offset: 2px;
+  }
+
+  .science-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .lesson-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+
+  .lesson-lead {
+    margin: 6px 0 0;
+    color: rgba(255, 255, 255, 0.94);
+    font-size: clamp(16px, 2.2vw, 19px);
+    line-height: 1.5;
+  }
+
+  /* Full-bleed sticky mode tabs */
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tabs button {
+    min-height: 52px;
+    padding: 10px 6px;
+    border: 0;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 17px;
+    font-weight: 800;
+    transition: background 150ms ease, color 150ms ease;
+  }
+
+  .tabs button:last-child {
+    border-right: 0;
+  }
+
+  .tabs button:hover {
+    background: var(--indigo-bg);
+    color: var(--indigo);
+  }
+
+  .tabs button.on {
+    background: var(--teal);
+    color: #ffffff;
+  }
+
+  #panel {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Mind Map full-bleed stage */
+  .mm-stage {
+    width: 100%;
+    min-height: calc(100vh - 190px);
+    padding: 0 0 28px;
+    background-color: #f4f7fb;
+    background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .mm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .mm-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mm-tool-btn {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--foreground);
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .mm-tool-btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-bg);
+    color: var(--teal);
+  }
+
+  .mm-tool-btn.active {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #ffffff;
+  }
+
+  .mm-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    border: 1.5px solid #4338ca;
+    background: #4338ca;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .mm-download-btn:hover:not(:disabled) {
+    background: #3730a3;
+    border-color: #3730a3;
+  }
+
+  .mm-download-btn.done {
+    background: #047857;
+    border-color: #047857;
+  }
+
+  .mm-download-btn:disabled {
+    opacity: 0.72;
+    cursor: wait;
+  }
+
+  .mm-download-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .mm-canvas {
+    position: relative;
+    width: 100%;
+    padding: 20px 0 12px;
+  }
+
+  .mm-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .mm-board {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr);
+    align-items: center;
+    gap: 44px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .mm-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .mm-center-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .mm-root {
+    width: 100%;
+    padding: 22px 16px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(15, 118, 110, 0.28);
+    border: 3px solid rgba(255, 255, 255, 0.72);
+  }
+
+  .mm-root-kicker {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+    margin-bottom: 4px;
+  }
+
+  .mm-root strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .mm-root span {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.95;
+  }
+
+  .mm-branch {
+    display: grid;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    transition: opacity 180ms ease;
+  }
+
+  .mm-branch.dimmed {
+    opacity: 0.28;
+  }
+
+  .mm-col-left .mm-branch {
+    grid-template-columns: minmax(0, 1.35fr) minmax(175px, 0.78fr);
+  }
+
+  .mm-col-right .mm-branch {
+    grid-template-columns: minmax(175px, 0.78fr) minmax(0, 1.35fr);
+  }
+
+  .mm-branch-head {
+    width: 100%;
+    text-align: left;
+    padding: 15px 16px;
+    border-radius: 16px;
+    border: 2.5px solid var(--b-border);
+    background: var(--b-bg);
+    color: var(--b-color);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .mm-branch-head:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.13);
+  }
+
+  .mm-branch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mm-branch-tag {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+  }
+
+  .mm-toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--b-color);
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .mm-branch-head strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .mm-branch-head small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .mm-leaves {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .mm-branch.collapsed .mm-leaves {
+    display: none;
+  }
+
+  .mm-leaf {
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1.5px solid var(--b-border);
+    border-left: 5px solid var(--b-color);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  .mm-col-left .mm-leaf {
+    border-left-width: 6px;
+    border-radius: 0 14px 14px 0;
+  }
+
+  .mm-col-right .mm-leaf {
+    border-left-width: 1.5px;
+    border-right: 6px solid var(--b-color);
+    border-radius: 14px 0 0 14px;
+  }
+
+  .mm-leaf b {
+    display: block;
+    color: var(--b-color);
+    font-size: 16px;
+    font-weight: 850;
+    line-height: 1.35;
+  }
+
+  .mm-leaf p {
+    margin: 3px 0 0;
+    color: var(--foreground);
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .mm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .mm-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--b-bg);
+    border: 1px solid var(--b-border);
+    color: var(--b-color);
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  /* Branch tone tokens */
+  .b-teal { --b-color: #0f766e; --b-bg: #f0fdfa; --b-border: #5eead4; }
+  .b-blue { --b-color: #1d4ed8; --b-bg: #eff6ff; --b-border: #93c5fd; }
+  .b-amber { --b-color: #b45309; --b-bg: #fffbeb; --b-border: #fcd34d; }
+  .b-rose { --b-color: #be123c; --b-bg: #fff1f2; --b-border: #fda4af; }
+  .b-purple { --b-color: #6d28d9; --b-bg: #f5f3ff; --b-border: #c4b5fd; }
+  .b-emerald { --b-color: #047857; --b-bg: #ecfdf5; --b-border: #6ee7b7; }
+  .b-slate { --b-color: #475569; --b-bg: #f8fafc; --b-border: #94a3b8; }
+
+  /* Full-bleed Seasonal Fishbone Diagram */
+  .fb-stage {
+    width: 100%;
+    min-height: calc(100vh - 190px);
+    padding: 0 0 32px;
+    background-color: #f4f7fb;
+    background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .fb-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .fb-cta-btn {
+    min-height: 38px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--chart-2);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 150ms ease;
+  }
+
+  .fb-cta-btn:hover {
+    background: #0369a1;
+  }
+
+  .fb-canvas {
+    position: relative;
+    width: 100%;
+    padding: 20px 0 18px;
+  }
+
+  .fb-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .fb-diagram {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+  }
+
+  .fb-top-ribs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 230px;
+    align-items: end;
+    gap: 20px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .fb-spine-row {
+    display: grid;
+    grid-template-columns: 185px repeat(4, minmax(0, 1fr)) 195px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 34px 0;
+  }
+
+  .fb-bottom-ribs {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .fb-tail {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2.5px dashed #64748b;
+    border-left: 0;
+    border-radius: 0 22px 22px 0;
+    background: #f8fafc;
+    color: #334155;
+    text-align: left;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    transition: transform 150ms ease, opacity 180ms ease, box-shadow 150ms ease;
+  }
+
+  .fb-tail:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+  }
+
+  .fb-tail span {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #64748b;
+  }
+
+  .fb-tail strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .fb-head {
+    width: 100%;
+    padding: 16px 16px;
+    border: 3px solid rgba(255, 255, 255, 0.72);
+    border-right: 0;
+    border-radius: 22px 0 0 22px;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    color: #ffffff;
+    text-align: left;
+    box-shadow: 0 12px 26px rgba(15, 118, 110, 0.24);
+  }
+
+  .fb-head span {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    opacity: 0.92;
+  }
+
+  .fb-head strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.28;
+  }
+
+  .fb-node-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .fb-node {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 124px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 3px solid var(--b-color);
+    background: #ffffff;
+    color: var(--b-color);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+    transition: transform 150ms ease, background 150ms ease, color 150ms ease, opacity 180ms ease;
+  }
+
+  .fb-node:hover {
+    transform: translateY(-2px);
+    background: var(--b-bg);
+  }
+
+  .fb-node.active {
+    background: var(--b-color);
+    color: #ffffff;
+    transform: scale(1.04);
+  }
+
+  .fb-node.dimmed {
+    opacity: 0.3;
+  }
+
+  .fb-node b {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .fb-node small {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0.9;
+  }
+
+  .fb-rib {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 2px solid var(--b-border);
+    border-top: 6px solid var(--b-color);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    transition: opacity 180ms ease, box-shadow 180ms ease;
+  }
+
+  .fb-top-ribs .fb-rib:first-child {
+    border-left-width: 0;
+    border-radius: 0 18px 18px 0;
+  }
+
+  .fb-bottom-ribs .fb-rib:last-child {
+    border-right-width: 0;
+    border-radius: 18px 0 0 18px;
+  }
+
+  .fb-rib.dimmed,
+  .fb-side-card.dimmed,
+  .fb-tail.dimmed {
+    opacity: 0.28;
+  }
+
+  .fb-rib.focused {
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  }
+
+  .fb-rib-head {
+    width: 100%;
+    padding: 14px 16px;
+    border: 0;
+    background: var(--b-bg);
+    color: var(--b-color);
+    text-align: left;
+    transition: background 150ms ease;
+  }
+
+  .fb-rib-head:hover {
+    filter: brightness(0.98);
+  }
+
+  .fb-rib-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .fb-year-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--b-color);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 850;
+  }
+
+  .fb-rib-head strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.28;
+    color: var(--b-color);
+  }
+
+  .fb-rib-head small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .fb-subbones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 14px;
+    background: #ffffff;
+  }
+
+  .fb-rib.collapsed .fb-subbones {
+    display: none;
+  }
+
+  .fb-subbone {
+    padding: 11px 13px;
+    background: #f8fafc;
+    border: 1.5px solid var(--b-border);
+    border-left: 5px solid var(--b-color);
+    border-radius: 12px;
+  }
+
+  .fb-subbone-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .fb-role-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--b-bg);
+    border: 1px solid var(--b-border);
+    color: var(--b-color);
+    font-size: 12.5px;
+    font-weight: 850;
+  }
+
+  .fb-subbone b {
+    color: var(--b-color);
+    font-size: 16px;
+    font-weight: 850;
+    line-height: 1.35;
+  }
+
+  .fb-subbone p {
+    margin: 5px 0 0;
+    color: var(--foreground);
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .fb-side-card {
+    width: 100%;
+    padding: 15px 16px;
+    background: #ffffff;
+    border: 2px dashed var(--b-border);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    transition: opacity 180ms ease;
+  }
+
+  .fb-pre-card {
+    border-left: 6px solid #475569;
+    border-radius: 0 18px 18px 0;
+    background: #f8fafc;
+  }
+
+  .fb-impact-card {
+    border: 2px solid #93c5fd;
+    border-right: 6px solid #4f46e5;
+    border-radius: 18px 0 0 18px;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  }
+
+  .fb-side-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 850;
+    background: var(--b-bg);
+    border: 1px solid var(--b-border);
+    color: var(--b-color);
+  }
+
+  .fb-side-card strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--foreground);
+  }
+
+  .fb-side-card p {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--foreground);
+  }
+
+  .fb-warn-note {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    color: #92400e;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .fb-impact-list {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fb-impact-list li {
+    padding: 6px 9px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--foreground);
+  }
+
+  .time-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 12px 18px;
+    background: var(--indigo-bg);
+    border-top: 1.5px solid var(--indigo-border);
+    border-bottom: 1.5px solid var(--indigo-border);
+    color: var(--indigo);
+    font-size: 16px;
+    font-weight: 750;
+  }
+
+  .time-banner button {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--indigo);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .time-banner button:hover {
+    background: #3730a3;
+  }
+
+  .set-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px 14px;
+  }
+
+  /* Full-bleed inner section wrapper for Notes / Kou / Match / Order / Quiz */
+  .mode-body {
+    width: 100%;
+    padding: 18px 0 36px;
+  }
+
+  .hint {
+    margin: 0 0 14px;
+    padding: 12px 18px;
+    background: var(--teal-bg);
+    border-top: 1.5px solid var(--teal-border);
+    border-bottom: 1.5px solid var(--teal-border);
+    color: var(--teal);
+    font-size: 17px;
+    font-weight: 750;
+  }
+
+  .score {
+    margin: 0 0 12px;
+    padding: 0 18px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--indigo);
+  }
+
+  .ey {
+    display: block;
+    margin: 14px 18px 8px;
+    font-size: 15px;
+    font-weight: 850;
+    color: var(--muted-foreground);
+    letter-spacing: 0.04em;
+  }
+
+  .sheets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 14px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .sheet {
+    background: #ffffff;
+    border-top: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+    border-left: 6px solid var(--teal);
+    border-right: 1.5px solid var(--border);
+    border-radius: 0;
+    padding: 20px 20px 18px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .sheet .tag {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--teal-bg);
+    border: 1px solid var(--teal-border);
+    font-size: 14px;
+    color: var(--teal);
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .sheet h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--foreground);
+  }
+
+  .sheet p {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  .sheet p:last-child {
+    margin-bottom: 0;
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .facts-grid div {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .facts-grid b {
+    display: block;
+    font-size: 19px;
+    color: var(--indigo);
+  }
+
+  .facts-grid span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .note-warn {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    color: #92400e;
+    font-size: 16px;
+    font-weight: 750;
+  }
+
+  /* Kou flip cards & interactive choices */
+  .kou-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  .card,
+  .choice,
+  .slot {
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: var(--foreground);
+    border-radius: 0;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .card {
+    width: 100%;
+    text-align: left;
+    padding: 20px 22px;
+    min-height: 132px;
+    border-left: 6px solid var(--chart-2);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+
+  .card:hover {
+    background: #f8fafc;
+    border-color: #93c5fd;
+  }
+
+  .card[aria-expanded="true"] {
+    background: var(--teal-bg);
+    border-color: var(--teal-border);
+    border-left-color: var(--teal);
+  }
+
+  .card .tag {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--chart-2);
+    margin-bottom: 6px;
+  }
+
+  .card strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 850;
+    line-height: 1.4;
+  }
+
+  .card .sub {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .match-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .choice {
+    width: 100%;
+    text-align: left;
+    padding: 15px 18px;
+    min-height: 56px;
+    font-size: 18px;
+    font-weight: 700;
+    border-left: 5px solid #cbd5e1;
+  }
+
+  .choice:hover:not(:disabled) {
+    background: var(--indigo-bg);
+    border-color: var(--indigo-border);
+    border-left-color: var(--indigo);
+  }
+
+  .choice b,
+  .slot b {
+    font-size: 20px;
+    font-weight: 850;
+  }
+
+  .choice small {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .choice.pick {
+    background: var(--indigo-bg);
+    border-color: var(--indigo);
+    border-left-color: var(--indigo);
+    color: var(--indigo);
+  }
+
+  .choice.good,
+  .slot.good {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    border-left-color: var(--success);
+    color: #065f46;
+  }
+
+  .choice.bad {
+    background: var(--destructive-bg);
+    border-color: var(--destructive-border);
+    border-left-color: var(--destructive);
+    color: var(--destructive);
+  }
+
+  .choice:disabled {
+    cursor: default;
+  }
+
+  .slot {
+    min-height: 56px;
+    padding: 12px 18px;
+    margin: 0 0 8px;
+    font-size: 18px;
+    border-left: 5px solid var(--chart-2);
+  }
+
+  .slot .n {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    border-radius: 999px;
+    background: var(--indigo-bg);
+    color: var(--indigo);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .msg {
+    min-height: 28px;
+    margin: 12px 18px 0;
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.55;
+  }
+
+  .msg.good {
+    color: var(--success);
+  }
+
+  .msg.bad {
+    color: var(--destructive);
+  }
+
+  .next {
+    margin-top: 14px;
+    width: 100%;
+    min-height: 54px;
+    border: 0;
+    border-radius: 0;
+    background: var(--chart-2);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 850;
+    transition: background 150ms ease;
+  }
+
+  .next:hover {
+    background: #0369a1;
+  }
+
+  .quiz-q {
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    font-size: 22px;
+    font-weight: 850;
+    color: var(--foreground);
+  }
+
+  @media (max-width: 959px) {
+    .mm-lines,
+    .fb-lines {
+      display: none;
+    }
+
+    .fb-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 0;
+    }
+
+    .fb-top-ribs,
+    .fb-spine-row,
+    .fb-bottom-ribs {
+      display: contents;
+    }
+
+    .fb-tail,
+    .fb-head,
+    .fb-node-wrap {
+      display: none;
+    }
+
+    .fb-pre-card {
+      order: 1;
+      border-radius: 0;
+      border-right: 0;
+    }
+
+    .fb-rib[data-rib-id="spring"] { order: 2; }
+    .fb-rib[data-rib-id="summer"] { order: 3; }
+    .fb-rib[data-rib-id="autumn"] { order: 4; }
+    .fb-rib[data-rib-id="winter"] { order: 5; }
+
+    .fb-impact-card {
+      order: 6;
+      border-radius: 0;
+      border-right: 0;
+      border-left: 6px solid #4f46e5;
+    }
+
+    .fb-top-ribs .fb-rib:first-child,
+    .fb-bottom-ribs .fb-rib:last-child,
+    .fb-rib {
+      border-radius: 0;
+      border-left: 6px solid var(--b-color);
+      border-right: 0;
+      border-top-width: 2px;
+    }
+
+    .mm-board {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .mm-center-wrap {
+      order: -1;
+    }
+
+    .mm-root {
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      padding: 18px 16px;
+    }
+
+    .mm-col-left .mm-branch,
+    .mm-col-right .mm-branch {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .mm-col-left .mm-branch-head {
+      order: -1;
+    }
+
+    .mm-branch-head {
+      border-radius: 0;
+      border-left: 6px solid var(--b-color);
+      border-right: 0;
+    }
+
+    .mm-col-left .mm-leaf,
+    .mm-col-right .mm-leaf {
+      border-radius: 0;
+      border-left: 6px solid var(--b-color);
+      border-right: 0;
+    }
+
+    .match-cols,
+    .facts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .science-hero {
+      padding: 14px 14px 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .tabs button {
+      flex: 1 1 25%;
+      min-height: 46px;
+      font-size: 15px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs button:nth-child(4),
+    .tabs button:last-child {
+      border-right: 0;
+    }
+
+    .sheets-grid,
+    .kou-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .science-back,
+    .tabs button,
+    .mm-tool-btn,
+    .mm-download-btn,
+    .fb-cta-btn,
+    .fb-tail,
+    .fb-node,
+    .fb-rib,
+    .fb-side-card,
+    .mm-branch,
+    .mm-branch-head,
+    .card,
+    .choice,
+    .next {
+      transition: none;
+    }
+
+    .mm-branch-head:hover,
+    .fb-tail:hover,
+    .fb-node:hover,
+    .fb-node.active {
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="science-page">
+  <header class="science-hero">
+    <div class="science-hero-top">
+      <a class="science-back" href="../index.html">← 回自然</a>
+      <span class="science-badge">中文 · 自然 · 康軒五上 L3</span>
+    </div>
+    <h1 class="lesson-title">神祕的天空</h1>
+    <p class="lesson-lead">先看心智圖與四季脈絡圖掌握觀念，再讀講義、練口訣、配對、排序和小考。</p>
+  </header>
+
+  <nav class="tabs-bar" aria-label="學習模式">
+    <div class="tabs" role="tablist">
+      <button type="button" data-mode="mindmap" role="tab">心智圖</button>
+      <button type="button" data-mode="fishbone" role="tab">四季脈絡圖</button>
+      <button type="button" data-mode="note" role="tab">講義</button>
+      <button type="button" data-mode="kou" role="tab">口訣</button>
+      <button type="button" data-mode="match" role="tab">配對</button>
+      <button type="button" data-mode="order" role="tab">排序</button>
+      <button type="button" data-mode="quiz" role="tab">小考</button>
+    </div>
+  </nav>
+
+  <div id="panel"></div>
+</main>
+<script>
+(function () {
+  var panel = document.getElementById("panel");
+  var mode = "mindmap";
+  var collapsedBranches = {};
+  var activeBranchFilter = "all";
+  var collapsedRibs = {};
+  var activeFishboneFilter = "all";
+
+  var fishboneRibs = [
+    {
+      id: "spring",
+      position: "top",
+      tone: "b-emerald",
+      stroke: "#047857",
+      year: "春分（3 月）",
+      nodeSub: "直射赤道",
+      filterLabel: "春分",
+      title: "春分：正東升、正西落，晝夜等長",
+      summary: "太陽高度角由春分往夏至漸增，夜晚看春季大三角",
+      subbones: [
+        {
+          role: "太陽軌跡（嘉義）",
+          title: "正東升起 → 中午 66°（理論 66.5°）偏南 → 正西落下",
+          body: "「分」是平分的意思，這天白天和黑夜一樣長；日出約 6:02，日落約 18:09。",
+          pills: ["高度角居中", "晝夜相等", "春分→夏至漸高"]
+        },
+        {
+          role: "春季星空",
+          title: "春季大三角 ＋ 北斗七星找北極星",
+          body: "大角星（牧夫座）、角宿一（室女座）、五帝座一（獅子座）連成春季大三角；用北斗七星第 2 連第 1 顆延長 5 倍找北極星。",
+          pills: ["牧夫・室女・獅子", "北斗七星（大熊座）"]
+        }
+      ]
+    },
+    {
+      id: "summer",
+      position: "bottom",
+      tone: "b-amber",
+      stroke: "#b45309",
+      year: "夏至（6 月）",
+      nodeSub: "直射北回歸線",
+      filterLabel: "夏至",
+      title: "夏至：偏北升落，正午 90° 頭頂、晝最長",
+      summary: "離太陽其實最遠，但直射面積小、能量集中所以最熱",
+      subbones: [
+        {
+          role: "太陽軌跡（嘉義）",
+          title: "東偏北升起 → 中午 90°（無方位） → 西偏北落下",
+          body: "日出最早（約 5:13）、日落最晚（約 18:48），白晝一年最長、影子一年最短。",
+          pills: ["高度角最大 90°", "晝長夜短", "直射北回歸線"]
+        },
+        {
+          role: "補充重點＋星空",
+          title: "夏至離太陽最遠！夜晚看夏季大三角與天蠍座",
+          body: "夏熱是因為太陽直射能量集中；夜晚可見夏季大三角（織女一、河鼓二、天津四）與天蠍座（心宿二），也能用北斗七星找北極星。",
+          pills: ["天琴・天鷹・天鵝", "天蠍座（夏季）"]
+        }
+      ]
+    },
+    {
+      id: "autumn",
+      position: "top",
+      tone: "b-purple",
+      stroke: "#6d28d9",
+      year: "秋分（9 月）",
+      nodeSub: "直射赤道",
+      filterLabel: "秋分",
+      title: "秋分：正東升、正西落，晝夜再次等長",
+      summary: "夏至到冬至高度角漸小；改用仙后座找北極星",
+      subbones: [
+        {
+          role: "太陽軌跡（嘉義）",
+          title: "正東升起 → 中午 66°（理論 66.5°）偏南 → 正西落下",
+          body: "太陽運行路徑與春分最相近；日出約 5:47，日落約 17:54，過後高度角繼續往冬至變小。",
+          pills: ["高度角居中", "晝夜相等", "夏至→冬至漸低"]
+        },
+        {
+          role: "秋季星空",
+          title: "秋季四邊形 ＋ 仙后座找北極星",
+          body: "飛馬座（室宿一、室宿二、壁宿一）與仙女座（壁宿二）組成秋季四邊形；秋冬季把仙后座 1-2 與 4-5 延長線交會點 A 連第 3 顆延長 5 倍找北極星。",
+          pills: ["飛馬座・仙女座", "仙后座（W/M 形）"]
+        }
+      ]
+    },
+    {
+      id: "winter",
+      position: "bottom",
+      tone: "b-blue",
+      stroke: "#1d4ed8",
+      year: "冬至（12 月）",
+      nodeSub: "直射南回歸線",
+      filterLabel: "冬至",
+      title: "冬至：偏南升落，正午 43° 影子最長、晝最短",
+      summary: "離太陽其實最近，但斜射面積大、能量分散所以冷",
+      subbones: [
+        {
+          role: "太陽軌跡（嘉義）",
+          title: "東偏南升起 → 中午 43° 偏南 → 西偏南落下",
+          body: "日出最晚（約 6:36）、日落最早（約 17:17），黑夜一年最長、白天最短，中午影子最長。",
+          pills: ["高度角最小 43°", "晝短夜長", "直射南回歸線"]
+        },
+        {
+          role: "補充重點＋星空",
+          title: "冬至離太陽最近！夜晚看冬季大三角與獵戶座",
+          body: "冬季雖是一年白晝最短的一天，但並非氣溫最低的一天；冬季大三角由天狼星（大犬座）、南河三（小犬座）、參宿四（獵戶座）組成，與夏季的天蠍座永不相見。",
+          pills: ["大犬・小犬・獵戶", "天狼星 -1.5 等最亮"]
+        }
+      ]
+    }
+  ];
+
+  var mindMapBranches = [
+    {
+      id: "sunpos",
+      side: "left",
+      tone: "b-teal",
+      stroke: "#0f766e",
+      tag: "分支 1 · 活動 1 觀測太陽",
+      title: "高度角與影子",
+      summary: "不可直視太陽，用吸管棉線量角器測",
+      leaves: [
+        {
+          title: "什麼是太陽高度角？",
+          body: "太陽、物體頂端到影子末端的連線，與地面之間的夾角。一天中高度角由小變大再變小（正午最大，氣溫則約下午 1～2 時最高）。",
+          pills: ["不可直視太陽", "Stellarium 可模擬陰雨天"]
+        },
+        {
+          title: "影子長短與方位規律",
+          body: "高度角越高，影子越短；高度角越低，影子越長。影子方位與太陽方位相差 180°（完全相反）。",
+          pills: ["太陽東南 → 影子西北", "隔兩週同時間地點位置會變"]
+        }
+      ]
+    },
+    {
+      id: "seasons",
+      side: "left",
+      tone: "b-amber",
+      stroke: "#b45309",
+      tag: "分支 2 · 活動 1＋自補",
+      title: "四季太陽與成因",
+      summary: "地軸傾斜 23.5° ＋ 地球公轉造成四季",
+      leaves: [
+        {
+          title: "嘉義四季代表日比較",
+          body: "夏至東偏北升、正午 90°（頭頂）；春秋分正東升、約 66°（理論 66.5°）；冬至東偏南升、43° 偏南。",
+          pills: ["夏至晝長夜短", "春秋分晝夜相等", "冬至晝短夜長"]
+        },
+        {
+          title: "夏熱冬冷的真正原因（常考陷阱）",
+          body: "地球自轉（由西向東）造成晝夜；公轉＋地軸傾斜 23.5° 造成四季。其實冬至離太陽最近、夏至最遠，夏熱冬冷是因為直射面積小能量集中、斜射面積大能量分散。",
+          pills: ["冬至離日最近", "夏至離日最遠", "集中熱 vs 分散冷"]
+        }
+      ]
+    },
+    {
+      id: "system",
+      side: "left",
+      tone: "b-emerald",
+      stroke: "#047857",
+      tag: "分支 3 · 活動 2＋自補",
+      title: "宇宙與太陽系成員",
+      summary: "恆星會發光，行星衛星只反射光",
+      leaves: [
+        {
+          title: "宇宙結構由大到小",
+          body: "宇宙 ＞ 星系群 ＞ 星系（銀河） ＞ 恆星（太陽） ＞ 行星・彗星・小行星（地球） ＞ 衛星（月球）。",
+          pills: ["太陽占太陽系 99.8% 質量", "日地距約 1.5 億公里"]
+        },
+        {
+          title: "恆星、行星、衛星比較",
+          body: "恆星進行「核融合」（氫→氦，如太陽、北極星）自行發光發熱；行星繞恆星且能清空軌道（IAU 2006 將冥王星排除）；衛星繞行星（月球；水、金星無衛星）。",
+          pills: ["氫彈＝核融合", "原子彈／核電＝核分裂"]
+        }
+      ]
+    },
+    {
+      id: "planets",
+      side: "right",
+      tone: "b-blue",
+      stroke: "#1d4ed8",
+      tag: "分支 4 · 活動 2 八大行星",
+      title: "八大行星順序與之最",
+      summary: "水金地火（類地）｜木土天海（類木）",
+      leaves: [
+        {
+          title: "由近到遠：水、金、地、火、木、土、天、海",
+          body: "內側四顆（水金地火）為類地行星：體積小、密度大、固態表面；外側四顆（木土天海）為類木行星：體積大、密度小、衛星多。",
+          pills: ["水星最小最近", "金星最熱 480℃・最近地", "火星橘紅（毅力號）"]
+        },
+        {
+          title: "外行星之最必考",
+          body: "木星體積最大、質量最大、衛星最多且有條紋；土星體積第二大、密度最小、有最大最亮光環；天王星最冷（藍綠色）；海王星最遠（藍色）。",
+          pills: ["木星最大最多衛星", "土星密度最小有亮環", "天王星最冷"]
+        }
+      ]
+    },
+    {
+      id: "stars",
+      side: "right",
+      tone: "b-purple",
+      stroke: "#6d28d9",
+      tag: "分支 5 · 活動 3 星星與工具",
+      title: "星等、光年與北極星",
+      summary: "星等越小越亮，光年是距離，繞北極星逆時針",
+      leaves: [
+        {
+          title: "亮度（星等）、距離（光年）與星色溫度",
+          body: "星等數值越小越亮（1 等比 6 等亮約 100 倍；天狼星 -1.5、織女星 0、北極星 2）。光年是「距離」單位（織女星距約 25 光年）。顏色溫度由高到低：藍 → 白 → 黃（太陽約 6000K）→ 橙 → 紅；星星閃爍是大氣流動折射造成。",
+          pills: ["天狼星 -1.5 最亮", "光年＝距離單位", "藍最熱・紅較冷"]
+        },
+        {
+          title: "找北極星與觀星要點",
+          body: "北極星在北方幾乎不動（其他星逆時針繞它，南半球看不到）。春夏用北斗七星（2→1 延長 5 倍）；秋冬用仙后座（1-2 與 4-5 交點連 3 延長 5 倍）。星座盤「北」字朝下高舉；手電筒貼紅玻璃紙；農曆初一／三十無月光最適合觀星。",
+          pills: ["全天 88 星座", "紅玻璃紙護夜視", "初一／三十觀星最佳"]
+        }
+      ]
+    },
+    {
+      id: "constellations",
+      side: "right",
+      tone: "b-rose",
+      stroke: "#be123c",
+      tag: "分支 6 · 活動 3 四季星空",
+      title: "四季星空與神話",
+      summary: "隨地球公轉季節不同，獵戶與天蠍永不相見",
+      leaves: [
+        {
+          title: "春、夏、秋、冬代表亮星圖形",
+          body: "春三角：大角星（牧夫）、角宿一（室女）、五帝座一（獅子）。夏三角：織女一（天琴）、河鼓二（天鷹）、天津四（天鵝）。秋四邊形：室宿一・二・壁宿一（飛馬）＋壁宿二（仙女）。冬三角：天狼星（大犬）、南河三（小犬）、參宿四（獵戶）。",
+          pills: ["春三・夏三・秋四邊・冬三"]
+        },
+        {
+          title: "星座故事與永不相見",
+          body: "獵戶座是冬季星座，天蠍座是夏季星座，位於天空兩端所以不能同時看見。中國北斗七星有「一行和尚救七隻小豬」傳說；西方天鷹座有宙斯化老鷹故事。",
+          pills: ["天蠍（夏）≠ 獵戶（冬）"]
+        }
+      ]
+    }
+  ];
+
+  var cards = [
+    {
+      tag: "口訣 1 · 八大行星",
+      front: "水金地火木土天海",
+      back: "離太陽由近到遠：水星（最小最近）→ 金星（最熱 480℃・最近地）→ 地球（唯一生命）→ 火星（橘紅）→ 木星（最大最多衛星）→ 土星（密度最小有亮環）→ 天王星（最冷藍綠）→ 海王星（最遠藍色）。"
+    },
+    {
+      tag: "口訣 2 · 高度角與影子",
+      front: "角高影短，方向相反（差 180°）",
+      back: "太陽高度角越大，物體影子越短；高度角越小，影子越長。太陽在東南，影子就在西北；兩者方位永遠相差 180°。"
+    },
+    {
+      tag: "口訣 3 · 四季日出日落",
+      front: "夏偏北、冬偏南、春秋正東西",
+      back: "夏至：東偏北升、西偏北落、嘉義正午 90° 頭頂、晝長夜短。春秋分：正東升、正西落、正午約 66°～66.5° 偏南、晝夜等長。冬至：東偏南升、西偏南落、正午 43° 偏南、晝短夜長。"
+    },
+    {
+      tag: "口訣 4 · 找北極星",
+      front: "春夏北斗 2 連 1，秋冬仙后交連 3，通通延長 5 倍",
+      back: "春夏季：北斗七星第 2 顆連第 1 顆，往 1 方向延長 5 倍。秋冬季：仙后座 1-2 與 4-5 延長線交會點 A，連第 3 顆往 3 方向延長 5 倍。北極星約 2 等星，在北方幾乎固定不動。"
+    },
+    {
+      tag: "口訣 5 · 四季亮星",
+      front: "春大角角宿五帝，夏牛郎織女天津，秋飛馬仙女，冬狼南河參宿",
+      back: "春三角：大角（牧夫）、角宿一（室女）、五帝座一（獅子）。夏三角：織女一（天琴）、河鼓二（天鷹）、天津四（天鵝）。秋四邊形：室宿一・二・壁宿一（飛馬）＋壁宿二（仙女）。冬三角：天狼（大犬）、南河三（小犬）、參宿四（獵戶）。"
+    },
+    {
+      tag: "口訣 6 · 常考陷阱",
+      front: "星等越小越亮、光年是距離、夏至最遠卻最熱",
+      back: "天狼星 -1.5 等比北極星 2 等亮；1 等比 6 等亮 100 倍。光年是光走一年的「距離」單位。地球在夏至離太陽較遠，但太陽直射能量集中才熱；冬至離太陽較近卻因斜射能量分散才冷。"
+    }
+  ];
+
+  var sets = [
+    {
+      name: "第 1 組 · 八大行星之最",
+      pairs: [
+        ["水星", "距離太陽最近、體積最小（無衛星）"],
+        ["金星", "表面 480℃ 最熱、最靠近地球"],
+        ["木星", "體積最大、質量最大、衛星最多"],
+        ["土星", "密度最小、擁有最大最亮的環"],
+        ["天王星", "八大行星中最冷，表面藍綠色"],
+        ["海王星", "距離太陽最遠，表面為藍色"]
+      ]
+    },
+    {
+      name: "第 2 組 · 四季代表日（嘉義）",
+      pairs: [
+        ["夏至", "東偏北升、中午 90° 在頭頂、晝最長"],
+        ["春分、秋分", "正東升正西落、晝夜相等（約 66°）"],
+        ["冬至", "東偏南升、中午 43° 影子最長、晝最短"],
+        ["夏熱冬冷原因", "太陽直射能量集中 vs 斜射能量分散"],
+        ["四季成因", "地球公轉 ＋ 地軸傾斜 23.5°"]
+      ]
+    },
+    {
+      name: "第 3 組 · 四季星空與北極星",
+      pairs: [
+        ["春季大三角", "大角星（牧夫）、角宿一（室女）、五帝座一（獅子）"],
+        ["夏季大三角", "織女一（天琴）、河鼓二（天鷹）、天津四（天鵝）"],
+        ["秋季四邊形", "飛馬座（室宿一二、壁宿一）＋仙女座（壁宿二）"],
+        ["冬季大三角", "天狼星（大犬）、南河三（小犬）、參宿四（獵戶）"],
+        ["北斗七星", "春、夏季夜晚找北極星（2→1 延長 5 倍）"],
+        ["仙后座", "秋、冬季夜晚找北極星（交點 A→3 延長 5 倍）"]
+      ]
+    },
+    {
+      name: "第 4 組 · 天文觀念與觀星工具",
+      pairs: [
+        ["恆星", "進行核融合，自己會發光和發熱（如太陽）"],
+        ["衛星", "不會發光只反射陽光，繞行星運行（如月球）"],
+        ["光年", "天文上表示天體之間「距離」的單位"],
+        ["星等", "表示星星亮度，數值越小代表越亮"],
+        ["紅色玻璃紙", "貼在手電筒前，減弱亮度保護夜視能力"],
+        ["星座盤", "「北」字朝下高舉，盤面朝自己對照星空"]
+      ]
+    }
+  ];
+
+  var orderSets = [
+    {
+      name: "第 1 關 · 八大行星（離太陽由近到遠）",
+      hint: "由最靠近太陽到最遠，依序點出八大行星。",
+      doneMsg: "八大行星順序全對！記得水星最小最近、金星最熱、木星最大、土星密度最小、天王星最冷。",
+      items: [
+        { k: "1 · 水星", d: "最近太陽、體積最小（無衛星）" },
+        { k: "2 · 金星", d: "最熱約 480℃、最靠近地球（無衛星）" },
+        { k: "3 · 地球", d: "目前所知唯一有生命的行星" },
+        { k: "4 · 火星", d: "表面橘紅色（毅力號探測車）" },
+        { k: "5 · 木星", d: "體積最大、質量最大、衛星最多" },
+        { k: "6 · 土星", d: "體積第二大、密度最小、有最大最亮環" },
+        { k: "7 · 天王星", d: "最冷、表面呈現藍綠色" },
+        { k: "8 · 海王星", d: "距離太陽最遠、表面為藍色" }
+      ]
+    },
+    {
+      name: "第 2 關 · 宇宙結構（由最大到最小）",
+      hint: "依學校補充教材的宇宙階層，從最大點到最小。",
+      doneMsg: "太棒了！宇宙 ＞ 星系群 ＞ 星系（銀河） ＞ 恆星（太陽） ＞ 行星（地球） ＞ 衛星（月球）。",
+      items: [
+        { k: "最大 · 宇宙", d: "包含一切天體與空間" },
+        { k: "第 2 層 · 星系群", d: "由多個星系聚集組成" },
+        { k: "第 3 層 · 星系", d: "例如我們的銀河系" },
+        { k: "第 4 層 · 恆星", d: "例如太陽（核融合自發光）" },
+        { k: "第 5 層 · 行星／彗星／小行星", d: "例如地球（繞恆星運行）" },
+        { k: "最小 · 衛星", d: "例如月球（繞行星運行）" }
+      ]
+    },
+    {
+      name: "第 3 關 · 恆星溫度與顏色（由最熱到最冷）",
+      hint: "依學校補充教材，把恆星顏色從表面溫度最高排到最低。",
+      doneMsg: "記住了！藍星溫度最高（11000° 以上），太陽是黃色（約 6000K），紅星溫度較低（2500～3500°）。",
+      items: [
+        { k: "最熱 · 藍色", d: "表面溫度約 11000～25000 度以上" },
+        { k: "第 2 · 白色", d: "表面溫度約 7500～11000 度（如天狼星）" },
+        { k: "第 3 · 黃色", d: "表面溫度約 5000～6000 度（如太陽）" },
+        { k: "第 4 · 橙色", d: "表面溫度約 3500～4500 度（如牧夫座大角星）" },
+        { k: "較低溫 · 紅色", d: "表面溫度約 2500～3500 度（如獵戶座參宿四）" }
+      ]
+    }
+  ];
+
+  var quiz = [
+    {
+      q: "下列哪一個夾角代表「太陽高度角」？",
+      options: [
+        "太陽、物體頂端到影子末端的連線與地面的夾角",
+        "太陽照射地面與正北方的夾角",
+        "物體垂直地面形成的 90 度直角"
+      ],
+      answer: 0,
+      why: "從太陽、物體頂端到影子末端的連線與地面的夾角，就是太陽高度角。觀測時不可直視太陽，可用棉線、吸管與量角器測量。"
+    },
+    {
+      q: "上午 10 時測得太陽在「東南方」、高度角 43°，此時物體的影子會指向哪一個方位？",
+      options: ["東南方", "西北方", "正西方"],
+      answer: 1,
+      why: "影子的方位和光源（太陽）方位相差 180°（完全相反），所以太陽在東南，影子就在西北。"
+    },
+    {
+      q: "同一地點與時刻相隔兩週以上觀測太陽，發現物體的影子變短了，代表太陽高度角有什麼變化？",
+      options: ["高度角變小", "高度角變大", "高度角沒有變化"],
+      answer: 1,
+      why: "太陽高度角越高（越大），影子越短；高度角越低，影子越長。"
+    },
+    {
+      q: "參考嘉義地區四季代表日資料，哪一天中午 12 時太陽幾乎在頭頂正上方（90°），且日出東偏北、白天最長？",
+      options: ["春分", "夏至", "冬至"],
+      answer: 1,
+      why: "夏至太陽直射北回歸線，嘉義中午高度角最大（90°）、日出東偏北、日落西偏北，晝長夜短。冬至則是 43° 最低、日出東偏南、晝短夜長。"
+    },
+    {
+      q: "造成地球「夏熱冬冷」最主要的原因是什麼？",
+      options: [
+        "夏至時地球離太陽最近，冬至時離太陽最遠",
+        "地軸傾斜 23.5° 與地球公轉，使夏季陽光直射面積小、能量集中",
+        "太陽在夏天核融合反應比較劇烈"
+      ],
+      answer: 1,
+      why: "補充教材提醒：其實冬至地球離太陽較近、夏至反而最遠！真正決定冷熱的是陽光照射角度——夏季接近直射、面積小能量集中；冬季斜射、面積大能量分散。"
+    },
+    {
+      q: "下列哪一組星體自己都「不會」發光，只能反射太陽光？",
+      options: ["太陽、北極星", "金星、月球", "太陽、參宿四"],
+      answer: 1,
+      why: "金星是行星、月球是衛星，都不會自己發光。太陽、北極星、參宿四都是會自行發光發熱的恆星。"
+    },
+    {
+      q: "八大行星中，體積最大且衛星最多，以及表面溫度最高（約 480℃）的分別是哪兩顆？",
+      options: ["土星、水星", "木星、金星", "木星、火星"],
+      answer: 1,
+      why: "木星體積最大、質量最大、衛星最多；金星表面溫度可達 480℃ 最熱、也最靠近地球。水星則是體積最小、離太陽最近。"
+    },
+    {
+      q: "冥王星為什麼在西元 2006 年被國際天文學聯合會（IAU）排除在八大行星之外？",
+      options: [
+        "因為它自己會發光，屬於恆星",
+        "因為它體積比月球還小，且未能清除軌道附近的其他天體",
+        "因為它不繞著太陽公轉"
+      ],
+      answer: 1,
+      why: "IAU 行星定義要求能以自身質量成為圓球體，並清除軌道附近其他天體；冥王星體積甚至比月球小，且無法清除軌道旁天體，因此被除名。"
+    },
+    {
+      q: "關於「星等」與「光年」的敘述，下列哪一項正確？",
+      options: [
+        "天狼星（-1.5 等）比北極星（2 等）亮；光年是距離單位",
+        "6 等星比 1 等星亮約 100 倍；光年是時間單位",
+        "藍色恆星溫度最低，紅色恆星溫度最高"
+      ],
+      answer: 0,
+      why: "星等數值越小越亮（1 等比 6 等亮約 100 倍）；光年是光走一年的「距離」單位；恆星表面溫度是藍色最高、紅色較低。"
+    },
+    {
+      q: "小恩晚上從房間窗外看到北斗七星和幾乎固定不動的北極星，他隔天早上能直接從同一扇窗看見東方升起的日出嗎？",
+      options: [
+        "可以，看得到北極星代表窗戶朝東",
+        "不可以，因為北極星在北方天空，這扇窗沒有朝向東方",
+        "可以，只要拿星座盤把「北」字朝上就看得到"
+      ],
+      answer: 1,
+      why: "習作素養題考點：北極星在北方天空幾乎不動，看見北極星代表窗戶面向北方，看不到東方升起的太陽。"
+    },
+    {
+      q: "秋、冬季的夜晚想要辨認北方，應該如何利用「仙后座」找到北極星？",
+      options: [
+        "將仙后座第 2 顆與第 1 顆連線直接延長 5 倍",
+        "把 1、2 顆星與 4、5 顆星延長線的交會點 A，連第 3 顆星再延長 5 倍",
+        "等月球出來後，面向月亮就是北方"
+      ],
+      answer: 1,
+      why: "春、夏季用北斗七星（2→1 延長 5 倍）；秋、冬季用仙后座（1-2 與 4-5 延長交會點 A，連第 3 顆延長 5 倍）。觀星最適合沒有月亮的初一或三十。"
+    },
+    {
+      q: "為什麼我們不能在同一個夜晚的天空中，同時看見「獵戶座」和「天蠍座」？",
+      options: [
+        "因為天蠍座只能在南半球看到",
+        "因為獵戶座是冬季星座、天蠍座是夏季星座，隨地球公轉在不同季節出現",
+        "因為兩座距離太近，彼此擋住了"
+      ],
+      answer: 1,
+      why: "地球繞太陽公轉使四季看到的星空不同。獵戶座是冬季代表星座，天蠍座是夏季代表星座，位於天空相對兩側，不會同時出現。"
+    }
+  ];
+
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function sanitizeFilenamePart(str) {
+    return String(str || "")
+      .replace(/[→←·・／\/\\:*?"<>|（）()\s]+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function makeDownloadIcon() {
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 20 20");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML =
+      '<path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />';
+    return icon;
+  }
+
+  function getDiagramExportMeta(kind) {
+    if (kind === "mindmap") {
+      var expandedCount = 0;
+      mindMapBranches.forEach(function (b) {
+        if (!collapsedBranches[b.id]) expandedCount += 1;
+      });
+      var expandLabel = expandedCount === mindMapBranches.length
+        ? "全部展開"
+        : (expandedCount === 0 ? "只看主幹" : "部分展開（" + expandedCount + "／" + mindMapBranches.length + "）");
+      var filterLabel = "全部主題";
+      if (activeBranchFilter !== "all") {
+        mindMapBranches.forEach(function (b) {
+          if (b.id === activeBranchFilter) filterLabel = b.title;
+        });
+      }
+      var stateText = activeBranchFilter === "all" ? expandLabel : ("聚焦：" + filterLabel + " · " + expandLabel);
+      var fileState = activeBranchFilter === "all"
+        ? (expandedCount === mindMapBranches.length ? "全部展開" : (expandedCount === 0 ? "只看主幹" : "自訂展開"))
+        : (sanitizeFilenamePart(filterLabel) + "-" + (expandedCount === 0 ? "只看主幹" : "目前狀態"));
+      return {
+        title: "神祕的天空 · 心智圖",
+        stateText: stateText,
+        filename: "神祕的天空-心智圖-" + fileState + ".png"
+      };
+    }
+
+    var openRibs = 0;
+    fishboneRibs.forEach(function (r) {
+      if (!collapsedRibs[r.id]) openRibs += 1;
+    });
+    var fbExpandLabel = openRibs === fishboneRibs.length
+      ? "全部展開"
+      : (openRibs === 0 ? "只看主骨" : "部分展開（" + openRibs + "／" + fishboneRibs.length + "）");
+    var fbFilterLabel = "全部季節";
+    if (activeFishboneFilter === "pre") {
+      fbFilterLabel = "原理基礎（地軸與影子）";
+    } else if (activeFishboneFilter !== "all") {
+      fishboneRibs.forEach(function (r) {
+        if (r.id === activeFishboneFilter) fbFilterLabel = r.filterLabel;
+      });
+    }
+    var fbStateText = activeFishboneFilter === "all" ? fbExpandLabel : ("聚焦：" + fbFilterLabel + " · " + fbExpandLabel);
+    var fbFileState = activeFishboneFilter === "all"
+      ? (openRibs === fishboneRibs.length ? "全部展開" : (openRibs === 0 ? "只看主骨" : "自訂展開"))
+      : (sanitizeFilenamePart(fbFilterLabel) + "-" + (openRibs === 0 ? "只看主骨" : "目前狀態"));
+    return {
+      title: "神祕的天空 · 四季脈絡圖",
+      stateText: fbStateText,
+      filename: "神祕的天空-四季脈絡圖-" + fbFileState + ".png"
+    };
+  }
+
+  function roundedRectPath(ctx, x, y, w, h, radii) {
+    var tl = Math.min(radii[0], w / 2, h / 2);
+    var tr = Math.min(radii[1], w / 2, h / 2);
+    var br = Math.min(radii[2], w / 2, h / 2);
+    var bl = Math.min(radii[3], w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + tl, y);
+    ctx.lineTo(x + w - tr, y);
+    if (tr > 0) ctx.arcTo(x + w, y, x + w, y + tr, tr);
+    ctx.lineTo(x + w, y + h - br);
+    if (br > 0) ctx.arcTo(x + w, y + h, x + w - br, y + h, br);
+    ctx.lineTo(x + bl, y + h);
+    if (bl > 0) ctx.arcTo(x, y + h, x, y + h - bl, bl);
+    ctx.lineTo(x, y + tl);
+    if (tl > 0) ctx.arcTo(x, y, x + tl, y, tl);
+    ctx.closePath();
+  }
+
+  function parseRadii(cs, w, h) {
+    var cap = Math.min(w, h) / 2;
+    function px(v) {
+      var n = parseFloat(v) || 0;
+      return Math.max(0, Math.min(n, cap));
+    }
+    return [
+      px(cs.borderTopLeftRadius),
+      px(cs.borderTopRightRadius),
+      px(cs.borderBottomRightRadius),
+      px(cs.borderBottomLeftRadius)
+    ];
+  }
+
+  function parseLinearGradient(ctx, bgImage, x, y, w, h) {
+    if (!bgImage || bgImage === "none" || bgImage.indexOf("linear-gradient(") !== 0) return null;
+    var inner = bgImage.slice(bgImage.indexOf("(") + 1, bgImage.lastIndexOf(")"));
+    var angle = 180;
+    var angleMatch = inner.match(/^\s*(-?\d+(?:\.\d+)?)deg\s*,/);
+    if (angleMatch) {
+      angle = parseFloat(angleMatch[1]);
+      inner = inner.slice(angleMatch[0].length);
+    }
+    var stopRegex = /(rgba?\([^)]+\)|#[0-9a-fA-F]{3,8})(?:\s+(\d+(?:\.\d+)?)%)?/g;
+    var stops = [];
+    var m;
+    while ((m = stopRegex.exec(inner)) !== null) {
+      stops.push({ color: m[1], pos: m[2] != null ? parseFloat(m[2]) / 100 : null });
+    }
+    if (stops.length < 2) return null;
+    var rad = (angle - 90) * Math.PI / 180;
+    var cx = x + w / 2;
+    var cy = y + h / 2;
+    var len = (Math.abs(w * Math.cos(rad)) + Math.abs(h * Math.sin(rad))) / 2;
+    var gx0 = cx - Math.cos(rad) * len;
+    var gy0 = cy - Math.sin(rad) * len;
+    var gx1 = cx + Math.cos(rad) * len;
+    var gy1 = cy + Math.sin(rad) * len;
+    var grad = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+    stops.forEach(function (s, idx) {
+      var p = s.pos != null ? s.pos : (idx / (stops.length - 1));
+      grad.addColorStop(Math.max(0, Math.min(1, p)), s.color);
+    });
+    return grad;
+  }
+
+  function drawSvgLayerToCanvas(ctx, svgEl, offsetY) {
+    if (!svgEl) return;
+    var grads = {};
+    var lgNodes = svgEl.querySelectorAll("linearGradient");
+    for (var g = 0; g < lgNodes.length; g++) {
+      var lg = lgNodes[g];
+      var id = lg.getAttribute("id");
+      if (!id) continue;
+      var x1 = parseFloat(lg.getAttribute("x1")) || 0;
+      var y1 = (parseFloat(lg.getAttribute("y1")) || 0) + offsetY;
+      var x2 = parseFloat(lg.getAttribute("x2")) || 1;
+      var y2 = (parseFloat(lg.getAttribute("y2")) || 0) + offsetY;
+      var cg = ctx.createLinearGradient(x1, y1, x2, y2);
+      var stops = lg.querySelectorAll("stop");
+      for (var s = 0; s < stops.length; s++) {
+        var off = parseFloat(stops[s].getAttribute("offset")) || 0;
+        if (String(stops[s].getAttribute("offset")).indexOf("%") !== -1) off = off / 100;
+        cg.addColorStop(Math.max(0, Math.min(1, off)), stops[s].getAttribute("stop-color") || "#0f766e");
+      }
+      grads[id] = cg;
+    }
+
+    function resolvePaint(val) {
+      if (!val || val === "none") return null;
+      var um = val.match(/^url\(#([^)]+)\)$/);
+      if (um && grads[um[1]]) return grads[um[1]];
+      return val;
+    }
+
+    var children = svgEl.children;
+    for (var i = 0; i < children.length; i++) {
+      var node = children[i];
+      var tag = node.tagName.toLowerCase();
+      if (tag === "defs") continue;
+      ctx.save();
+      var op = node.getAttribute("opacity");
+      if (op != null && op !== "") ctx.globalAlpha *= parseFloat(op);
+
+      var dash = node.getAttribute("stroke-dasharray");
+      if (dash) {
+        var dashArr = dash.trim().split(/[\s,]+/).map(Number).filter(function (n) { return !isNaN(n); });
+        if (dashArr.length) ctx.setLineDash(dashArr);
+      }
+
+      if (tag === "path") {
+        var d = node.getAttribute("d") || "";
+        var nums = d.match(/-?\d+(?:\.\d+)?/g);
+        if (nums && nums.length >= 8) {
+          ctx.beginPath();
+          ctx.moveTo(parseFloat(nums[0]), parseFloat(nums[1]) + offsetY);
+          ctx.bezierCurveTo(
+            parseFloat(nums[2]), parseFloat(nums[3]) + offsetY,
+            parseFloat(nums[4]), parseFloat(nums[5]) + offsetY,
+            parseFloat(nums[6]), parseFloat(nums[7]) + offsetY
+          );
+          var pStroke = resolvePaint(node.getAttribute("stroke"));
+          if (pStroke) {
+            ctx.strokeStyle = pStroke;
+            ctx.lineWidth = parseFloat(node.getAttribute("stroke-width")) || 2;
+            ctx.lineCap = node.getAttribute("stroke-linecap") || "round";
+            ctx.stroke();
+          }
+        }
+      } else if (tag === "line") {
+        ctx.beginPath();
+        ctx.moveTo(parseFloat(node.getAttribute("x1")) || 0, (parseFloat(node.getAttribute("y1")) || 0) + offsetY);
+        ctx.lineTo(parseFloat(node.getAttribute("x2")) || 0, (parseFloat(node.getAttribute("y2")) || 0) + offsetY);
+        var lStroke = resolvePaint(node.getAttribute("stroke"));
+        if (lStroke) {
+          ctx.strokeStyle = lStroke;
+          ctx.lineWidth = parseFloat(node.getAttribute("stroke-width")) || 2;
+          ctx.lineCap = node.getAttribute("stroke-linecap") || "butt";
+          ctx.stroke();
+        }
+      } else if (tag === "polygon") {
+        var pts = (node.getAttribute("points") || "").trim().split(/\s+/);
+        if (pts.length >= 3) {
+          ctx.beginPath();
+          pts.forEach(function (pair, idx) {
+            var xy = pair.split(",");
+            var px = parseFloat(xy[0]) || 0;
+            var py = (parseFloat(xy[1]) || 0) + offsetY;
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.closePath();
+          var polyFill = resolvePaint(node.getAttribute("fill"));
+          if (polyFill) {
+            ctx.fillStyle = polyFill;
+            ctx.fill();
+          }
+        }
+      } else if (tag === "circle") {
+        ctx.beginPath();
+        ctx.arc(
+          parseFloat(node.getAttribute("cx")) || 0,
+          (parseFloat(node.getAttribute("cy")) || 0) + offsetY,
+          parseFloat(node.getAttribute("r")) || 4,
+          0,
+          Math.PI * 2
+        );
+        var cFill = resolvePaint(node.getAttribute("fill"));
+        if (cFill) {
+          ctx.fillStyle = cFill;
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawElementBorders(ctx, cs, x, y, w, h, radii) {
+    var sides = [
+      { name: "top", width: parseFloat(cs.borderTopWidth) || 0, style: cs.borderTopStyle, color: cs.borderTopColor },
+      { name: "right", width: parseFloat(cs.borderRightWidth) || 0, style: cs.borderRightStyle, color: cs.borderRightColor },
+      { name: "bottom", width: parseFloat(cs.borderBottomWidth) || 0, style: cs.borderBottomStyle, color: cs.borderBottomColor },
+      { name: "left", width: parseFloat(cs.borderLeftWidth) || 0, style: cs.borderLeftStyle, color: cs.borderLeftColor }
+    ];
+    var visible = sides.filter(function (s) {
+      return s.width > 0 && s.style !== "none" && s.style !== "hidden" && s.color !== "rgba(0, 0, 0, 0)" && s.color !== "transparent";
+    });
+    if (!visible.length) return;
+
+    var uniform = visible.length === 4 &&
+      sides[0].width === sides[1].width &&
+      sides[0].width === sides[2].width &&
+      sides[0].width === sides[3].width &&
+      sides[0].color === sides[1].color &&
+      sides[0].color === sides[2].color &&
+      sides[0].color === sides[3].color &&
+      sides[0].style === sides[1].style &&
+      sides[0].style === sides[2].style &&
+      sides[0].style === sides[3].style;
+
+    if (uniform) {
+      var bw = sides[0].width;
+      ctx.save();
+      if (sides[0].style === "dashed") ctx.setLineDash([7, 5]);
+      roundedRectPath(ctx, x + bw / 2, y + bw / 2, Math.max(0, w - bw), Math.max(0, h - bw), radii.map(function (r) { return Math.max(0, r - bw / 2); }));
+      ctx.strokeStyle = sides[0].color;
+      ctx.lineWidth = bw;
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    ctx.save();
+    roundedRectPath(ctx, x, y, w, h, radii);
+    ctx.clip();
+
+    var thinSides = visible.filter(function (s) { return s.width < 4; });
+    if (thinSides.length) {
+      var base = thinSides[0];
+      ctx.save();
+      if (base.style === "dashed") ctx.setLineDash([7, 5]);
+      roundedRectPath(ctx, x + base.width / 2, y + base.width / 2, Math.max(0, w - base.width), Math.max(0, h - base.width), radii.map(function (r) { return Math.max(0, r - base.width / 2); }));
+      ctx.strokeStyle = base.color;
+      ctx.lineWidth = base.width;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    visible.forEach(function (s) {
+      if (s.width < 4) return;
+      ctx.fillStyle = s.color;
+      if (s.name === "top") ctx.fillRect(x, y, w, s.width);
+      else if (s.name === "bottom") ctx.fillRect(x, y + h - s.width, w, s.width);
+      else if (s.name === "left") ctx.fillRect(x, y, s.width, h);
+      else if (s.name === "right") ctx.fillRect(x + w - s.width, y, s.width, h);
+    });
+    ctx.restore();
+  }
+
+  function renderDiagramCanvas(kind) {
+    if (kind === "mindmap") drawMindMapLines();
+    else drawFishboneLines();
+
+    var canvasEl = panel.querySelector(kind === "mindmap" ? ".mm-canvas" : ".fb-canvas");
+    if (!canvasEl) return null;
+
+    var meta = getDiagramExportMeta(kind);
+    var base = canvasEl.getBoundingClientRect();
+    var contentW = Math.ceil(Math.max(canvasEl.scrollWidth, base.width));
+    var contentH = Math.ceil(Math.max(canvasEl.scrollHeight, base.height));
+    var headerH = 74;
+    var padBottom = 18;
+    var outW = Math.max(320, contentW);
+    var outH = headerH + contentH + padBottom;
+
+    var scale = 2;
+    if (outW * outH * scale * scale > 16000000) {
+      scale = Math.max(1, Math.floor(Math.sqrt(16000000 / (outW * outH)) * 10) / 10);
+    }
+
+    var out = document.createElement("canvas");
+    out.width = Math.round(outW * scale);
+    out.height = Math.round(outH * scale);
+    var ctx = out.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#f4f7fb";
+    ctx.fillRect(0, 0, outW, outH);
+    ctx.fillStyle = "#cbd5e1";
+    for (var dy = headerH + 12; dy < outH; dy += 24) {
+      for (var dx = 12; dx < outW; dx += 24) {
+        ctx.beginPath();
+        ctx.arc(dx, dy, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    var hGrad = ctx.createLinearGradient(0, 0, outW, headerH);
+    hGrad.addColorStop(0, "#0f766e");
+    hGrad.addColorStop(0.55, "#0284c7");
+    hGrad.addColorStop(1, "#4f46e5");
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, 0, outW, headerH);
+
+    var fontStack = '"Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif';
+    ctx.fillStyle = "#ffffff";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.font = (outW < 520 ? "900 20px " : "900 26px ") + fontStack;
+    ctx.fillText(meta.title, 20, headerH / 2);
+
+    ctx.font = (outW < 520 ? "800 12px " : "800 14px ") + fontStack;
+    var badgeText = meta.stateText;
+    var badgeW = Math.min(outW * 0.52, ctx.measureText(badgeText).width + 26);
+    var badgeH = 32;
+    var badgeX = outW - badgeW - 18;
+    var badgeY = (headerH - badgeH) / 2;
+    roundedRectPath(ctx, badgeX, badgeY, badgeW, badgeH, [16, 16, 16, 16]);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText(badgeText, badgeX + badgeW / 2, headerH / 2 + 0.5, badgeW - 14);
+    ctx.textAlign = "left";
+
+    var svgEl = canvasEl.querySelector("svg");
+    drawSvgLayerToCanvas(ctx, svgEl, headerH);
+
+    var range = document.createRange();
+
+    function drawTextNode(textNode, parentCs) {
+      var str = textNode.data;
+      if (!str || !str.trim()) return;
+      ctx.save();
+      ctx.font = parentCs.fontWeight + " " + parentCs.fontSize + " " + parentCs.fontFamily;
+      ctx.fillStyle = parentCs.color;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+
+      var lineText = "";
+      var lineLeft = Infinity;
+      var lineTop = null;
+      var lineHeight = 0;
+
+      function flushLine() {
+        var outText = lineText.replace(/^\s+|\s+$/g, "");
+        if (outText && lineLeft < Infinity && lineTop !== null) {
+          ctx.fillText(outText, lineLeft - base.left, headerH + lineTop - base.top + lineHeight / 2);
+        }
+        lineText = "";
+        lineLeft = Infinity;
+        lineTop = null;
+        lineHeight = 0;
+      }
+
+      for (var i = 0; i < str.length; i++) {
+        var ch = str[i];
+        if (ch === "\n" || ch === "\r" || ch === "\t") ch = " ";
+        range.setStart(textNode, i);
+        range.setEnd(textNode, i + 1);
+        var cr = range.getBoundingClientRect();
+        if (cr.width === 0 && cr.height === 0) continue;
+        if (lineTop !== null && Math.abs(cr.top - lineTop) > Math.max(4, cr.height * 0.45)) {
+          flushLine();
+        }
+        if (lineTop === null) {
+          lineTop = cr.top;
+          lineHeight = cr.height;
+        } else {
+          if (cr.height > lineHeight) lineHeight = cr.height;
+        }
+        if (ch !== " " || lineText.length > 0) {
+          if (cr.left < lineLeft) lineLeft = cr.left;
+          lineText += ch;
+        }
+      }
+      flushLine();
+      ctx.restore();
+    }
+
+    function walk(node) {
+      if (node.nodeType !== 1) return;
+      if (node.tagName.toLowerCase() === "svg") return;
+      var cs = window.getComputedStyle(node);
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+
+      var op = parseFloat(cs.opacity);
+      if (isNaN(op)) op = 1;
+      if (op <= 0) return;
+
+      var rect = node.getBoundingClientRect();
+      var hasBox = rect.width > 0 && rect.height > 0;
+      var x = rect.left - base.left;
+      var y = headerH + rect.top - base.top;
+      var w = rect.width;
+      var h = rect.height;
+      var radii = hasBox ? parseRadii(cs, w, h) : [0, 0, 0, 0];
+
+      ctx.save();
+      ctx.globalAlpha *= op;
+
+      var hasBgColor = cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent";
+      var grad = hasBox ? parseLinearGradient(ctx, cs.backgroundImage, x, y, w, h) : null;
+
+      if (hasBox && (hasBgColor || grad)) {
+        ctx.save();
+        if (cs.boxShadow && cs.boxShadow !== "none") {
+          ctx.shadowColor = "rgba(15, 23, 42, 0.1)";
+          ctx.shadowBlur = 12;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 4;
+        }
+        roundedRectPath(ctx, x, y, w, h, radii);
+        ctx.fillStyle = grad || cs.backgroundColor;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      var clipChildren = hasBox && (cs.overflow === "hidden" || cs.overflowX === "hidden");
+      if (clipChildren) {
+        ctx.save();
+        roundedRectPath(ctx, x, y, w, h, radii);
+        ctx.clip();
+      }
+
+      for (var c = 0; c < node.childNodes.length; c++) {
+        var child = node.childNodes[c];
+        if (child.nodeType === 1) walk(child);
+        else if (child.nodeType === 3) drawTextNode(child, cs);
+      }
+
+      if (clipChildren) {
+        ctx.restore();
+      }
+
+      if (hasBox) {
+        drawElementBorders(ctx, cs, x, y, w, h, radii);
+      }
+
+      ctx.restore();
+    }
+
+    for (var k = 0; k < canvasEl.children.length; k++) {
+      walk(canvasEl.children[k]);
+    }
+
+    return { canvas: out, meta: meta };
+  }
+
+  function downloadCurrentDiagram(kind, btn) {
+    if (btn) btn.disabled = true;
+    try {
+      var res = renderDiagramCanvas(kind);
+      if (!res) {
+        if (btn) btn.disabled = false;
+        return;
+      }
+      var filename = res.meta.filename;
+      function triggerLink(url, revoke) {
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (revoke) {
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.add("done");
+          var label = btn.querySelector("span");
+          if (label) label.textContent = "已下載 PNG ✓";
+          setTimeout(function () {
+            btn.classList.remove("done");
+            if (label) label.textContent = "下載目前圖片";
+          }, 2200);
+        }
+      }
+      if (res.canvas.toBlob) {
+        res.canvas.toBlob(function (blob) {
+          if (blob) {
+            triggerLink(URL.createObjectURL(blob), true);
+          } else {
+            triggerLink(res.canvas.toDataURL("image/png"), false);
+          }
+        }, "image/png");
+      } else {
+        triggerLink(res.canvas.toDataURL("image/png"), false);
+      }
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      console.error("PNG export failed:", err);
+    }
+  }
+
+  function makeDownloadButton(kind) {
+    var btn = el("button", "mm-download-btn");
+    btn.type = "button";
+    btn.setAttribute("data-export-kind", kind);
+    btn.appendChild(makeDownloadIcon());
+    btn.appendChild(el("span", null, "下載目前圖片"));
+    btn.addEventListener("click", function () {
+      downloadCurrentDiagram(kind, btn);
+    });
+    return btn;
+  }
+
+  function setTabs() {
+    var buttons = document.querySelectorAll(".tabs button");
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i].getAttribute("data-mode") === mode;
+      buttons[i].className = on ? "on" : "";
+      buttons[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  function drawMindMapLines() {
+    var canvas = panel.querySelector(".mm-canvas");
+    var svg = panel.querySelector(".mm-lines");
+    var root = panel.querySelector(".mm-root");
+    if (!canvas || !svg || !root) return;
+    if (window.innerWidth < 960) {
+      svg.innerHTML = "";
+      return;
+    }
+    var base = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(canvas.scrollWidth));
+    var h = Math.max(1, Math.round(canvas.scrollHeight));
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+
+    var rBox = root.getBoundingClientRect();
+    var rLeftX = rBox.left - base.left;
+    var rRightX = rBox.right - base.left;
+    var rMidY = rBox.top - base.top + rBox.height / 2;
+
+    var paths = [];
+    mindMapBranches.forEach(function (b) {
+      var branchEl = canvas.querySelector('[data-branch-id="' + b.id + '"]');
+      var headEl = branchEl && branchEl.querySelector(".mm-branch-head");
+      if (!branchEl || !headEl) return;
+      var dim = activeBranchFilter !== "all" && activeBranchFilter !== b.id;
+      var opacity = dim ? "0.22" : "0.88";
+
+      var hBox = headEl.getBoundingClientRect();
+      var hMidY = hBox.top - base.top + hBox.height / 2;
+      var sx = b.side === "left" ? rLeftX : rRightX;
+      var ex = b.side === "left" ? (hBox.right - base.left) : (hBox.left - base.left);
+      var cx = (sx + ex) / 2;
+      paths.push(
+        '<path d="M ' + sx.toFixed(1) + ' ' + rMidY.toFixed(1) +
+        ' C ' + cx.toFixed(1) + ' ' + rMidY.toFixed(1) + ', ' +
+        cx.toFixed(1) + ' ' + hMidY.toFixed(1) + ', ' +
+        ex.toFixed(1) + ' ' + hMidY.toFixed(1) +
+        '" fill="none" stroke="' + b.stroke + '" stroke-width="3.5" stroke-linecap="round" opacity="' + opacity + '" />'
+      );
+
+      if (!collapsedBranches[b.id]) {
+        var leaves = branchEl.querySelectorAll(".mm-leaf");
+        for (var i = 0; i < leaves.length; i++) {
+          var lBox = leaves[i].getBoundingClientRect();
+          var lMidY = lBox.top - base.top + lBox.height / 2;
+          var lsx = b.side === "left" ? (hBox.left - base.left) : (hBox.right - base.left);
+          var lex = b.side === "left" ? (lBox.right - base.left) : (lBox.left - base.left);
+          var lcx = (lsx + lex) / 2;
+          paths.push(
+            '<path d="M ' + lsx.toFixed(1) + ' ' + hMidY.toFixed(1) +
+            ' C ' + lcx.toFixed(1) + ' ' + hMidY.toFixed(1) + ', ' +
+            lcx.toFixed(1) + ' ' + lMidY.toFixed(1) + ', ' +
+            lex.toFixed(1) + ' ' + lMidY.toFixed(1) +
+            '" fill="none" stroke="' + b.stroke + '" stroke-width="2.5" stroke-linecap="round" opacity="' + (dim ? "0.18" : "0.65") + '" />'
+          );
+        }
+      }
+    });
+    svg.innerHTML = paths.join("");
+  }
+
+  function renderMindMap() {
+    clear(panel);
+    var stage = el("section", "mm-stage");
+    var toolbar = el("div", "mm-toolbar");
+
+    var leftTools = el("div", "mm-toolbar-group");
+    var expandAll = el("button", "mm-tool-btn", "全部展開");
+    expandAll.type = "button";
+    expandAll.addEventListener("click", function () {
+      collapsedBranches = {};
+      renderMindMap();
+    });
+    var collapseAll = el("button", "mm-tool-btn", "只看主幹");
+    collapseAll.type = "button";
+    collapseAll.addEventListener("click", function () {
+      mindMapBranches.forEach(function (b) { collapsedBranches[b.id] = true; });
+      renderMindMap();
+    });
+    leftTools.appendChild(expandAll);
+    leftTools.appendChild(collapseAll);
+    leftTools.appendChild(makeDownloadButton("mindmap"));
+
+    var filterTools = el("div", "mm-toolbar-group");
+    var allBtn = el("button", "mm-tool-btn" + (activeBranchFilter === "all" ? " active" : ""), "全部主題");
+    allBtn.type = "button";
+    allBtn.addEventListener("click", function () {
+      activeBranchFilter = "all";
+      renderMindMap();
+    });
+    filterTools.appendChild(allBtn);
+    mindMapBranches.forEach(function (b) {
+      var fb = el("button", "mm-tool-btn" + (activeBranchFilter === b.id ? " active" : ""), b.title);
+      fb.type = "button";
+      fb.addEventListener("click", function () {
+        activeBranchFilter = activeBranchFilter === b.id ? "all" : b.id;
+        if (activeBranchFilter === b.id) collapsedBranches[b.id] = false;
+        renderMindMap();
+      });
+      filterTools.appendChild(fb);
+    });
+
+    toolbar.appendChild(leftTools);
+    toolbar.appendChild(filterTools);
+    stage.appendChild(toolbar);
+
+    var canvas = el("div", "mm-canvas");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "mm-lines");
+    svg.setAttribute("aria-hidden", "true");
+    canvas.appendChild(svg);
+
+    var board = el("div", "mm-board");
+    var leftCol = el("div", "mm-col mm-col-left");
+    var centerWrap = el("div", "mm-center-wrap");
+    var rightCol = el("div", "mm-col mm-col-right");
+
+    var root = el("div", "mm-root");
+    root.appendChild(el("span", "mm-root-kicker", "核心主題"));
+    root.appendChild(el("strong", null, "神祕的天空"));
+    root.appendChild(el("span", null, "太陽・太陽系・四季星空"));
+    centerWrap.appendChild(root);
+
+    function buildBranch(b) {
+      var isCollapsed = !!collapsedBranches[b.id];
+      var isDimmed = activeBranchFilter !== "all" && activeBranchFilter !== b.id;
+      var branch = el("div", "mm-branch " + b.tone + (isCollapsed ? " collapsed" : "") + (isDimmed ? " dimmed" : ""));
+      branch.setAttribute("data-branch-id", b.id);
+
+      var head = el("button", "mm-branch-head");
+      head.type = "button";
+      head.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+      var top = el("div", "mm-branch-top");
+      top.appendChild(el("span", "mm-branch-tag", b.tag));
+      top.appendChild(el("span", "mm-toggle-chip", isCollapsed ? "+" : "−"));
+      head.appendChild(top);
+      head.appendChild(el("strong", null, b.title));
+      head.appendChild(el("small", null, b.summary));
+      head.addEventListener("click", function () {
+        collapsedBranches[b.id] = !collapsedBranches[b.id];
+        renderMindMap();
+      });
+
+      var leaves = el("div", "mm-leaves");
+      b.leaves.forEach(function (leaf) {
+        var box = el("article", "mm-leaf");
+        box.appendChild(el("b", null, leaf.title));
+        box.appendChild(el("p", null, leaf.body));
+        if (leaf.pills && leaf.pills.length) {
+          var pills = el("div", "mm-pills");
+          leaf.pills.forEach(function (txt) {
+            pills.appendChild(el("span", "mm-pill", txt));
+          });
+          box.appendChild(pills);
+        }
+        leaves.appendChild(box);
+      });
+
+      if (b.side === "left") {
+        branch.appendChild(leaves);
+        branch.appendChild(head);
+      } else {
+        branch.appendChild(head);
+        branch.appendChild(leaves);
+      }
+      return branch;
+    }
+
+    mindMapBranches.forEach(function (b) {
+      if (b.side === "left") leftCol.appendChild(buildBranch(b));
+      else rightCol.appendChild(buildBranch(b));
+    });
+
+    board.appendChild(leftCol);
+    board.appendChild(centerWrap);
+    board.appendChild(rightCol);
+    canvas.appendChild(board);
+    stage.appendChild(canvas);
+    panel.appendChild(stage);
+
+    drawMindMapLines();
+    requestAnimationFrame(drawMindMapLines);
+  }
+
+  function drawFishboneLines() {
+    var canvas = panel.querySelector(".fb-canvas");
+    var svg = panel.querySelector(".fb-lines");
+    var tail = panel.querySelector(".fb-tail");
+    var head = panel.querySelector(".fb-head");
+    if (!canvas || !svg || !tail || !head) return;
+    if (window.innerWidth < 960) {
+      svg.innerHTML = "";
+      return;
+    }
+    var base = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(canvas.scrollWidth));
+    var h = Math.max(1, Math.round(canvas.scrollHeight));
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("width", String(w));
+    svg.setAttribute("height", String(h));
+
+    var tBox = tail.getBoundingClientRect();
+    var hBox = head.getBoundingClientRect();
+    var spineStartX = tBox.right - base.left;
+    var spineEndX = hBox.left - base.left;
+    var spineY = tBox.top - base.top + tBox.height / 2;
+
+    var parts = [
+      '<defs>' +
+        '<linearGradient id="fbSpineGrad" gradientUnits="userSpaceOnUse" x1="' + spineStartX.toFixed(1) + '" y1="' + spineY.toFixed(1) + '" x2="' + spineEndX.toFixed(1) + '" y2="' + spineY.toFixed(1) + '">' +
+          '<stop offset="0%" stop-color="#0f766e" />' +
+          '<stop offset="55%" stop-color="#0284c7" />' +
+          '<stop offset="100%" stop-color="#4f46e5" />' +
+        '</linearGradient>' +
+      '</defs>'
+    ];
+
+    parts.push(
+      '<line x1="' + spineStartX.toFixed(1) + '" y1="' + spineY.toFixed(1) +
+      '" x2="' + (spineEndX - 10).toFixed(1) + '" y2="' + spineY.toFixed(1) +
+      '" stroke="url(#fbSpineGrad)" stroke-width="6" stroke-linecap="round" />'
+    );
+    parts.push(
+      '<polygon points="' +
+      spineEndX.toFixed(1) + ',' + spineY.toFixed(1) + ' ' +
+      (spineEndX - 14).toFixed(1) + ',' + (spineY - 9).toFixed(1) + ' ' +
+      (spineEndX - 14).toFixed(1) + ',' + (spineY + 9).toFixed(1) +
+      '" fill="#4f46e5" />'
+    );
+
+    var preCard = canvas.querySelector(".fb-pre-card");
+    if (preCard) {
+      var pBox = preCard.getBoundingClientRect();
+      var px = tBox.left - base.left + tBox.width * 0.45;
+      var py1 = tBox.bottom - base.top;
+      var py2 = pBox.top - base.top;
+      var preDim = activeFishboneFilter !== "all" && activeFishboneFilter !== "pre";
+      parts.push(
+        '<line x1="' + px.toFixed(1) + '" y1="' + py1.toFixed(1) +
+        '" x2="' + px.toFixed(1) + '" y2="' + py2.toFixed(1) +
+        '" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 5" opacity="' + (preDim ? "0.25" : "0.85") + '" />'
+      );
+    }
+
+    var impactCard = canvas.querySelector(".fb-impact-card");
+    if (impactCard) {
+      var iBox = impactCard.getBoundingClientRect();
+      var ix = hBox.left - base.left + hBox.width * 0.55;
+      var iy1 = hBox.top - base.top;
+      var iy2 = iBox.bottom - base.top;
+      parts.push(
+        '<line x1="' + ix.toFixed(1) + '" y1="' + iy1.toFixed(1) +
+        '" x2="' + ix.toFixed(1) + '" y2="' + iy2.toFixed(1) +
+        '" stroke="#4f46e5" stroke-width="3" opacity="0.72" />'
+      );
+    }
+
+    fishboneRibs.forEach(function (r) {
+      var ribEl = canvas.querySelector('[data-rib-id="' + r.id + '"]');
+      var nodeEl = canvas.querySelector('[data-node-id="' + r.id + '"]');
+      if (!ribEl || !nodeEl) return;
+      var cBox = ribEl.getBoundingClientRect();
+      var nBox = nodeEl.getBoundingClientRect();
+      var nx = nBox.left - base.left + nBox.width / 2;
+      var cLeft = cBox.left - base.left;
+      var cRight = cBox.right - base.left;
+      var attachX = Math.max(cLeft + 44, Math.min(nx - 26, cRight - 44));
+      var cy = r.position === "top" ? (cBox.bottom - base.top) : (cBox.top - base.top);
+      var ny = r.position === "top" ? (nBox.top - base.top) : (nBox.bottom - base.top);
+      var dim = activeFishboneFilter !== "all" && activeFishboneFilter !== r.id;
+      var opacity = dim ? "0.22" : "0.92";
+
+      parts.push(
+        '<line x1="' + attachX.toFixed(1) + '" y1="' + cy.toFixed(1) +
+        '" x2="' + nx.toFixed(1) + '" y2="' + ny.toFixed(1) +
+        '" stroke="' + r.stroke + '" stroke-width="4" stroke-linecap="round" opacity="' + opacity + '" />'
+      );
+      parts.push(
+        '<circle cx="' + attachX.toFixed(1) + '" cy="' + cy.toFixed(1) +
+        '" r="5.5" fill="' + r.stroke + '" opacity="' + opacity + '" />'
+      );
+    });
+
+    svg.innerHTML = parts.join("");
+  }
+
+  function renderFishbone() {
+    clear(panel);
+    var stage = el("section", "fb-stage");
+    var toolbar = el("div", "fb-toolbar");
+
+    var leftTools = el("div", "mm-toolbar-group");
+    var expandAll = el("button", "mm-tool-btn", "全部展開");
+    expandAll.type = "button";
+    expandAll.addEventListener("click", function () {
+      collapsedRibs = {};
+      renderFishbone();
+    });
+    var collapseAll = el("button", "mm-tool-btn", "只看主骨");
+    collapseAll.type = "button";
+    collapseAll.addEventListener("click", function () {
+      fishboneRibs.forEach(function (r) { collapsedRibs[r.id] = true; });
+      renderFishbone();
+    });
+    leftTools.appendChild(expandAll);
+    leftTools.appendChild(collapseAll);
+    leftTools.appendChild(makeDownloadButton("fishbone"));
+
+    var filterTools = el("div", "mm-toolbar-group");
+    var allBtn = el("button", "mm-tool-btn" + (activeFishboneFilter === "all" ? " active" : ""), "全部季節");
+    allBtn.type = "button";
+    allBtn.addEventListener("click", function () {
+      activeFishboneFilter = "all";
+      renderFishbone();
+    });
+    filterTools.appendChild(allBtn);
+
+    var preBtn = el("button", "mm-tool-btn" + (activeFishboneFilter === "pre" ? " active" : ""), "原理基礎");
+    preBtn.type = "button";
+    preBtn.addEventListener("click", function () {
+      activeFishboneFilter = activeFishboneFilter === "pre" ? "all" : "pre";
+      renderFishbone();
+    });
+    filterTools.appendChild(preBtn);
+
+    fishboneRibs.forEach(function (r) {
+      var fb = el("button", "mm-tool-btn" + (activeFishboneFilter === r.id ? " active" : ""), r.filterLabel);
+      fb.type = "button";
+      fb.addEventListener("click", function () {
+        activeFishboneFilter = activeFishboneFilter === r.id ? "all" : r.id;
+        if (activeFishboneFilter === r.id) collapsedRibs[r.id] = false;
+        renderFishbone();
+      });
+      filterTools.appendChild(fb);
+    });
+
+    var goOrder = el("button", "fb-cta-btn", "去做排序練習 →");
+    goOrder.type = "button";
+    goOrder.addEventListener("click", function () {
+      mode = "order";
+      setTabs();
+      renderers[mode]();
+    });
+
+    toolbar.appendChild(leftTools);
+    toolbar.appendChild(filterTools);
+    toolbar.appendChild(goOrder);
+    stage.appendChild(toolbar);
+
+    var canvas = el("div", "fb-canvas");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "fb-lines");
+    svg.setAttribute("aria-hidden", "true");
+    canvas.appendChild(svg);
+
+    var diagram = el("div", "fb-diagram");
+    var topRow = el("div", "fb-top-ribs");
+    var spineRow = el("div", "fb-spine-row");
+    var bottomRow = el("div", "fb-bottom-ribs");
+
+    function buildRib(r) {
+      var isCollapsed = !!collapsedRibs[r.id];
+      var isDimmed = activeFishboneFilter !== "all" && activeFishboneFilter !== r.id;
+      var isFocused = activeFishboneFilter === r.id;
+      var rib = el(
+        "article",
+        "fb-rib " + r.tone + (isCollapsed ? " collapsed" : "") + (isDimmed ? " dimmed" : "") + (isFocused ? " focused" : "")
+      );
+      rib.setAttribute("data-rib-id", r.id);
+
+      var headBtn = el("button", "fb-rib-head");
+      headBtn.type = "button";
+      headBtn.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+      var meta = el("div", "fb-rib-meta");
+      meta.appendChild(el("span", "fb-year-badge", r.year));
+      meta.appendChild(el("span", "mm-toggle-chip", isCollapsed ? "+" : "−"));
+      headBtn.appendChild(meta);
+      headBtn.appendChild(el("strong", null, r.title));
+      headBtn.appendChild(el("small", null, r.summary));
+      headBtn.addEventListener("click", function () {
+        collapsedRibs[r.id] = !collapsedRibs[r.id];
+        renderFishbone();
+      });
+      rib.appendChild(headBtn);
+
+      var subs = el("div", "fb-subbones");
+      r.subbones.forEach(function (sb) {
+        var box = el("div", "fb-subbone");
+        var top = el("div", "fb-subbone-top");
+        top.appendChild(el("span", "fb-role-tag", sb.role));
+        top.appendChild(el("b", null, sb.title));
+        box.appendChild(top);
+        box.appendChild(el("p", null, sb.body));
+        if (sb.pills && sb.pills.length) {
+          var pills = el("div", "mm-pills");
+          sb.pills.forEach(function (txt) {
+            pills.appendChild(el("span", "mm-pill", txt));
+          });
+          box.appendChild(pills);
+        }
+        subs.appendChild(box);
+      });
+      rib.appendChild(subs);
+      return rib;
+    }
+
+    topRow.appendChild(buildRib(fishboneRibs[0]));
+    topRow.appendChild(buildRib(fishboneRibs[2]));
+
+    var impactCard = el("aside", "fb-side-card fb-impact-card b-blue");
+    impactCard.appendChild(el("span", "fb-side-tag", "魚頭總結 · 必考陷阱"));
+    impactCard.appendChild(el("strong", null, "三個最容易考錯的地方"));
+    var impactList = el("ul", "fb-impact-list");
+    [
+      "① 夏至離太陽最遠！熱是因為太陽直射面積小、能量集中",
+      "② 冬至是白天最短的一天，但不是氣溫最低的那一天",
+      "③ 獵戶座（冬）與天蠍座（夏）分別在天空兩側，永不相見"
+    ].forEach(function (line) {
+      impactList.appendChild(el("li", null, line));
+    });
+    impactCard.appendChild(impactList);
+    topRow.appendChild(impactCard);
+
+    var preDim = activeFishboneFilter !== "all" && activeFishboneFilter !== "pre";
+    var tailBtn = el("button", "fb-tail" + (preDim ? " dimmed" : ""));
+    tailBtn.type = "button";
+    tailBtn.appendChild(el("span", null, "魚尾 · 運行基礎"));
+    tailBtn.appendChild(el("strong", null, "地軸傾斜 23.5° ＋ 公轉"));
+    tailBtn.addEventListener("click", function () {
+      activeFishboneFilter = activeFishboneFilter === "pre" ? "all" : "pre";
+      renderFishbone();
+    });
+    spineRow.appendChild(tailBtn);
+
+    fishboneRibs.forEach(function (r) {
+      var wrap = el("div", "fb-node-wrap");
+      var isAct = activeFishboneFilter === r.id;
+      var isDim = activeFishboneFilter !== "all" && activeFishboneFilter !== r.id;
+      var node = el("button", "fb-node " + r.tone + (isAct ? " active" : "") + (isDim ? " dimmed" : ""));
+      node.type = "button";
+      node.setAttribute("data-node-id", r.id);
+      node.appendChild(el("b", null, r.year));
+      node.appendChild(el("small", null, r.nodeSub));
+      node.addEventListener("click", function () {
+        activeFishboneFilter = activeFishboneFilter === r.id ? "all" : r.id;
+        if (activeFishboneFilter === r.id) collapsedRibs[r.id] = false;
+        renderFishbone();
+      });
+      wrap.appendChild(node);
+      spineRow.appendChild(wrap);
+    });
+
+    var headBox = el("div", "fb-head");
+    headBox.appendChild(el("span", null, "魚頭 · 四季變化結果"));
+    headBox.appendChild(el("strong", null, "太陽軌跡與四季星空有規律循環"));
+    spineRow.appendChild(headBox);
+
+    var preCard = el("aside", "fb-side-card fb-pre-card b-slate" + (preDim ? " dimmed" : ""));
+    preCard.appendChild(el("span", "fb-side-tag", "基礎觀念 · 影子與方向"));
+    preCard.appendChild(el("strong", null, "自轉造成晝夜，影與日相反"));
+    preCard.appendChild(el("p", null, "地球由西向東自轉（北極俯視逆時針），造成晝夜交替與星星繞北極星逆時針旋轉。"));
+    preCard.appendChild(el("p", "fb-warn-note", "口訣：高度角越高、影子越短；影子與太陽方位差 180°！"));
+    bottomRow.appendChild(preCard);
+    bottomRow.appendChild(buildRib(fishboneRibs[1]));
+    bottomRow.appendChild(buildRib(fishboneRibs[3]));
+
+    diagram.appendChild(topRow);
+    diagram.appendChild(spineRow);
+    diagram.appendChild(bottomRow);
+    canvas.appendChild(diagram);
+    stage.appendChild(canvas);
+    panel.appendChild(stage);
+
+    drawFishboneLines();
+    requestAnimationFrame(drawFishboneLines);
+  }
+
+  function sheet(tag, title) {
+    var box = el("section", "sheet");
+    box.appendChild(el("span", "tag", tag));
+    box.appendChild(el("h2", null, title));
+    return box;
+  }
+
+  function para(box, text) {
+    box.appendChild(el("p", null, text));
+  }
+
+  function renderNotes() {
+    clear(panel);
+    var body = el("div", "mode-body");
+    body.appendChild(el("p", "hint", "這是自然 L3 的全部重點（含課本與補充教材）。看完再去翻口訣。"));
+    var grid = el("div", "sheets-grid");
+
+    var s1 = sheet("活動 1 · 觀測太陽", "太陽高度角、影子與觀測工具");
+    para(s1, "太陽高度角＝太陽、物體頂端到影子末端的連線，與地面之間的夾角。觀測時不可以用眼睛直視太陽，改用「吸管＋棉線＋量角器＋方位盤」或戶外固定物體的影子測量。");
+    var f1 = el("div", "facts-grid");
+    [
+      ["角度與影長", "高度角越大，影子越短；高度角越低，影子越長。"],
+      ["方位差 180°", "影子和太陽方位完全相反（例如太陽在東南，影子在西北）。"],
+      ["一天中變化", "高度角由小變大再變小（正午最大）；一天最高溫約在下午 1～2 時。"],
+      ["隔兩週以上", "相同地點和時間觀測，不同天太陽位置、方位和高度角都會改變；陰雨天可用 Stellarium 模擬。"]
+    ].forEach(function (p) {
+      var d = el("div");
+      d.appendChild(el("b", null, p[0]));
+      d.appendChild(el("span", null, p[1]));
+      f1.appendChild(d);
+    });
+    s1.appendChild(f1);
+    grid.appendChild(s1);
+
+    var s2 = sheet("活動 1 · 四季太陽", "嘉義地區四季代表日對照");
+    para(s2, "一年中太陽軌跡隨季節有規律地變化：春分到夏至中午高度角越來越大，夏至到冬至越來越小。");
+    var f2 = el("div", "facts-grid");
+    [
+      ["夏至（6 月）", "日出東偏北、日落西偏北；中午 12 時 90°（頭頂正上方），晝長夜短。"],
+      ["春分・秋分", "日出正東、日落正西；中午 12 時偏南 66°（補充理論寫 66.5°），晝夜相等。"],
+      ["冬至（12 月）", "日出東偏南、日落西偏南；中午 12 時偏南 43°（影子最長），晝短夜長。"],
+      ["自補核心原因", "地球自轉（由西向東）造成晝夜；地球公轉＋地軸傾斜 23.5° 造成四季。"]
+    ].forEach(function (p) {
+      var d = el("div");
+      d.appendChild(el("b", null, p[0]));
+      d.appendChild(el("span", null, p[1]));
+      f2.appendChild(d);
+    });
+    s2.appendChild(el("p", "note-warn", "考題陷阱：地球在冬至離太陽最近、夏至離太陽最遠！夏熱冬冷是因為夏季陽光直射面積小、能量集中；冬季斜射面積大、能量分散。"));
+    s2.appendChild(f2);
+    grid.appendChild(s2);
+
+    var s3 = sheet("活動 2 · 太陽系", "恆星、行星、衛星與八大行星");
+    para(s3, "宇宙結構由大到小：宇宙 ＞ 星系群 ＞ 星系（銀河）＞ 恆星（太陽）＞ 行星・彗星・小行星（地球）＞ 衛星（月球）。恆星內部進行「核融合」（氫轉變成氦），自己會發光發熱；行星與衛星都不會自己發光，只反射陽光。");
+    var f3 = el("div", "facts-grid");
+    [
+      ["類地行星（內側）", "水星（最小最近）、金星（480℃ 最熱・最近地）、地球（有生命）、火星（橘紅）。體積小、密度大、固態表面；水金無衛星。"],
+      ["類木行星（外側）", "木星（最大最多衛星）、土星（第二大、密度最小、有亮環）、天王星（最冷藍綠）、海王星（最遠藍色）。"],
+      ["核融合 vs 核分裂", "太陽與氫彈進行「核融合」；原子彈與核能發電廠進行「核分裂」。"],
+      ["冥王星為何除名", "2006 年 IAU 定義行星須能成球體並「清除軌道附近其他天體」，冥王星比月球還小且未做到，因而被排除。"]
+    ].forEach(function (p) {
+      var d = el("div");
+      d.appendChild(el("b", null, p[0]));
+      d.appendChild(el("span", null, p[1]));
+      f3.appendChild(d);
+    });
+    s3.appendChild(f3);
+    grid.appendChild(s3);
+
+    var s4 = sheet("活動 3 · 星星知識", "星等、光年、閃爍與星色");
+    para(s4, "夜晚看見的星星大部分是恆星。星星的亮度用「星等」表示，數值越小越亮：1 等星比 6 等星亮約 100 倍（每差 1 等差約 2.512 倍），比 1 等亮的是 0 等和負等。");
+    var f4 = el("div", "facts-grid");
+    [
+      ["常見星等記憶", "天狼星 -1.5 等（最亮）、織女星 0 等、牛郎星 0.8 等、北極星 2 等（不很亮）。"],
+      ["光年是「距離」", "光連續移動一年的距離，不是時間！例：織女星距地球約 25 光年。"],
+      ["為什麼一閃一閃", "從太空中看星星不會閃；星光穿過地球大氣層時，被流動氣流不規則折射才會閃爍。"],
+      ["顏色與表面溫度", "藍（極熱，11000° 以上）→ 白 → 黃（太陽約 6000K）→ 橙 → 紅（2500～3500°）。"]
+    ].forEach(function (p) {
+      var d = el("div");
+      d.appendChild(el("b", null, p[0]));
+      d.appendChild(el("span", null, p[1]));
+      f4.appendChild(d);
+    });
+    s4.appendChild(f4);
+    grid.appendChild(s4);
+
+    var s5 = sheet("活動 3 · 北極星與觀星", "找北極星、星座盤與觀星準備");
+    para(s5, "全天空目前由國際天文學聯合會（1930）劃分為 88 個星座。北極星（小熊座，勾陳一）接近地軸北端延長線，在北方天空幾乎固定不動（高度角 ≈ 當地緯度，南半球看不到），其他星星看起來繞著北極星逆時針旋轉。");
+    var f5 = el("div", "facts-grid");
+    [
+      ["春夏找北極星", "利用北斗七星（大熊座）：第 2 顆星連第 1 顆星，往第 1 顆星方向延長 5 倍。"],
+      ["秋冬找北極星", "利用仙后座：1-2 與 4-5 延長線交會點 A，連第 3 顆星往第 3 顆方向延長 5 倍。"],
+      ["星座盤用法", "面對北方，日期對準時間，「北」字朝下高舉、盤面朝自己；越靠南方天空的星座形狀變形越大。"],
+      ["觀星裝備與時機", "手電筒前貼「紅色玻璃紙」保護夜視力；選無月亮晴朗夜（農曆初一／三十或月蝕），也可搭配 Stellarium。"]
+    ].forEach(function (p) {
+      var d = el("div");
+      d.appendChild(el("b", null, p[0]));
+      d.appendChild(el("span", null, p[1]));
+      f5.appendChild(d);
+    });
+    s5.appendChild(f5);
+    grid.appendChild(s5);
+
+    var s6 = sheet("活動 3 · 四季星空", "春夏秋冬代表圖形與星座神話");
+    para(s6, "因地球繞太陽公轉，不同季節同一時間、地點看到的星星和星座不同；經過一年後同一天同一時刻會看到相同星空。");
+    var f6 = el("div", "facts-grid");
+    [
+      ["春季大三角", "大角星（牧夫座）、角宿一（室女座）、五帝座一（獅子座）；另有大熊座、小熊座。"],
+      ["夏季大三角", "織女一（天琴座）、河鼓二／牛郎星（天鷹座）、天津四（天鵝座）；另有天蠍座（心宿二）、人馬座。"],
+      ["秋季四邊形", "室宿一、室宿二、壁宿一（飛馬座）＋壁宿二（仙女座）；另有仙后座、英仙座、白羊座、雙魚座。"],
+      ["冬季大三角", "天狼星（大犬座）、南河三（小犬座）、參宿四（獵戶座）；另有金牛座（畢宿五、昴宿星團）、雙子座、御夫座。"]
+    ].forEach(function (p) {
+      var d = el("div");
+      d.appendChild(el("b", null, p[0]));
+      d.appendChild(el("span", null, p[1]));
+      f6.appendChild(d);
+    });
+    s6.appendChild(el("p", "note-warn", "神話故事：獵戶座（冬季）與天蠍座（夏季）永遠不相見；中國北斗七星有「一行和尚救七隻小豬」傳說；西方天鷹座為宙斯化老鷹故事。"));
+    s6.appendChild(f6);
+    grid.appendChild(s6);
+
+    body.appendChild(grid);
+    panel.appendChild(body);
+  }
+
+  function renderKou() {
+    clear(panel);
+    var body = el("div", "mode-body");
+    body.appendChild(el("p", "hint", "點卡片翻面。六句都背熟了，再去配對與排序。"));
+    var grid = el("div", "kou-grid");
+    cards.forEach(function (c) {
+      var b = el("button", "card");
+      b.type = "button";
+      b.setAttribute("aria-expanded", "false");
+      var tag = el("span", "tag", c.tag);
+      var strong = el("strong", null, c.front);
+      var sub = el("span", "sub", "點一下看意思");
+      b.appendChild(tag);
+      b.appendChild(strong);
+      b.appendChild(sub);
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") === "true";
+        b.setAttribute("aria-expanded", open ? "false" : "true");
+        strong.textContent = open ? c.front : c.back;
+        sub.textContent = open ? "點一下看意思" : "再點一次收起";
+      });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+    panel.appendChild(body);
+  }
+
+  var setIndex = 0;
+  function renderMatch() {
+    clear(panel);
+    var body = el("div", "mode-body");
+
+    var setBar = el("div", "set-bar");
+    sets.forEach(function (s, idx) {
+      var sb = el("button", "mm-tool-btn" + (idx === setIndex ? " active" : ""), s.name);
+      sb.type = "button";
+      sb.addEventListener("click", function () {
+        setIndex = idx;
+        renderMatch();
+      });
+      setBar.appendChild(sb);
+    });
+    body.appendChild(setBar);
+
+    var set = sets[setIndex];
+    var pairs = set.pairs.map(function (p, i) { return { id: i, left: p[0], right: p[1] }; });
+    var left = shuffle(pairs);
+    var right = shuffle(pairs);
+    var picked = null;
+    var done = {};
+    body.appendChild(el("p", "hint", set.name + " · 先點左邊，再點右邊配得上的。"));
+    var status = el("p", "score", "完成 0／" + pairs.length);
+    body.appendChild(status);
+    var msg = el("p", "msg", "");
+    var cols = el("div", "match-cols");
+    var leftWrap = el("div");
+    var rightWrap = el("div");
+    var leftBox = el("div", "row");
+    var rightBox = el("div", "row");
+    leftWrap.appendChild(el("p", "ey", "名詞／項目"));
+    leftWrap.appendChild(leftBox);
+    rightWrap.appendChild(el("p", "ey", "重點說明"));
+    rightWrap.appendChild(rightBox);
+    cols.appendChild(leftWrap);
+    cols.appendChild(rightWrap);
+    body.appendChild(cols);
+    body.appendChild(msg);
+    panel.appendChild(body);
+
+    function paint() {
+      var n = Object.keys(done).length;
+      status.textContent = "完成 " + n + "／" + pairs.length;
+      clear(leftBox); clear(rightBox);
+      left.forEach(function (item) {
+        var b = el("button", "choice", item.left);
+        b.type = "button";
+        if (done[item.id]) { b.className = "choice good"; b.disabled = true; }
+        else if (picked && picked.side === "l" && picked.id === item.id) b.className = "choice pick";
+        b.addEventListener("click", function () { choose("l", item.id); });
+        leftBox.appendChild(b);
+      });
+      right.forEach(function (item) {
+        var b = el("button", "choice", item.right);
+        b.type = "button";
+        if (done[item.id]) { b.className = "choice good"; b.disabled = true; }
+        else if (picked && picked.side === "r" && picked.id === item.id) b.className = "choice pick";
+        b.addEventListener("click", function () { choose("r", item.id); });
+        rightBox.appendChild(b);
+      });
+      if (n === pairs.length && !body.querySelector(".next")) {
+        msg.className = "msg good";
+        msg.textContent = "這一組全部配對成功！";
+        var nextIdx = (setIndex + 1) % sets.length;
+        var btn = el("button", "next", "換下一組：" + sets[nextIdx].name);
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          setIndex = nextIdx;
+          renderMatch();
+        });
+        body.appendChild(btn);
+      }
+    }
+    function choose(side, id) {
+      if (done[id]) return;
+      if (!picked) { picked = { side: side, id: id }; msg.textContent = ""; msg.className = "msg"; paint(); return; }
+      if (picked.side === side) { picked = { side: side, id: id }; paint(); return; }
+      if (picked.id === id) {
+        done[id] = true;
+        picked = null;
+        msg.className = "msg good";
+        msg.textContent = "對了！";
+      } else {
+        picked = null;
+        msg.className = "msg bad";
+        msg.textContent = "這兩個不是一組，再試一次。";
+      }
+      paint();
+    }
+    paint();
+  }
+
+  var orderIndex = 0;
+  function renderOrder() {
+    clear(panel);
+    var body = el("div", "mode-body");
+
+    var banner = el("div", "time-banner");
+    banner.appendChild(el("span", null, "想先複習四季太陽運行與星空脈絡？"));
+    var toFishbone = el("button", null, "查看四季脈絡圖 →");
+    toFishbone.type = "button";
+    toFishbone.addEventListener("click", function () {
+      mode = "fishbone";
+      setTabs();
+      renderers[mode]();
+    });
+    banner.appendChild(toFishbone);
+    body.appendChild(banner);
+
+    var setBar = el("div", "set-bar");
+    orderSets.forEach(function (os, idx) {
+      var ob = el("button", "mm-tool-btn" + (idx === orderIndex ? " active" : ""), os.name);
+      ob.type = "button";
+      ob.addEventListener("click", function () {
+        orderIndex = idx;
+        renderOrder();
+      });
+      setBar.appendChild(ob);
+    });
+    body.appendChild(setBar);
+
+    var cur = orderSets[orderIndex];
+    body.appendChild(el("p", "hint", cur.name + " · " + cur.hint));
+    var step = 0;
+    var shuffledIdx = shuffle(cur.items.map(function (e, i) { return i; }));
+    var slots = el("div");
+    var choices = el("div", "row");
+    var msg = el("p", "msg", "先點第 1 個。");
+    body.appendChild(slots);
+    body.appendChild(choices);
+    body.appendChild(msg);
+    panel.appendChild(body);
+
+    function drawSlots() {
+      clear(slots);
+      cur.items.forEach(function (e, i) {
+        var s = el("div", "slot");
+        var n = el("span", "n", String(i + 1));
+        s.appendChild(n);
+        if (i < step) {
+          s.className = "slot good";
+          s.appendChild(el("b", null, e.k + " — " + e.d));
+        } else {
+          s.appendChild(document.createTextNode("？"));
+        }
+        slots.appendChild(s);
+      });
+    }
+    function drawChoices() {
+      clear(choices);
+      if (step >= cur.items.length) {
+        msg.className = "msg good";
+        msg.textContent = cur.doneMsg;
+        var nextIdx = (orderIndex + 1) % orderSets.length;
+        var btn = el("button", "next", "挑戰下一關：" + orderSets[nextIdx].name);
+        btn.type = "button";
+        btn.addEventListener("click", function () {
+          orderIndex = nextIdx;
+          renderOrder();
+        });
+        body.appendChild(btn);
+        return;
+      }
+      shuffledIdx.forEach(function (idx) {
+        if (idx < step) return;
+        var e = cur.items[idx];
+        var b = el("button", "choice");
+        b.type = "button";
+        b.appendChild(el("b", null, e.k));
+        b.appendChild(el("small", null, e.d));
+        b.addEventListener("click", function () {
+          if (idx === step) {
+            step += 1;
+            msg.className = "msg good";
+            msg.textContent = "對，接著選第 " + (step + 1) + " 個。";
+            drawSlots();
+            drawChoices();
+          } else {
+            b.className = "choice bad";
+            msg.className = "msg bad";
+            msg.textContent = "還不是這個！先找第 " + (step + 1) + " 個。";
+            setTimeout(function () {
+              if (b.className === "choice bad") b.className = "choice";
+            }, 450);
+          }
+        });
+        choices.appendChild(b);
+      });
+    }
+    drawSlots();
+    drawChoices();
+  }
+
+  function renderQuiz() {
+    clear(panel);
+    var body = el("div", "mode-body");
+    var i = 0;
+    var correct = 0;
+    var locked = false;
+    var qEl = el("p", "quiz-q");
+    var score = el("p", "score");
+    var box = el("div", "row");
+    var why = el("p", "msg");
+    body.appendChild(score);
+    body.appendChild(qEl);
+    body.appendChild(box);
+    body.appendChild(why);
+    panel.appendChild(body);
+
+    function ask() {
+      locked = false;
+      var item = quiz[i];
+      score.textContent = "第 " + (i + 1) + "／" + quiz.length + " 題 · 答對 " + correct;
+      qEl.textContent = item.q;
+      why.textContent = "";
+      why.className = "msg";
+      clear(box);
+      var again = body.querySelector(".next");
+      if (again) again.remove();
+      item.options.forEach(function (text, idx) {
+        var b = el("button", "choice", text);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (locked) return;
+          locked = true;
+          var buttons = box.querySelectorAll("button");
+          for (var k = 0; k < buttons.length; k++) buttons[k].disabled = true;
+          if (idx === item.answer) {
+            correct += 1;
+            b.className = "choice good";
+            why.className = "msg good";
+            why.textContent = "對了。" + item.why;
+          } else {
+            b.className = "choice bad";
+            buttons[item.answer].className = "choice good";
+            why.className = "msg";
+            why.textContent = item.why;
+          }
+          score.textContent = "第 " + (i + 1) + "／" + quiz.length + " 題 · 答對 " + correct;
+          var btn = el("button", "next", i === quiz.length - 1 ? "看結果" : "下一題");
+          btn.type = "button";
+          btn.addEventListener("click", function () {
+            if (i === quiz.length - 1) finish();
+            else { i += 1; ask(); }
+          });
+          body.appendChild(btn);
+        });
+        box.appendChild(b);
+      });
+    }
+    function finish() {
+      clear(body);
+      body.appendChild(el("p", "hint", "答對 " + correct + "／" + quiz.length));
+      var note = correct >= 10
+        ? "觀念非常穩！記得夏至離太陽最遠卻最熱、星等越小越亮、光年是距離。"
+        : "錯的那幾題，回心智圖或口訣再複習一次。";
+      body.appendChild(el("p", "msg good", note));
+      body.appendChild(el("p", "hint", "必考提醒：嘉義春分秋分正午 66°（理論 66.5°），夏至 90°，冬至 43°；春夏北斗、秋冬仙后找北極星。"));
+      var retry = el("button", "next", "再考一次");
+      retry.type = "button";
+      retry.addEventListener("click", renderQuiz);
+      body.appendChild(retry);
+      if (window.openbotPage && window.openbotPage.sendMessage) {
+        var send = el("button", "next", "把分數留在訊息框");
+        send.type = "button";
+        send.style.marginTop = "8px";
+        send.addEventListener("click", function () {
+          window.openbotPage.sendMessage("神祕的天空小考 " + correct + "/" + quiz.length);
+        });
+        body.appendChild(send);
+      }
+    }
+    ask();
+  }
+
+  var renderers = {
+    mindmap: renderMindMap,
+    fishbone: renderFishbone,
+    note: renderNotes,
+    kou: renderKou,
+    match: renderMatch,
+    order: renderOrder,
+    quiz: renderQuiz
+  };
+
+  document.querySelector(".tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    mode = b.getAttribute("data-mode");
+    setTabs();
+    renderers[mode]();
+  });
+
+  window.addEventListener("resize", function () {
+    if (mode === "mindmap") drawMindMapLines();
+    if (mode === "fishbone") drawFishboneLines();
+  });
+
+  setTabs();
+  renderMindMap();
+})();
+</script>
+</body>
+</html>
