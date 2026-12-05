@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健康保衛戰｜Barry 中文互動複習</title>
+<style>
+  :root {
+    --font-sans: "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    --page: #f4f7fb;
+    --card: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --ink: #1e293b;
+    --muted: #475569;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --teal-bd: #5eead4;
+    --blue: #0284c7;
+    --blue-bg: #f0f9ff;
+    --blue-bd: #7dd3fc;
+    --indigo: #4338ca;
+    --indigo-bg: #eef2ff;
+    --indigo-bd: #a5b4fc;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --purple-bd: #c4b5fd;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-bd: #fcd34d;
+    --rose: #be123c;
+    --rose-bg: #fff1f2;
+    --rose-bd: #fda4af;
+    --green: #047857;
+    --green-bg: #ecfdf5;
+    --green-bd: #6ee7b7;
+    --focus: #d97706;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Hero */
+  .hero {
+    width: 100%;
+    padding: 18px 20px 24px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.2);
+  }
+
+  .hero-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.42);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background 150ms ease;
+  }
+
+  .back-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(28px, 4.5vw, 42px);
+    font-weight: 900;
+    line-height: 1.18;
+  }
+
+  .hero-lead {
+    margin: 8px 0 0;
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  /* Sticky Tabs */
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+
+  .tabs-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+    transition: all 150ms ease;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--blue-bd);
+    background: var(--blue-bg);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+  }
+
+  .tab-btn.parent-tab[aria-selected="true"] {
+    background: linear-gradient(135deg, #4338ca, #6d28d9);
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.28);
+  }
+
+  /* Main Container */
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 22px 16px 64px;
+  }
+
+  .panel[hidden] { display: none !important; }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+
+  .pill-btn {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+    transition: all 150ms ease;
+  }
+
+  .pill-btn:hover {
+    border-color: var(--teal-bd);
+    background: var(--teal-bg);
+  }
+
+  .pill-btn[aria-pressed="true"] {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+  }
+
+  /* ADHD-friendly Color Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .study-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-top: 7px solid var(--accent, var(--teal));
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .study-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .card-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--accent-bg, var(--teal-bg));
+    color: var(--accent, var(--teal));
+    margin-bottom: 10px;
+  }
+
+  .study-card h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .study-card h3 {
+    margin: 14px 0 8px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--accent, var(--teal));
+  }
+
+  .point-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .point-list li {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 17px;
+  }
+
+  .point-list li strong {
+    color: var(--accent, var(--ink));
+  }
+
+  .mini-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .mini-card {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--accent-bg, var(--surface));
+    border: 1.5px solid var(--accent-bd, var(--border));
+  }
+
+  .mini-card-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--accent, var(--ink));
+    margin-bottom: 4px;
+  }
+
+  /* Interactive 7-step handwashing chant */
+  .chant-wrap {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--green-bg);
+    border: 2px solid var(--green-bd);
+  }
+
+  .chant-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--green);
+    margin: 0 0 10px;
+  }
+
+  .chant-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chant-chip {
+    min-width: 58px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid var(--green-bd);
+    background: #ffffff;
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 900;
+    transition: all 150ms ease;
+  }
+
+  .chant-chip[aria-pressed="true"] {
+    background: var(--green);
+    border-color: var(--green);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(4, 120, 87, 0.26);
+  }
+
+  .chant-detail {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid var(--green-bd);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .callout-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--amber-bg);
+    border: 2px solid var(--amber-bd);
+    color: #78350f;
+    font-weight: 800;
+    font-size: 17px;
+  }
+
+  /* Practice Panels */
+  .notice-banner {
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--blue-bg);
+    border: 2px solid var(--blue-bd);
+    margin-bottom: 18px;
+    font-size: 17px;
+  }
+
+  .notice-banner strong { color: var(--blue); }
+
+  .remember-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .remember-card {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-left: 6px solid var(--accent, var(--teal));
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .remember-card strong {
+    display: block;
+    font-size: 17px;
+    color: var(--accent, var(--teal));
+    margin-bottom: 4px;
+  }
+
+  .practice-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 16px;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .progress-text {
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 12px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f766e, #0284c7);
+    transition: width 220ms ease;
+  }
+
+  .mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-divider {
+    margin: 22px 0 12px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: var(--indigo-bg);
+    border-left: 6px solid var(--indigo);
+    color: var(--indigo);
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .q-card {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  }
+
+  .q-card.is-correct {
+    border-color: var(--green-bd);
+    background: #f6fef9;
+  }
+
+  .q-card.is-wrong {
+    border-color: var(--rose-bd);
+    background: #fff7f8;
+  }
+
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .q-num {
+    flex-shrink: 0;
+    min-width: 42px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 12px;
+    background: var(--blue-bg);
+    border: 1.5px solid var(--blue-bd);
+    color: var(--blue);
+    font-size: 18px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-stem {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .opt-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .opt-list.tf-row {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    max-width: 380px;
+  }
+
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    transition: all 140ms ease;
+  }
+
+  .opt-btn:hover {
+    border-color: var(--blue-bd);
+    background: var(--blue-bg);
+  }
+
+  .opt-btn.selected {
+    border-color: var(--blue);
+    background: #dbeafe;
+    color: #0c4a6e;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
+  }
+
+  .opt-btn.tf-btn {
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    padding: 14px;
+  }
+
+  .opt-key {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .opt-btn.selected .opt-key {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .short-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    font-family: inherit;
+    font-size: 18px;
+    color: var(--ink);
+    background: #ffffff;
+  }
+
+  .short-input:focus {
+    border-color: var(--blue);
+  }
+
+  .q-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .hint-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--amber-bd);
+    background: var(--amber-bg);
+    color: var(--amber);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .hint-box {
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--amber-bg);
+    border: 1.5px solid var(--amber-bd);
+    color: #78350f;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .result-tag {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .result-tag.ok {
+    background: var(--green-bg);
+    border: 1.5px solid var(--green-bd);
+    color: var(--green);
+  }
+
+  .result-tag.bad {
+    background: var(--rose-bg);
+    border: 1.5px solid var(--rose-bd);
+    color: var(--rose);
+  }
+
+  .result-tag.self {
+    background: var(--indigo-bg);
+    border: 1.5px solid var(--indigo-bd);
+    color: var(--indigo);
+  }
+
+  .focus-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    padding: 13px 22px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 900;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.26);
+  }
+
+  .btn-secondary {
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-warn {
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--rose-bd);
+    background: var(--rose-bg);
+    color: var(--rose);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .score-box {
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 2px solid var(--teal-bd);
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.1);
+  }
+
+  .score-box h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: var(--teal);
+  }
+
+  /* Parent Lock & Answers */
+  .lock-card {
+    max-width: 620px;
+    margin: 24px auto;
+    padding: 28px 24px;
+    text-align: center;
+    background: #ffffff;
+    border: 2px solid var(--purple-bd);
+    border-radius: 24px;
+    box-shadow: 0 12px 28px rgba(109, 40, 217, 0.1);
+  }
+
+  .lock-card h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: var(--purple);
+  }
+
+  .lock-card p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    margin: 14px 0 22px;
+  }
+
+  .quick-chip {
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid var(--purple-bd);
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .quick-chip.wide-chip {
+    grid-column: span 2;
+  }
+
+  .quick-chip .qno {
+    color: var(--muted);
+    font-weight: 800;
+  }
+
+  .quick-chip .qans {
+    color: var(--purple);
+    font-weight: 900;
+  }
+
+  .ans-card {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-left: 6px solid var(--purple);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .ans-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .ans-pill {
+    display: inline-flex;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--purple-bg);
+    border: 1.5px solid var(--purple-bd);
+    color: var(--purple);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .ans-exp {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 16px 14px 20px; }
+    .tabs-inner { padding: 8px 10px; gap: 6px; }
+    .tab-btn { padding: 8px 12px; font-size: 15px; }
+    .wrap { padding: 16px 12px 48px; }
+    .study-card { padding: 18px 16px; }
+    .q-card { padding: 16px 14px; }
+    .q-stem { font-size: 18px; }
+    .opt-btn { font-size: 17px; padding: 12px 14px; }
+    .quick-chip.wide-chip { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <a class="back-btn" href="../../../../index.html">← 回 Barry 首頁</a>
+        <span class="hero-badge">中文 · 健康 · L3</span>
+      </div>
+      <h1>🛡️ 健康保衛戰</h1>
+      <p class="hero-lead">認識病毒性腸胃炎、做好防護與照護、善用健保資源</p>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="複習分區">
+    <div class="tabs-inner" role="tablist">
+      <button type="button" class="tab-btn" id="tab-cards" role="tab" aria-selected="true" aria-controls="panel-cards">🃏 重點卡片</button>
+      <button type="button" class="tab-btn" id="tab-q10" role="tab" aria-selected="false" aria-controls="panel-q10">🏡 生活情境（10 題）</button>
+      <button type="button" class="tab-btn" id="tab-q39" role="tab" aria-selected="false" aria-controls="panel-q39">🎯 挑戰練習（39 題）</button>
+      <button type="button" class="tab-btn parent-tab" id="tab-parent" role="tab" aria-selected="false" aria-controls="panel-parent">🔒 家長答案與解析</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- TAB 1: 重點卡片 -->
+    <section id="panel-cards" class="panel" role="tabpanel" aria-labelledby="tab-cards">
+      <div class="filter-bar" role="group" aria-label="重點主題篩選">
+        <button type="button" class="pill-btn" data-card-filter="all" aria-pressed="true">全部重點（5 張）</button>
+        <button type="button" class="pill-btn" data-card-filter="virus" aria-pressed="false">🦠 病毒來襲</button>
+        <button type="button" class="pill-btn" data-card-filter="prevent" aria-pressed="false">🧼 防護與洗手</button>
+        <button type="button" class="pill-btn" data-card-filter="care" aria-pressed="false">🍲 照護與消毒</button>
+        <button type="button" class="pill-btn" data-card-filter="nhi" aria-pressed="false">💳 健保資源</button>
+      </div>
+
+      <div class="card-grid" id="studyCardGrid">
+        <!-- Card 1 -->
+        <article class="study-card" data-topic="virus" style="--accent:#6d28d9; --accent-bg:#f5f3ff; --accent-bd:#c4b5fd;">
+          <span class="card-kicker">🦠 活動 1 · 病毒來襲</span>
+          <h2>什麼是病毒性腸胃炎？</h2>
+          <div class="mini-cards">
+            <div class="mini-card">
+              <div class="mini-card-title">輪狀病毒</div>
+              <div>感染者主要是<strong>五歲以下幼童</strong>。</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">諾羅病毒</div>
+              <div><strong>任何年齡層</strong>都可能感染；傳染力強、少量病毒就能致病，<strong>每年 11 月到 3 月</strong>是流行時期。</div>
+            </div>
+          </div>
+          <h3>常見症狀</h3>
+          <ul class="point-list">
+            <li>主要症狀：<strong>嘔吐、腹瀉</strong>，也可能出現<strong>發燒、沒精神</strong>。</li>
+            <li>注意區分：足癬（皮膚／黴菌感染）、水痘、登革熱都<strong>不是</strong>病毒性腸胃炎。</li>
+          </ul>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="study-card" data-topic="virus" style="--accent:#be123c; --accent-bg:#fff1f2; --accent-bd:#fda4af;">
+          <span class="card-kicker">⚠️ 傳染途徑 · 不要這樣做</span>
+          <h2>病毒怎麼跑進身體裡？</h2>
+          <ul class="point-list">
+            <li><strong>吃進受污染的水或食物：</strong>飲用生水（未煮沸的水）或吃未煮熟的食物（例如沒烤熟的肉、未熟貝類）、把過期食品留著吃。</li>
+            <li><strong>手口途徑傳播：</strong>摸到病人飛沫、碰觸過的物體表面、嘔吐物、排泄物或鞋底等不潔物品，沒有洗手就碰嘴巴、鼻子、眼睛或拿食物吃。</li>
+            <li><strong>共食與共用餐具：</strong>和生病的人共享食物（包含一起分食包裝餅乾）、共喝飲料、共用餐具或共用擦過鼻水的手帕。</li>
+            <li><strong>不衛生備餐：</strong>生食與熟食混在一起、掉地上的食物撿起來吃、擤鼻涕或邊咳嗽邊準備食物。</li>
+          </ul>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="study-card wide" data-topic="prevent" style="--accent:#047857; --accent-bg:#ecfdf5; --accent-bd:#6ee7b7;">
+          <span class="card-kicker">🧼 六大防護行動 · 個人衛生</span>
+          <h2>做到這些行為，降低感染機會！</h2>
+          <div class="mini-cards">
+            <div class="mini-card">
+              <div class="mini-card-title">1. 用肥皂澈底洗手</div>
+              <div>備餐、用餐及上廁所前後都要洗，不能只沖指尖。</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">2. 食材充分清洗</div>
+              <div>水果、蔬菜等食材洗乾淨再分食或烹煮。</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">3. 熟食與煮沸白開水</div>
+              <div>食物要充分煮熟、喝煮沸的水，避免生食（尤其是貝類）。</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">4. 生熟食器具分開</div>
+              <div>切生肉與切熟食／水果的刀具、砧板要分開。</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">5. 不共食、獨立餐具</div>
+              <div>為病患獨立準備餐具，不與病患共食或共用餐具。</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-title">6. 病患停止處理食物</div>
+              <div>生病時在家休息，不幫忙備餐或分發食物；打噴嚏摀口鼻、看診或生病時戴口罩。</div>
+            </div>
+          </div>
+
+          <div class="chant-wrap">
+            <p class="chant-title">🖐️ 點一點複習「正確洗手七字口訣」</p>
+            <div class="chant-buttons" id="chantButtons"></div>
+            <div class="chant-detail" id="chantDetail">點上方任何一個字，看看要洗哪個部位！</div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="study-card" data-topic="care" style="--accent:#b45309; --accent-bg:#fffbeb; --accent-bd:#fcd34d;">
+          <span class="card-kicker">🍲 照護與環境消毒</span>
+          <h2>感染後怎麼照顧自己與家人？</h2>
+          <h3>腸胃休息三步驟</h3>
+          <ul class="point-list">
+            <li><strong>1. 先暫時停止進食：</strong>讓腸胃休息，主要補充水分。</li>
+            <li><strong>2. 少量多餐、清淡飲食：</strong>不會噁心、嘔吐後，可選<strong>蒸蛋、蘋果泥、清淡嫩葉蔬菜</strong>等清淡好消化的食物。</li>
+            <li><strong>3. 避開刺激食物：</strong>不要吃<strong>油炸食物（如炸雞排）、過辣、過鹹、甜食、豆類及奶類</strong>。</li>
+          </ul>
+          <h3>保護家人與清潔</h3>
+          <ul class="point-list">
+            <li>病患<strong>在家休息</strong>，即使症狀減輕也要遵照醫療建議、避免傳給別人，並與健康的人分開生活空間。</li>
+            <li>清理嘔吐物或排泄物時，一定要<strong>戴口罩及手套</strong>。</li>
+          </ul>
+          <div class="callout-box">🧴 消毒重點：酒精對諾羅病毒效果不佳！要用稀釋含氯漂白水消毒（<strong>20 毫升漂白水 ＋ 1 公升清水</strong>）。</div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="study-card" data-topic="nhi" style="--accent:#0284c7; --accent-bg:#f0f9ff; --accent-bd:#7dd3fc;">
+          <span class="card-kicker">💳 活動 2 · 認識健保資源</span>
+          <h2>健保卡、健康存摺與領藥</h2>
+          <ul class="point-list">
+            <li><strong>健保卡上的資訊：</strong>全民健康保險圖案、姓名、身分證字號、出生年月日、<strong>IC 晶片</strong>（醫療院所讀取後可呈現部分就診相關資料）。不含家中寵物種類等無關資料。</li>
+            <li><strong>使用與保管原則：</strong>看診掛號、到醫療院所接種疫苗都要攜帶；屬重要個人資料，<strong>絕不可轉借給別人</strong>。</li>
+            <li><strong>健康存摺怎麼申請：</strong>可用<strong>電腦</strong>搜尋「健康存摺」、<strong>手機</strong>下載 APP「健保快易通」，或到健保署各分區辦理（不必一定要臨櫃）。</li>
+            <li><strong>健康存摺可查項目：</strong>門診就醫紀錄、住院與手術資料、用藥及過敏紀錄、預防接種資料，並可將身高、體重、血壓轉成統計圖追蹤變化（不是銀行存款帳戶，也不含興趣專長）。</li>
+            <li><strong>看診領藥：</strong>持處方箋與健保卡到<strong>健保特約藥局</strong>領藥，依照醫師說明按時服藥與休息，不自行增減藥量。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: 生活情境（10 題） -->
+    <section id="panel-q10" class="panel" role="tabpanel" aria-labelledby="tab-q10" hidden>
+      <div class="remember-grid">
+        <div class="remember-card" style="--accent:#0f766e;">
+          <strong>先記住｜防傳染</strong>
+          備餐、用餐、上廁所前後用肥皂洗手；食材洗淨煮熟，生熟食器具分開。
+        </div>
+        <div class="remember-card" style="--accent:#b45309;">
+          <strong>先記住｜照顧病患</strong>
+          不共食、不共用餐具；患者休息並停止處理食物，清理嘔吐物時做好防護。
+        </div>
+        <div class="remember-card" style="--accent:#0284c7;">
+          <strong>先記住｜就醫與健康資料</strong>
+          就醫帶健保卡；依醫囑領藥、服藥；健康存摺可查個人健康紀錄。
+        </div>
+      </div>
+
+      <div class="practice-toolbar">
+        <div class="progress-wrap">
+          <span class="progress-text" id="q10ProgressText">已作答 0 / 10 題</span>
+          <div class="progress-track"><div class="progress-fill" id="q10ProgressFill"></div></div>
+        </div>
+        <div class="mode-switch">
+          <button type="button" class="pill-btn" id="q10ModeFocus" aria-pressed="true">🎯 一次 1 題</button>
+          <button type="button" class="pill-btn" id="q10ModeAll" aria-pressed="false">📋 全部展開</button>
+        </div>
+      </div>
+
+      <div id="q10Container"></div>
+
+      <div class="focus-nav" id="q10FocusNav">
+        <button type="button" class="btn-secondary" id="q10PrevBtn">← 上一題</button>
+        <span id="q10FocusCounter" style="font-weight:900; color:var(--muted);">第 1 / 10 題</span>
+        <button type="button" class="btn-secondary" id="q10NextBtn">下一題 →</button>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn-primary" id="q10SubmitBtn">✅ 送出檢查</button>
+        <button type="button" class="btn-warn" id="q10RetryWrongBtn" hidden>🔁 只練錯題</button>
+        <button type="button" class="btn-secondary" id="q10ResetBtn">🔄 重新練習</button>
+      </div>
+
+      <div class="score-box" id="q10ScoreBox" hidden></div>
+    </section>
+
+    <!-- TAB 3: 挑戰練習（39 題） -->
+    <section id="panel-q39" class="panel" role="tabpanel" aria-labelledby="tab-q39" hidden>
+      <div class="notice-banner">
+        <strong>作答提醒：</strong>先讀完整題目，注意「最不適合、不是、所有」等限定詞。選擇題單選；複選題要選出全部正確項目。詳細解析與答案已獨立放在「🔒 家長答案與解析」分區。
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="題目範圍篩選">
+        <button type="button" class="pill-btn" data-q39-scope="all" aria-pressed="true">全部（1–39）</button>
+        <button type="button" class="pill-btn" data-q39-scope="tf" aria-pressed="false">一、是非題（1–16）</button>
+        <button type="button" class="pill-btn" data-q39-scope="single" aria-pressed="false">二、選擇題（17–35）</button>
+        <button type="button" class="pill-btn" data-q39-scope="multi" aria-pressed="false">三、複選題（36–37）</button>
+        <button type="button" class="pill-btn" data-q39-scope="short" aria-pressed="false">四、簡答題（38–39）</button>
+      </div>
+
+      <div class="practice-toolbar">
+        <div class="progress-wrap">
+          <span class="progress-text" id="q39ProgressText">已作答 0 / 39 題</span>
+          <div class="progress-track"><div class="progress-fill" id="q39ProgressFill"></div></div>
+        </div>
+        <div class="mode-switch">
+          <button type="button" class="pill-btn" id="q39ModeFocus" aria-pressed="true">🎯 一次 1 題</button>
+          <button type="button" class="pill-btn" id="q39ModeAll" aria-pressed="false">📋 全部展開</button>
+        </div>
+      </div>
+
+      <div id="q39Container"></div>
+
+      <div class="focus-nav" id="q39FocusNav">
+        <button type="button" class="btn-secondary" id="q39PrevBtn">← 上一題</button>
+        <span id="q39FocusCounter" style="font-weight:900; color:var(--muted);">第 1 / 39 題</span>
+        <button type="button" class="btn-secondary" id="q39NextBtn">下一題 →</button>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn-primary" id="q39SubmitBtn">✅ 完成對答案</button>
+        <button type="button" class="btn-warn" id="q39RetryWrongBtn" hidden>🔁 只練錯題</button>
+        <button type="button" class="btn-secondary" id="q39ResetBtn">🔄 清除重寫</button>
+      </div>
+
+      <div class="score-box" id="q39ScoreBox" hidden></div>
+    </section>
+
+    <!-- TAB 4: 家長答案與解析 -->
+    <section id="panel-parent" class="panel" role="tabpanel" aria-labelledby="tab-parent" hidden>
+      <div class="lock-card" id="parentLockBox">
+        <h2>🔒 家長答案與解析專區</h2>
+        <p>為了讓 Barry 先獨立思考再核對，這裡的答案與逐題解析預設收合。請家長需要對答案時再點擊開啟。</p>
+        <button type="button" class="btn-primary" id="unlockParentBtn">🔓 確認我是家長，開啟答案與解析</button>
+      </div>
+
+      <div id="parentContent" hidden>
+        <div class="practice-toolbar">
+          <div class="filter-bar" style="margin:0;">
+            <button type="button" class="pill-btn" id="parentShow39Btn" aria-pressed="true">🎯 挑戰練習 39 題答案與解析</button>
+            <button type="button" class="pill-btn" id="parentShow10Btn" aria-pressed="false">🏡 生活情境 10 題答案與說明</button>
+          </div>
+          <button type="button" class="btn-secondary" id="lockParentBtn">🔒 重新鎖上</button>
+        </div>
+
+        <div id="parent39Section">
+          <div class="section-divider">挑戰練習 39 題｜答案速查</div>
+          <div class="quick-grid" id="parent39Quick"></div>
+          <div class="section-divider">挑戰練習 39 題｜逐題解析</div>
+          <div id="parent39List"></div>
+        </div>
+
+        <div id="parent10Section" hidden>
+          <div class="section-divider">生活情境 10 題｜答案速查</div>
+          <div class="quick-grid" id="parent10Quick"></div>
+          <div class="section-divider">生活情境 10 題｜逐題說明</div>
+          <div id="parent10List"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+const CHANT_STEPS = [
+  { ch: '內', title: '內：搓手心', desc: '雙手手心互相搓洗。' },
+  { ch: '外', title: '外：搓手背', desc: '手心對著另一隻手的手背，交錯搓洗。' },
+  { ch: '夾', title: '夾：搓指縫', desc: '十指交錯，仔細搓洗手指縫隙。' },
+  { ch: '弓', title: '弓：搓指背', desc: '手指弓起，指背對掌心互相搓洗。' },
+  { ch: '大', title: '大：搓大拇指', desc: '握住大拇指轉動搓洗，雙手都要洗。' },
+  { ch: '立', title: '立：搓指尖', desc: '指尖立起來，在掌心畫圓搓洗指甲縫。' },
+  { ch: '腕', title: '腕：搓手腕', desc: '雙手手腕也要用肥皂搓洗乾淨，再用清水沖淨。' }
+];
+
+const Q10_DATA = [{"num": 1, "stem": "小晴摸過腸胃炎同學吐過的桌面，接著揉眼睛、拿點心吃。最需要改正哪件事？", "options": [{"key": "1", "sym": "①", "text": "先洗手再碰臉或食物"}, {"key": "2", "sym": "②", "text": "多喝汽水"}, {"key": "3", "sym": "③", "text": "和同學共用餐具"}], "answerDisplay": "①", "answer": "1", "explanation": "接觸病患接觸過的物品後，避免再碰眼、鼻、口或食物；先洗手。", "hint": "摸過病患碰過的地方後，在碰眼、鼻、口或食物前最需要先做什麼？"}, {"num": 2, "stem": "準備午餐時，哪一個做法比較安全？", "options": [{"key": "1", "sym": "①", "text": "生肉和水果用同一把刀"}, {"key": "2", "sym": "②", "text": "食材洗乾淨並煮熟"}, {"key": "3", "sym": "③", "text": "先嚐未熟的肉"}], "answerDisplay": "②", "answer": "2", "explanation": "食材先充分清洗，並煮熟後再食用；生熟食器具要分開。", "hint": "備餐要注意清潔、煮熟與生熟食分開。"}, {"num": 3, "stem": "同學感染諾羅病毒在家休息，哪一項做法正確？", "options": [{"key": "1", "sym": "①", "text": "請他幫大家分食物"}, {"key": "2", "sym": "②", "text": "和他共用水杯"}, {"key": "3", "sym": "③", "text": "讓他先休息，不處理食物"}], "answerDisplay": "③", "answer": "3", "explanation": "患者應在家休息，不處理食物，也不要共用食物或餐具。", "hint": "感染諾羅病毒時，應該休息還是幫大家分食物？"}, {"num": 4, "stem": "上完廁所後，預防腸胃道傳染病較好的做法是什麼？", "options": [{"key": "1", "sym": "①", "text": "用肥皂仔細洗手"}, {"key": "2", "sym": "②", "text": "只沖一下指尖"}, {"key": "3", "sym": "③", "text": "用衣服擦手"}], "answerDisplay": "①", "answer": "1", "explanation": "用肥皂清洗手心、手背、指縫、指尖與手腕等部位。", "hint": "上完廁所後，怎樣洗手才真的洗得乾淨？"}, {"num": 5, "stem": "家人需要清理病患的嘔吐物時，依課本的防護原則，應怎麼做？", "options": [{"key": "1", "sym": "①", "text": "戴好口罩和手套"}, {"key": "2", "sym": "②", "text": "徒手清理"}, {"key": "3", "sym": "③", "text": "請小孩靠近幫忙"}], "answerDisplay": "①", "answer": "1", "explanation": "處理嘔吐物或排泄物要做好防護，口罩和手套可減少接觸。", "hint": "清理嘔吐物時，需要哪兩樣防護裝備？"}, {"num": 6, "stem": "去診所掛號時，通常要帶什麼？", "options": [{"key": "1", "sym": "①", "text": "健保卡"}, {"key": "2", "sym": "②", "text": "交通卡"}, {"key": "3", "sym": "③", "text": "學生課本"}], "answerDisplay": "①", "answer": "1", "explanation": "就醫掛號要帶自己的健保卡，不借給別人使用。", "hint": "去診所看病掛號，哪一張卡是專門看診用的？"}, {"num": 7, "stem": "看完診拿到處方箋後，下一步通常是什麼？", "options": [{"key": "1", "sym": "①", "text": "到藥局領藥並照醫囑使用"}, {"key": "2", "sym": "②", "text": "把藥分給家人"}, {"key": "3", "sym": "③", "text": "自行增加藥量"}], "answerDisplay": "①", "answer": "1", "explanation": "依醫師指示到藥局領藥，並依照指示服用，不自行增減。", "hint": "拿到處方箋後應該去哪裡領藥、怎麼吃藥？"}, {"num": 8, "stem": "「健康存摺」可以幫助查詢哪一類資料？", "options": [{"key": "1", "sym": "①", "text": "就醫、用藥等健康資料"}, {"key": "2", "sym": "②", "text": "遊戲分數"}, {"key": "3", "sym": "③", "text": "同學的地址"}], "answerDisplay": "①", "answer": "1", "explanation": "健康存摺呈現個人健康相關資料，例如就醫、用藥或過敏資訊。", "hint": "「健康存摺」裡面存的是和什麼有關的個人資料？"}, {"num": 9, "stem": "小傑肚子不舒服，想吃東西。哪個選擇較適合腸胃休息？", "options": [{"key": "1", "sym": "①", "text": "清淡、容易消化的食物"}, {"key": "2", "sym": "②", "text": "炸雞排"}, {"key": "3", "sym": "③", "text": "辣味洋芋片"}], "answerDisplay": "①", "answer": "1", "explanation": "腸胃不適時選擇清淡、容易消化的食物；避免油膩刺激食物。", "hint": "肚子不舒服時，要選清淡好消化，還是油炸辛辣的食物？"}, {"num": 10, "stem": "家中有人腸胃炎，哪一組作法最能減少傳染機會？", "options": [{"key": "1", "sym": "①", "text": "共用餐具、少洗手"}, {"key": "2", "sym": "②", "text": "勤洗手、清潔環境並分開餐具"}, {"key": "3", "sym": "③", "text": "病人繼續準備餐點"}], "answerDisplay": "②", "answer": "2", "explanation": "手部清潔、環境清潔、餐具分開和患者休息都能降低傳染機會。", "hint": "想想保護家人的完整做法：洗手、環境清潔、分開餐具。"}];
+const Q39_DATA = [{"num": 1, "type": "tf", "stem": "早餐店的熟食若只咬一小口，即使中心還沒熟也沒有關係。", "options": [], "answerDisplay": "╳", "explanation": "食物應充分煮熟後再吃，未熟食物可能帶有病原體。", "hint": "注意「中心還沒熟」這幾個字，想想生食或未煮熟的食物安不安全。", "answer": "╳"}, {"num": 2, "type": "tf", "stem": "同學感染諾羅病毒時，暫時不和他共食、共用餐具，是降低傳染風險的做法。", "options": [], "answerDisplay": "○", "explanation": "病患接觸過的食物或餐具可能帶有病原體。", "hint": "想想同學感染病毒時，共食或共用餐具會發生什麼事？", "answer": "○"}, {"num": 3, "type": "tf", "stem": "手部看起來乾淨時，洗手只沖指尖就能預防病毒性腸胃炎。", "options": [], "answerDisplay": "╳", "explanation": "應清洗手心、手背、指縫、指尖與手腕等部位。", "hint": "注意「只沖指尖」這四個字，正確洗手要洗到哪些部位呢？", "answer": "╳"}, {"num": 4, "type": "tf", "stem": "看診時依照醫師說明用藥與休息，有助於身體恢復。", "options": [], "answerDisplay": "○", "explanation": "遵照醫師囑咐有助於復原。", "hint": "生病看診後，跟著醫師的指示做對恢復有幫助嗎？", "answer": "○"}, {"num": 5, "type": "tf", "stem": "健保卡上的姓名與身分證字號屬於個人資料，使用時要妥善保管。", "options": [], "answerDisplay": "○", "explanation": "健保卡含有個人識別資訊。", "hint": "姓名和身分證字號是屬於個人的重要資料嗎？", "answer": "○"}, {"num": 6, "type": "tf", "stem": "申請健康存摺一定要本人親自到健保署臨櫃辦理，不能用手機或電腦。", "options": [], "answerDisplay": "╳", "explanation": "健康存摺也可利用手機或電腦線上申請。", "hint": "注意「一定要…不能用手機或電腦」這句話太絕對了，想想健康存摺有哪些申請管道？", "answer": "╳"}, {"num": 7, "type": "tf", "stem": "身處診所或醫院時戴口罩，除了保護自己，也能降低傳給他人的機會。", "options": [], "answerDisplay": "○", "explanation": "口罩有助降低飛沫傳播風險。", "hint": "在診所或醫院人多、病菌多，戴口罩有什麼功用？", "answer": "○"}, {"num": 8, "type": "tf", "stem": "健保卡晶片由醫療院所讀取後，可以呈現部分就診相關資料。", "options": [], "answerDisplay": "○", "explanation": "晶片可由電腦讀取並顯示就診資料。", "hint": "想想看病插健保卡時，診所電腦讀取晶片會看到什麼？", "answer": "○"}, {"num": 9, "type": "tf", "stem": "不論在家、學校或外出用餐，良好衛生習慣都是自我照護的一部分。", "options": [], "answerDisplay": "○", "explanation": "衛生行為應在不同生活情境中維持。", "hint": "良好衛生習慣只在家裡才需要，還是走到哪裡都要做到？", "answer": "○"}, {"num": 10, "type": "tf", "stem": "感染諾羅病毒後，即使症狀減輕，仍應遵照醫療建議並注意避免傳染給別人。", "options": [], "answerDisplay": "○", "explanation": "生病時休息並避免傳播，可保護他人。", "hint": "症狀稍微減輕時，體內可能還有病毒嗎？還要注意什麼？", "answer": "○"}, {"num": 11, "type": "tf", "stem": "健康存摺只能查門診紀錄，無法查看用藥或過敏資訊。", "options": [], "answerDisplay": "╳", "explanation": "健康存摺還可查詢用藥、過敏、住院及預防接種等健康資料。", "hint": "注意「只能…無法查看」，回想健康存摺有哪些功能？", "answer": "╳"}, {"num": 12, "type": "tf", "stem": "腸胃不舒服時，選擇高油、高糖食物比清淡飲食更能讓腸胃休息。", "options": [], "answerDisplay": "╳", "explanation": "腸胃不適時應依醫囑選擇清淡、合適的飲食。", "hint": "腸胃不舒服時，需要「清淡飲食」還是「高油、高糖」？", "answer": "╳"}, {"num": 13, "type": "tf", "stem": "清理病患的嘔吐物或排泄物時，依照衛生指引戴上手套和口罩較安全。", "options": [], "answerDisplay": "○", "explanation": "防護裝備可降低接觸污染物與飛沫的風險。", "hint": "處理嘔吐物或排泄物時，戴手套和口罩是為了什麼？", "answer": "○"}, {"num": 14, "type": "tf", "stem": "若手摸過不潔物品又拿食物吃，手可能成為病毒或細菌傳播的媒介。", "options": [], "answerDisplay": "○", "explanation": "不衛生的接觸可能經由手與食物傳播病原體。", "hint": "手摸了不乾淨的東西又直接拿食物吃，病菌會怎麼跑進身體？", "answer": "○"}, {"num": 15, "type": "tf", "stem": "好朋友得了諾羅病毒時，只要是包裝餅乾，大家一起分食就一定不會有傳染風險。", "options": [], "answerDisplay": "╳", "explanation": "應避免與患者共食或共用餐具，並注意手部與物品清潔。", "hint": "注意「一定不會」這四個字！即使有包裝，一起分食會不會經過手接觸到？", "answer": "╳"}, {"num": 16, "type": "tf", "stem": "健保卡只要借給熟識的同學使用一次，就不會有個資或醫療紀錄問題。", "options": [], "answerDisplay": "╳", "explanation": "健保卡記載個人資料及醫療資訊，不應轉借他人。", "hint": "健保卡上有個人資料和醫療紀錄，可以隨便借別人用嗎？", "answer": "╳"}, {"num": 17, "type": "single", "stem": "健保卡可能包含個人與醫療相關資料。下列哪一項最不可能是卡片上的資料？", "options": [{"key": "1", "text": "預防接種資料"}, {"key": "2", "text": "個人醫療資料"}, {"key": "3", "text": "家中飼養的寵物種類"}, {"key": "4", "text": "個人基本資料"}], "answerDisplay": "③", "explanation": "寵物資料不是健保卡的個人醫療或識別資訊。", "hint": "注意題目問「最不可能」！把四個選項和健保卡資料比一比。", "answer": "3"}, {"num": 18, "type": "single", "stem": "小瑜第一次到診所完成掛號，最需要準備哪一樣？", "options": [{"key": "1", "text": "戶口名簿"}, {"key": "2", "text": "健保卡"}, {"key": "3", "text": "悠遊卡"}, {"key": "4", "text": "學生證照片"}], "answerDisplay": "②", "explanation": "看診掛號應攜帶健保卡。", "hint": "第一次去診所「掛號」，最關鍵要帶哪張卡？", "answer": "2"}, {"num": 19, "type": "single", "stem": "吃到未煮熟食物後出現腸胃不適，下列哪種症狀與病毒性腸胃炎最沒有關係？", "options": [{"key": "1", "text": "嘔吐"}, {"key": "2", "text": "發燒"}, {"key": "3", "text": "腹瀉"}, {"key": "4", "text": "足癬"}], "answerDisplay": "④", "explanation": "足癬是皮膚／黴菌感染，並非腸胃炎常見症狀。", "hint": "注意題目問「最沒有關係」！先找出哪三個是腸胃炎常見症狀。", "answer": "4"}, {"num": 20, "type": "single", "stem": "下列哪一項最直接說明維持個人衛生的好處？", "options": [{"key": "1", "text": "降低生病風險，維護健康"}, {"key": "2", "text": "保證每次考試都高分"}, {"key": "3", "text": "一定讓身高快速增加"}, {"key": "4", "text": "讓食物不必煮熟也安全"}], "answerDisplay": "①", "explanation": "良好衛生習慣可降低感染風險、維護身體健康。", "hint": "找找看哪個選項最直接和「身體健康、少生病」有關。", "answer": "1"}, {"num": 21, "type": "single", "stem": "下列哪個情境最需要使用健保卡？", "options": [{"key": "1", "text": "到醫療院所接種疫苗"}, {"key": "2", "text": "搭乘公車"}, {"key": "3", "text": "借圖書館的書"}, {"key": "4", "text": "和朋友外出用餐"}], "answerDisplay": "①", "explanation": "接種疫苗屬於醫療服務，需要健保卡等資料。", "hint": "找找看哪一個活動屬於「醫療服務」？", "answer": "1"}, {"num": 22, "type": "single", "stem": "食物處理不潔、飲水遭污染、環境髒亂，可能造成什麼結果？", "options": [{"key": "1", "text": "只會讓食物變難吃"}, {"key": "2", "text": "都可能增加感染疾病的風險"}, {"key": "3", "text": "只有飲水污染會影響健康"}, {"key": "4", "text": "只有環境髒亂會影響健康"}], "answerDisplay": "②", "explanation": "不潔的食物處理、受污染飲水及髒亂環境都可能增加感染風險。", "hint": "注意選項中的「只有」、「只會」是否太片面了。", "answer": "2"}, {"num": 23, "type": "single", "stem": "班級同樂會要分食水果，哪位同學的做法最安全？", "options": [{"key": "1", "text": "擤鼻涕後不洗手就切水果"}, {"key": "2", "text": "戴乾淨手套並先洗手再分水果"}, {"key": "3", "text": "邊咳嗽邊準備食物"}, {"key": "4", "text": "水果不清洗就直接分給大家"}], "answerDisplay": "②", "explanation": "先洗手並使用乾淨手套可減少手部污染；水果也要清洗。", "hint": "分食水果前要乾淨衛生，先淘汰不衛生的三個做法。", "answer": "2"}, {"num": 24, "type": "single", "stem": "飲用未煮沸的水或吃未煮熟的食物，最可能增加哪種感染風險？", "options": [{"key": "1", "text": "水痘"}, {"key": "2", "text": "足癬"}, {"key": "3", "text": "病毒性腸胃炎"}, {"key": "4", "text": "登革熱"}], "answerDisplay": "③", "explanation": "受污染飲水或未熟食物可能傳播病毒性腸胃炎。", "hint": "「未煮沸的水」和「未煮熟的食物」是透過嘴巴吃進去的，和哪種病有關？", "answer": "3"}, {"num": 25, "type": "single", "stem": "腸胃炎患者依照醫療建議選擇清淡食物，下列哪一項最不適合？", "options": [{"key": "1", "text": "蒸蛋"}, {"key": "2", "text": "蘋果泥"}, {"key": "3", "text": "清淡嫩葉蔬菜"}, {"key": "4", "text": "油炸雞排"}], "answerDisplay": "④", "explanation": "油炸高油食物較不適合腸胃不適時食用。", "hint": "注意題目問「最不適合」！找出哪一樣又油又重口味。", "answer": "4"}, {"num": 26, "type": "single", "stem": "家中有人感染病毒性腸胃炎，下列哪項做法最不能直接預防這類傳染？", "options": [{"key": "1", "text": "勤用肥皂洗手"}, {"key": "2", "text": "清潔患者接觸過的物品"}, {"key": "3", "text": "妥善處理食物與飲水"}, {"key": "4", "text": "定期巡查積水容器"}], "answerDisplay": "④", "explanation": "巡查積水主要是防蚊，不是病毒性腸胃炎的直接預防措施。", "hint": "注意題目問「最不能直接預防」病毒性腸胃炎，想想哪一項是在防蚊子？", "answer": "4"}, {"num": 27, "type": "single", "stem": "想查自己的就醫、用藥或預防接種紀錄，哪種做法可申請健康存摺？", "options": [{"key": "1", "text": "使用手機或電腦線上申請"}, {"key": "2", "text": "到加油站購買"}, {"key": "3", "text": "到中藥行辦理"}, {"key": "4", "text": "向便利商店買一份"}], "answerDisplay": "①", "explanation": "健康存摺可透過手機或電腦申請。", "hint": "回想健康存摺可以用哪種工具或管道申請？", "answer": "1"}, {"num": 28, "type": "single", "stem": "下列哪項對健康存摺的說明正確？", "options": [{"key": "1", "text": "完全不能查預防接種資料"}, {"key": "2", "text": "可查看個人藥物過敏資訊"}, {"key": "3", "text": "只能記錄身高和體重"}, {"key": "4", "text": "可以當作存款帳戶"}], "answerDisplay": "②", "explanation": "健康存摺可查詢用藥及過敏等個人健康資訊。", "hint": "回想健康存摺能查到哪四類健康資料，淘汰錯誤的說法。", "answer": "2"}, {"num": 29, "type": "single", "stem": "哪個情境最可能讓諾羅病毒經由手口途徑傳播？", "options": [{"key": "1", "text": "如廁後用肥皂洗手"}, {"key": "2", "text": "分開使用生食與熟食器具"}, {"key": "3", "text": "摸到患者飛沫後又碰嘴巴"}, {"key": "4", "text": "飲用煮沸過的水"}], "answerDisplay": "③", "explanation": "接觸病原後再碰觸嘴部，可能把病毒帶入口中。", "hint": "注意關鍵字「手口途徑」，找找哪一個選項有摸到飛沫又碰嘴巴？", "answer": "3"}, {"num": 30, "type": "single", "stem": "小華腸胃炎可能與哪個行為最有關？", "options": [{"key": "1", "text": "穿鞋後未洗手就拿食物吃"}, {"key": "2", "text": "用肥皂洗手後用餐"}, {"key": "3", "text": "喝煮沸過的水"}, {"key": "4", "text": "回家後洗澡換衣服"}], "answerDisplay": "①", "explanation": "鞋底可能帶有髒污，未洗手就拿食物會增加病原入口風險。", "hint": "找找看哪個行為讓手上的髒污有機會進到肚子裡？", "answer": "1"}, {"num": 31, "type": "single", "stem": "下列哪項不是預防病毒性腸胃炎的好做法？", "options": [{"key": "1", "text": "食物還沒熟就先吃"}, {"key": "2", "text": "用肥皂洗手"}, {"key": "3", "text": "不與患者共食或共用餐具"}, {"key": "4", "text": "食材清洗乾淨並充分煮熟"}], "answerDisplay": "①", "explanation": "未煮熟的食物可能帶有病原，應避免食用。", "hint": "注意題目問「不是」好做法！選出會害人吃進病菌的那一項。", "answer": "1"}, {"num": 32, "type": "single", "stem": "下列哪種生活習慣最不健康？", "options": [{"key": "1", "text": "定期清潔生活環境"}, {"key": "2", "text": "把過期食品留到很久以後才吃"}, {"key": "3", "text": "不吃未煮熟的食物"}, {"key": "4", "text": "在人多的公共場所注意防護"}], "answerDisplay": "②", "explanation": "食物過期後仍食用有食安風險。", "hint": "注意題目問「最不健康」，看看哪一項有食品安全問題？", "answer": "2"}, {"num": 33, "type": "single", "stem": "洗手時，哪個口訣包含手心、手背、指縫、指背、拇指、指尖與手腕等部位？", "options": [{"key": "1", "text": "開戴壓密"}, {"key": "2", "text": "拉瞄壓掃"}, {"key": "3", "text": "內外夾弓大立腕"}, {"key": "4", "text": "沖脫泡蓋送"}], "answerDisplay": "③", "explanation": "正確洗手口訣為「內外夾弓大立腕」。", "hint": "唸唸看四個口訣，哪一個是在講「洗手」的七個步驟？", "answer": "3"}, {"num": 34, "type": "single", "stem": "下列哪一個情況最容易增加自己感染傳染病的機會？", "options": [{"key": "1", "text": "飯前用肥皂洗手"}, {"key": "2", "text": "與生病的人共用餐具"}, {"key": "3", "text": "接種疫苗"}, {"key": "4", "text": "打掃並保持環境清潔"}], "answerDisplay": "②", "explanation": "共用餐具可能接觸患者唾液或污染物。", "hint": "注意題目問「最容易增加感染機會」，找出不衛生的行為。", "answer": "2"}, {"num": 35, "type": "single", "stem": "看診後要依處方領藥，最適合前往哪裡？", "options": [{"key": "1", "text": "文具店"}, {"key": "2", "text": "水果店"}, {"key": "3", "text": "五金行"}, {"key": "4", "text": "健保特約藥局"}], "answerDisplay": "④", "explanation": "處方箋應到健保特約藥局領藥。", "hint": "拿到醫師開的處方箋，要去哪裡領藥才對？", "answer": "4"}, {"num": 36, "type": "multi", "stem": "班級午餐前，哪些作法能降低病原從手、食物或飛沫傳播的機會？請選出所有適當做法。", "options": [{"key": "1", "text": "保持居家環境清潔"}, {"key": "2", "text": "和同學共用剛擦過鼻水的手帕"}, {"key": "3", "text": "打噴嚏時摀住口鼻"}, {"key": "4", "text": "水果洗淨後再分食"}, {"key": "5", "text": "和腸胃炎患者共用餐具"}, {"key": "6", "text": "生病時戴口罩並避免傳給別人"}], "answerDisplay": "①、③、④、⑥", "explanation": "清潔環境、遮掩飛沫、洗淨食材及生病時戴口罩有助防護；共用污染物或餐具會增加傳播風險。", "hint": "這題是複選題！逐一檢查每個選項，把能「降低傳播」的全部選出來。", "answer": ["1", "3", "4", "6"]}, {"num": 37, "type": "multi", "stem": "健康存摺可用來查看哪些個人健康資訊？請選出所有正確項目。", "options": [{"key": "1", "text": "門診就醫紀錄"}, {"key": "2", "text": "住院與手術資料"}, {"key": "3", "text": "用藥及過敏紀錄"}, {"key": "4", "text": "預防接種資料"}, {"key": "5", "text": "興趣與專長"}, {"key": "6", "text": "個人銀行帳戶餘額"}], "answerDisplay": "①、②、③、④", "explanation": "健康存摺記錄個人健康與醫療資訊，不含興趣或銀行帳戶資料。", "hint": "這題是複選題！想想健康存摺記錄的是「健康與醫療」資料，排除無關項目。", "answer": ["1", "2", "3", "4"]}, {"num": 38, "type": "short", "stem": "請寫出兩種常見、可能造成病毒性腸胃炎的病毒。", "options": [], "answerDisplay": "輪狀病毒、諾羅病毒（兩種皆對才完整）", "explanation": "常見病毒為輪狀病毒與諾羅病毒。", "hint": "回想課本「病毒來襲」介紹的兩種常見病毒（其中一種常感染幼童，一種任何年齡都可能感染）。", "answer": "輪狀病毒、諾羅病毒（兩種皆對才完整）"}, {"num": 39, "type": "short", "stem": "請寫出健保卡上至少兩項個人或醫療相關資訊。", "options": [], "answerDisplay": "可答：姓名、身分證字號、出生年月日、IC晶片、全民健康保險圖案等任兩項。", "explanation": "答案寫出兩項即可；姓名、身分證字號及出生年月日屬個人識別資訊。", "hint": "看看或回想健保卡正面印了哪些文字、號碼、晶片或圖案，寫出任兩項。", "answer": "可答：姓名、身分證字號、出生年月日、IC晶片、全民健康保險圖案等任兩項。"}];
+
+const GROUP_HEADERS = {
+  1: '一、是非題（第 1–16 題）｜請選 ○ 或 ╳',
+  17: '二、選擇題（第 17–35 題）｜每題選一個答案',
+  36: '三、複選題（第 36–37 題）｜請選出所有正確項目',
+  38: '四、簡答題（第 38–39 題）｜練習寫下答案，再與家長核對'
+};
+
+// ===== Main Tabs =====
+const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+function activateTab(btn) {
+  tabButtons.forEach(b => {
+    const active = b === btn;
+    b.setAttribute('aria-selected', String(active));
+    const panel = document.getElementById(b.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !active;
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+tabButtons.forEach((btn, idx) => {
+  btn.addEventListener('click', () => activateTab(btn));
+  btn.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); const n = tabButtons[(idx + 1) % tabButtons.length]; activateTab(n); n.focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); const n = tabButtons[(idx + tabButtons.length - 1) % tabButtons.length]; activateTab(n); n.focus(); }
+  });
+});
+
+// ===== Study Card Filters & Handwashing Chant =====
+const cardFilterBtns = Array.from(document.querySelectorAll('[data-card-filter]'));
+const studyCards = Array.from(document.querySelectorAll('#studyCardGrid .study-card'));
+cardFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.cardFilter;
+    cardFilterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    studyCards.forEach(c => {
+      c.hidden = f !== 'all' && c.dataset.topic !== f;
+    });
+  });
+});
+
+const chantButtonsEl = document.getElementById('chantButtons');
+const chantDetailEl = document.getElementById('chantDetail');
+CHANT_STEPS.forEach((step, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chant-chip';
+  b.textContent = step.ch;
+  b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+  b.addEventListener('click', () => {
+    chantButtonsEl.querySelectorAll('.chant-chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    chantDetailEl.textContent = `${step.title} — ${step.desc}`;
+  });
+  chantButtonsEl.appendChild(b);
+});
+chantDetailEl.textContent = `${CHANT_STEPS[0].title} — ${CHANT_STEPS[0].desc}`;
+
+// ===== Scenario 10 Practice =====
+const q10State = {
+  mode: 'focus',
+  pool: Q10_DATA.map(q => q.num),
+  idx: 0,
+  answers: {},
+  hintsOpen: new Set(),
+  checked: false
+};
+
+function q10ActiveList() {
+  return Q10_DATA.filter(q => q10State.pool.includes(q.num));
+}
+
+function updateQ10Progress() {
+  const list = q10ActiveList();
+  const done = list.filter(q => q10State.answers[q.num]).length;
+  document.getElementById('q10ProgressText').textContent = `已作答 ${done} / ${list.length} 題`;
+  document.getElementById('q10ProgressFill').style.width = `${list.length ? (done / list.length) * 100 : 0}%`;
+}
+
+function renderQ10() {
+  const list = q10ActiveList();
+  if (q10State.idx >= list.length) q10State.idx = Math.max(0, list.length - 1);
+  const items = q10State.mode === 'focus' ? (list.length ? [list[q10State.idx]] : []) : list;
+  const host = document.getElementById('q10Container');
+  host.replaceChildren();
+
+  items.forEach(q => {
+    const card = document.createElement('article');
+    card.className = 'q-card';
+    const picked = q10State.answers[q.num];
+    if (q10State.checked) {
+      card.classList.add(picked === q.answer ? 'is-correct' : 'is-wrong');
+    }
+
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    const numEl = document.createElement('span');
+    numEl.className = 'q-num';
+    numEl.textContent = `${q.num}.`;
+    const stemEl = document.createElement('div');
+    stemEl.className = 'q-stem';
+    stemEl.textContent = q.stem;
+    head.append(numEl, stemEl);
+
+    const optList = document.createElement('div');
+    optList.className = 'opt-list';
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn' + (picked === opt.key ? ' selected' : '');
+      const keySpan = document.createElement('span');
+      keySpan.className = 'opt-key';
+      keySpan.textContent = opt.sym;
+      const txtSpan = document.createElement('span');
+      txtSpan.textContent = opt.text;
+      btn.append(keySpan, txtSpan);
+      btn.addEventListener('click', () => {
+        q10State.answers[q.num] = opt.key;
+        q10State.checked = false;
+        document.getElementById('q10ScoreBox').hidden = true;
+        renderQ10();
+      });
+      optList.appendChild(btn);
+    });
+
+    const foot = document.createElement('div');
+    foot.className = 'q-foot';
+    const hintBtn = document.createElement('button');
+    hintBtn.type = 'button';
+    hintBtn.className = 'hint-btn';
+    hintBtn.textContent = q10State.hintsOpen.has(q.num) ? '💡 收起小提示' : '💡 審題小提示';
+    hintBtn.addEventListener('click', () => {
+      if (q10State.hintsOpen.has(q.num)) q10State.hintsOpen.delete(q.num);
+      else q10State.hintsOpen.add(q.num);
+      renderQ10();
+    });
+    foot.appendChild(hintBtn);
+
+    if (q10State.hintsOpen.has(q.num)) {
+      const hb = document.createElement('div');
+      hb.className = 'hint-box';
+      hb.textContent = q.hint;
+      foot.appendChild(hb);
+    }
+
+    if (q10State.checked) {
+      const rt = document.createElement('div');
+      if (picked === q.answer) {
+        rt.className = 'result-tag ok';
+        rt.textContent = '✅ 答對了！';
+      } else {
+        rt.className = 'result-tag bad';
+        rt.textContent = picked ? '❌ 還差一點，再想一想或請家長到「家長答案與解析」一起核對！' : '⚠️ 這題還沒作答喔！';
+      }
+      foot.appendChild(rt);
+    }
+
+    card.append(head, optList, foot);
+    host.appendChild(card);
+  });
+
+  const nav = document.getElementById('q10FocusNav');
+  nav.hidden = q10State.mode !== 'focus' || list.length <= 1;
+  document.getElementById('q10FocusCounter').textContent = `第 ${q10State.idx + 1} / ${list.length} 題`;
+  document.getElementById('q10PrevBtn').disabled = q10State.idx === 0;
+  document.getElementById('q10NextBtn').disabled = q10State.idx >= list.length - 1;
+  updateQ10Progress();
+}
+
+document.getElementById('q10ModeFocus').addEventListener('click', () => {
+  q10State.mode = 'focus';
+  document.getElementById('q10ModeFocus').setAttribute('aria-pressed', 'true');
+  document.getElementById('q10ModeAll').setAttribute('aria-pressed', 'false');
+  renderQ10();
+});
+document.getElementById('q10ModeAll').addEventListener('click', () => {
+  q10State.mode = 'all';
+  document.getElementById('q10ModeFocus').setAttribute('aria-pressed', 'false');
+  document.getElementById('q10ModeAll').setAttribute('aria-pressed', 'true');
+  renderQ10();
+});
+document.getElementById('q10PrevBtn').addEventListener('click', () => { q10State.idx = Math.max(0, q10State.idx - 1); renderQ10(); });
+document.getElementById('q10NextBtn').addEventListener('click', () => { q10State.idx = Math.min(q10ActiveList().length - 1, q10State.idx + 1); renderQ10(); });
+
+document.getElementById('q10SubmitBtn').addEventListener('click', () => {
+  const list = q10ActiveList();
+  q10State.checked = true;
+  const wrong = list.filter(q => q10State.answers[q.num] !== q.answer);
+  const okCount = list.length - wrong.length;
+  const box = document.getElementById('q10ScoreBox');
+  box.hidden = false;
+  box.innerHTML = `<h3>🌟 檢查完成：答對 ${okCount} / ${list.length} 題</h3>` +
+    (wrong.length
+      ? `<p style="margin:0;">尚未答對題號：<strong>${wrong.map(w => `第 ${w.num} 題`).join('、')}</strong>。可按「🔁 只練錯題」再挑戰，或請家長開啟「🔒 家長答案與解析」對照說明。</p>`
+      : `<p style="margin:0;">太棒了！這一輪全部答對！</p>`);
+  const retryBtn = document.getElementById('q10RetryWrongBtn');
+  retryBtn.hidden = wrong.length === 0;
+  retryBtn.dataset.wrong = JSON.stringify(wrong.map(w => w.num));
+  renderQ10();
+});
+
+document.getElementById('q10RetryWrongBtn').addEventListener('click', e => {
+  const wrongNums = JSON.parse(e.currentTarget.dataset.wrong || '[]');
+  if (!wrongNums.length) return;
+  q10State.pool = wrongNums;
+  q10State.idx = 0;
+  wrongNums.forEach(n => delete q10State.answers[n]);
+  q10State.checked = false;
+  document.getElementById('q10ScoreBox').hidden = true;
+  e.currentTarget.hidden = true;
+  renderQ10();
+});
+
+document.getElementById('q10ResetBtn').addEventListener('click', () => {
+  q10State.pool = Q10_DATA.map(q => q.num);
+  q10State.idx = 0;
+  q10State.answers = {};
+  q10State.hintsOpen.clear();
+  q10State.checked = false;
+  document.getElementById('q10ScoreBox').hidden = true;
+  document.getElementById('q10RetryWrongBtn').hidden = true;
+  renderQ10();
+});
+
+// ===== Challenge 39 Practice =====
+const q39State = {
+  scope: 'all',
+  mode: 'focus',
+  pool: Q39_DATA.map(q => q.num),
+  idx: 0,
+  answers: {},
+  hintsOpen: new Set(),
+  checked: false
+};
+
+function q39ActiveList() {
+  return Q39_DATA.filter(q => q39State.pool.includes(q.num));
+}
+
+function isQ39Answered(q) {
+  const val = q39State.answers[q.num];
+  if (q.type === 'multi') return Array.isArray(val) && val.length > 0;
+  if (q.type === 'short') return typeof val === 'string' && val.trim().length > 0;
+  return Boolean(val);
+}
+
+function isQ39Correct(q) {
+  const val = q39State.answers[q.num];
+  if (q.type === 'tf' || q.type === 'single') return val === q.answer;
+  if (q.type === 'multi') {
+    if (!Array.isArray(val)) return false;
+    const a = [...val].sort().join(',');
+    const b = [...q.answer].sort().join(',');
+    return a === b;
+  }
+  return null; // short answer checked with parent
+}
+
+function updateQ39Progress() {
+  const list = q39ActiveList();
+  const done = list.filter(isQ39Answered).length;
+  document.getElementById('q39ProgressText').textContent = `已作答 ${done} / ${list.length} 題`;
+  document.getElementById('q39ProgressFill').style.width = `${list.length ? (done / list.length) * 100 : 0}%`;
+}
+
+function renderQ39() {
+  const list = q39ActiveList();
+  if (q39State.idx >= list.length) q39State.idx = Math.max(0, list.length - 1);
+  const items = q39State.mode === 'focus' ? (list.length ? [list[q39State.idx]] : []) : list;
+  const host = document.getElementById('q39Container');
+  host.replaceChildren();
+
+  let shownSections = new Set();
+  items.forEach(q => {
+    // Show section heading once at start of each group (never repeating per question)
+    const groupStart = q.num <= 16 ? 1 : (q.num <= 35 ? 17 : (q.num <= 37 ? 36 : 38));
+    if (!shownSections.has(groupStart)) {
+      shownSections.add(groupStart);
+      const sec = document.createElement('div');
+      sec.className = 'section-divider';
+      sec.textContent = GROUP_HEADERS[groupStart];
+      host.appendChild(sec);
+    }
+
+    const card = document.createElement('article');
+    card.className = 'q-card';
+    const verdict = q39State.checked ? isQ39Correct(q) : null;
+    if (verdict === true) card.classList.add('is-correct');
+    if (verdict === false) card.classList.add('is-wrong');
+
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    const numEl = document.createElement('span');
+    numEl.className = 'q-num';
+    numEl.textContent = `${q.num}.`;
+    const stemEl = document.createElement('div');
+    stemEl.className = 'q-stem';
+    stemEl.textContent = q.stem;
+    head.append(numEl, stemEl);
+
+    const bodyWrap = document.createElement('div');
+    if (q.type === 'tf') {
+      const optList = document.createElement('div');
+      optList.className = 'opt-list tf-row';
+      ['○', '╳'].forEach(sym => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn tf-btn' + (q39State.answers[q.num] === sym ? ' selected' : '');
+        btn.textContent = sym;
+        btn.setAttribute('aria-label', sym === '○' ? '正確 ○' : '錯誤 ╳');
+        btn.addEventListener('click', () => {
+          q39State.answers[q.num] = sym;
+          q39State.checked = false;
+          document.getElementById('q39ScoreBox').hidden = true;
+          renderQ39();
+        });
+        optList.appendChild(btn);
+      });
+      bodyWrap.appendChild(optList);
+    } else if (q.type === 'single' || q.type === 'multi') {
+      const optList = document.createElement('div');
+      optList.className = 'opt-list';
+      const picked = q39State.answers[q.num];
+      q.options.forEach(opt => {
+        const isSel = q.type === 'multi' ? (Array.isArray(picked) && picked.includes(opt.key)) : picked === opt.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn' + (isSel ? ' selected' : '');
+        const keySpan = document.createElement('span');
+        keySpan.className = 'opt-key';
+        keySpan.textContent = opt.key;
+        const txtSpan = document.createElement('span');
+        txtSpan.textContent = opt.text;
+        btn.append(keySpan, txtSpan);
+        btn.addEventListener('click', () => {
+          if (q.type === 'multi') {
+            const cur = Array.isArray(q39State.answers[q.num]) ? [...q39State.answers[q.num]] : [];
+            const pos = cur.indexOf(opt.key);
+            if (pos >= 0) cur.splice(pos, 1);
+            else cur.push(opt.key);
+            q39State.answers[q.num] = cur;
+          } else {
+            q39State.answers[q.num] = opt.key;
+          }
+          q39State.checked = false;
+          document.getElementById('q39ScoreBox').hidden = true;
+          renderQ39();
+        });
+        optList.appendChild(btn);
+      });
+      bodyWrap.appendChild(optList);
+    } else {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'short-input';
+      inp.placeholder = '請在這裡輸入你的答案（也可以先寫在紙上）';
+      inp.value = q39State.answers[q.num] || '';
+      inp.addEventListener('input', e => {
+        q39State.answers[q.num] = e.target.value;
+        updateQ39Progress();
+      });
+      bodyWrap.appendChild(inp);
+    }
+
+    const foot = document.createElement('div');
+    foot.className = 'q-foot';
+    const hintBtn = document.createElement('button');
+    hintBtn.type = 'button';
+    hintBtn.className = 'hint-btn';
+    hintBtn.textContent = q39State.hintsOpen.has(q.num) ? '💡 收起小提示' : '💡 審題小提示';
+    hintBtn.addEventListener('click', () => {
+      if (q39State.hintsOpen.has(q.num)) q39State.hintsOpen.delete(q.num);
+      else q39State.hintsOpen.add(q.num);
+      renderQ39();
+    });
+    foot.appendChild(hintBtn);
+
+    if (q39State.hintsOpen.has(q.num)) {
+      const hb = document.createElement('div');
+      hb.className = 'hint-box';
+      hb.textContent = q.hint;
+      foot.appendChild(hb);
+    }
+
+    if (q39State.checked) {
+      const rt = document.createElement('div');
+      if (q.type === 'short') {
+        rt.className = 'result-tag self';
+        rt.textContent = isQ39Answered(q)
+          ? '📝 已作答！簡答題請和家長一起到「🔒 家長答案與解析」核對是否完整。'
+          : '⚠️ 簡答題還沒填寫喔！試著寫寫看再和家長核對。';
+      } else if (verdict === true) {
+        rt.className = 'result-tag ok';
+        rt.textContent = '✅ 答對了！';
+      } else {
+        rt.className = 'result-tag bad';
+        rt.textContent = isQ39Answered(q)
+          ? '❌ 這題再想想看！可點上方小提示重試，或請家長開啟「🔒 家長答案與解析」一起看解析。'
+          : '⚠️ 這題還沒作答喔！';
+      }
+      foot.appendChild(rt);
+    }
+
+    card.append(head, bodyWrap, foot);
+    host.appendChild(card);
+  });
+
+  const nav = document.getElementById('q39FocusNav');
+  nav.hidden = q39State.mode !== 'focus' || list.length <= 1;
+  document.getElementById('q39FocusCounter').textContent = `第 ${q39State.idx + 1} / ${list.length} 題`;
+  document.getElementById('q39PrevBtn').disabled = q39State.idx === 0;
+  document.getElementById('q39NextBtn').disabled = q39State.idx >= list.length - 1;
+  updateQ39Progress();
+}
+
+const q39ScopeBtns = Array.from(document.querySelectorAll('[data-q39-scope]'));
+q39ScopeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const sc = btn.dataset.q39Scope;
+    q39State.scope = sc;
+    q39ScopeBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    q39State.pool = sc === 'all' ? Q39_DATA.map(q => q.num) : Q39_DATA.filter(q => q.type === sc).map(q => q.num);
+    q39State.idx = 0;
+    q39State.checked = false;
+    document.getElementById('q39ScoreBox').hidden = true;
+    document.getElementById('q39RetryWrongBtn').hidden = true;
+    renderQ39();
+  });
+});
+
+document.getElementById('q39ModeFocus').addEventListener('click', () => {
+  q39State.mode = 'focus';
+  document.getElementById('q39ModeFocus').setAttribute('aria-pressed', 'true');
+  document.getElementById('q39ModeAll').setAttribute('aria-pressed', 'false');
+  renderQ39();
+});
+document.getElementById('q39ModeAll').addEventListener('click', () => {
+  q39State.mode = 'all';
+  document.getElementById('q39ModeFocus').setAttribute('aria-pressed', 'false');
+  document.getElementById('q39ModeAll').setAttribute('aria-pressed', 'true');
+  renderQ39();
+});
+document.getElementById('q39PrevBtn').addEventListener('click', () => { q39State.idx = Math.max(0, q39State.idx - 1); renderQ39(); });
+document.getElementById('q39NextBtn').addEventListener('click', () => { q39State.idx = Math.min(q39ActiveList().length - 1, q39State.idx + 1); renderQ39(); });
+
+document.getElementById('q39SubmitBtn').addEventListener('click', () => {
+  const list = q39ActiveList();
+  q39State.checked = true;
+  const autoList = list.filter(q => q.type !== 'short');
+  const shortList = list.filter(q => q.type === 'short');
+  const wrong = autoList.filter(q => isQ39Correct(q) !== true);
+  const okCount = autoList.length - wrong.length;
+  const box = document.getElementById('q39ScoreBox');
+  box.hidden = false;
+  let msg = '';
+  if (autoList.length) {
+    msg += `<h3>🌟 自動檢查題目：答對 ${okCount} / ${autoList.length} 題</h3>`;
+    if (wrong.length) {
+      msg += `<p style="margin:6px 0;">尚未答對題號：<strong>${wrong.map(w => `第 ${w.num} 題`).join('、')}</strong>。</p>`;
+    } else {
+      msg += `<p style="margin:6px 0;">太厲害了！自動批改題目全部答對！</p>`;
+    }
+  }
+  if (shortList.length) {
+    msg += `<p style="margin:6px 0 0;">📝 第 ${shortList.map(s => s.num).join('、')} 題為簡答題，請家長開啟「🔒 家長答案與解析」一起核對。</p>`;
+  }
+  box.innerHTML = msg;
+  const retryBtn = document.getElementById('q39RetryWrongBtn');
+  retryBtn.hidden = wrong.length === 0;
+  retryBtn.dataset.wrong = JSON.stringify(wrong.map(w => w.num));
+  renderQ39();
+});
+
+document.getElementById('q39RetryWrongBtn').addEventListener('click', e => {
+  const wrongNums = JSON.parse(e.currentTarget.dataset.wrong || '[]');
+  if (!wrongNums.length) return;
+  q39State.pool = wrongNums;
+  q39State.idx = 0;
+  wrongNums.forEach(n => delete q39State.answers[n]);
+  q39State.checked = false;
+  document.getElementById('q39ScoreBox').hidden = true;
+  e.currentTarget.hidden = true;
+  renderQ39();
+});
+
+document.getElementById('q39ResetBtn').addEventListener('click', () => {
+  const sc = q39State.scope;
+  q39State.pool = sc === 'all' ? Q39_DATA.map(q => q.num) : Q39_DATA.filter(q => q.type === sc).map(q => q.num);
+  q39State.idx = 0;
+  q39State.answers = {};
+  q39State.hintsOpen.clear();
+  q39State.checked = false;
+  document.getElementById('q39ScoreBox').hidden = true;
+  document.getElementById('q39RetryWrongBtn').hidden = true;
+  renderQ39();
+});
+
+// ===== Parent Answer & Explanation Panel =====
+function buildParentPanels() {
+  const q39Quick = document.getElementById('parent39Quick');
+  const q39List = document.getElementById('parent39List');
+  Q39_DATA.forEach(q => {
+    const chip = document.createElement('div');
+    chip.className = 'quick-chip' + (q.num >= 36 ? ' wide-chip' : '');
+    const shortAns = q.num === 38 ? '輪狀／諾羅病毒' : (q.num === 39 ? '健保卡資訊任兩項' : q.answerDisplay);
+    chip.innerHTML = `<span class="qno">第 ${q.num} 題</span><span class="qans">${shortAns}</span>`;
+    q39Quick.appendChild(chip);
+
+    const card = document.createElement('article');
+    card.className = 'ans-card';
+    const head = document.createElement('div');
+    head.className = 'ans-card-head';
+    head.innerHTML = `<strong>第 ${q.num} 題</strong><span class="ans-pill">答案：${q.answerDisplay}</span>`;
+    const stem = document.createElement('div');
+    stem.textContent = q.stem;
+    const exp = document.createElement('div');
+    exp.className = 'ans-exp';
+    exp.textContent = `解析：${q.explanation}`;
+    card.append(head, stem, exp);
+    q39List.appendChild(card);
+  });
+
+  const q10Quick = document.getElementById('parent10Quick');
+  const q10List = document.getElementById('parent10List');
+  Q10_DATA.forEach(q => {
+    const chip = document.createElement('div');
+    chip.className = 'quick-chip';
+    chip.innerHTML = `<span class="qno">第 ${q.num} 題</span><span class="qans">${q.answerDisplay}</span>`;
+    q10Quick.appendChild(chip);
+
+    const card = document.createElement('article');
+    card.className = 'ans-card';
+    const head = document.createElement('div');
+    head.className = 'ans-card-head';
+    head.innerHTML = `<strong>第 ${q.num} 題</strong><span class="ans-pill">答案：${q.answerDisplay}</span>`;
+    const stem = document.createElement('div');
+    stem.textContent = q.stem;
+    const exp = document.createElement('div');
+    exp.className = 'ans-exp';
+    exp.textContent = `說明：${q.explanation}`;
+    card.append(head, stem, exp);
+    q10List.appendChild(card);
+  });
+}
+
+document.getElementById('unlockParentBtn').addEventListener('click', () => {
+  document.getElementById('parentLockBox').hidden = true;
+  document.getElementById('parentContent').hidden = false;
+});
+document.getElementById('lockParentBtn').addEventListener('click', () => {
+  document.getElementById('parentContent').hidden = true;
+  document.getElementById('parentLockBox').hidden = false;
+});
+document.getElementById('parentShow39Btn').addEventListener('click', () => {
+  document.getElementById('parentShow39Btn').setAttribute('aria-pressed', 'true');
+  document.getElementById('parentShow10Btn').setAttribute('aria-pressed', 'false');
+  document.getElementById('parent39Section').hidden = false;
+  document.getElementById('parent10Section').hidden = true;
+});
+document.getElementById('parentShow10Btn').addEventListener('click', () => {
+  document.getElementById('parentShow39Btn').setAttribute('aria-pressed', 'false');
+  document.getElementById('parentShow10Btn').setAttribute('aria-pressed', 'true');
+  document.getElementById('parent39Section').hidden = true;
+  document.getElementById('parent10Section').hidden = false;
+});
+
+renderQ10();
+renderQ39();
+buildParentPanels();
+</script>
+</body>
+</html>
