@@ -820,6 +820,321 @@
     font-size: 16px;
   }
 
+  /* Full-bleed Mind Map (aligned with Lilian's review pages) */
+  .mm-stage {
+    width: 100%;
+    min-height: calc(100vh - 190px);
+    padding: 0 0 32px;
+    background-color: #f4f7fb;
+    background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .mm-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .mm-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mm-tool-btn {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 800;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .mm-tool-btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-bg);
+    color: var(--teal);
+  }
+
+  .mm-tool-btn.active {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #ffffff;
+  }
+
+  .mm-cta-btn {
+    min-height: 38px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    border: 1.5px solid var(--blue);
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .mm-cta-btn:hover {
+    background: var(--blue);
+    color: #ffffff;
+  }
+
+  .mm-canvas {
+    position: relative;
+    width: 100%;
+    padding: 22px 0 12px;
+  }
+
+  .mm-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .mm-board {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 216px minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .mm-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .mm-center-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .mm-root {
+    width: 100%;
+    padding: 22px 16px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4f46e5 100%);
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(15, 118, 110, 0.28);
+    border: 3px solid rgba(255, 255, 255, 0.72);
+  }
+
+  .mm-root-kicker {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    opacity: 0.92;
+    margin-bottom: 4px;
+  }
+
+  .mm-root strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .mm-root span {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.95;
+  }
+
+  .mm-branch {
+    display: grid;
+    align-items: center;
+    gap: 26px;
+    width: 100%;
+    transition: opacity 180ms ease;
+  }
+
+  .mm-branch.dimmed { opacity: 0.28; }
+
+  .mm-col-left .mm-branch {
+    grid-template-columns: minmax(0, 1.35fr) minmax(175px, 0.78fr);
+  }
+
+  .mm-col-right .mm-branch {
+    grid-template-columns: minmax(175px, 0.78fr) minmax(0, 1.35fr);
+  }
+
+  .mm-branch-head {
+    width: 100%;
+    text-align: left;
+    padding: 15px 16px;
+    border-radius: 16px;
+    border: 2.5px solid var(--b-border);
+    background: var(--b-bg);
+    color: var(--b-color);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .mm-branch-head:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.13);
+  }
+
+  .mm-branch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mm-branch-tag {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+  }
+
+  .mm-toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--b-color);
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .mm-branch-head strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .mm-branch-head small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .mm-leaves {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .mm-branch.collapsed .mm-leaves { display: none; }
+
+  .mm-leaf {
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1.5px solid var(--b-border);
+    border-left: 5px solid var(--b-color);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  .mm-col-left .mm-leaf {
+    border-left-width: 6px;
+    border-radius: 0 14px 14px 0;
+  }
+
+  .mm-col-right .mm-leaf {
+    border-left-width: 1.5px;
+    border-right: 6px solid var(--b-color);
+    border-radius: 14px 0 0 14px;
+  }
+
+  .mm-leaf b {
+    display: block;
+    color: var(--b-color);
+    font-size: 16px;
+    font-weight: 850;
+    line-height: 1.35;
+  }
+
+  .mm-leaf p {
+    margin: 3px 0 0;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.48;
+  }
+
+  .mm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .mm-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--b-bg);
+    border: 1px solid var(--b-border);
+    color: var(--b-color);
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+
+  .b-purple { --b-color: #6d28d9; --b-bg: #f5f3ff; --b-border: #c4b5fd; }
+  .b-rose { --b-color: #be123c; --b-bg: #fff1f2; --b-border: #fda4af; }
+  .b-emerald { --b-color: #047857; --b-bg: #ecfdf5; --b-border: #6ee7b7; }
+  .b-amber { --b-color: #b45309; --b-bg: #fffbeb; --b-border: #fcd34d; }
+  .b-blue { --b-color: #1d4ed8; --b-bg: #eff6ff; --b-border: #93c5fd; }
+
+  @media (max-width: 959px) {
+    .mm-board {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 0 12px;
+    }
+    .mm-center-wrap { order: -1; }
+    .mm-col-left .mm-branch,
+    .mm-col-right .mm-branch {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .mm-col-left .mm-branch .mm-branch-head { order: -1; }
+    .mm-col-left .mm-leaf,
+    .mm-col-right .mm-leaf {
+      border-left: 6px solid var(--b-color);
+      border-right: 1.5px solid var(--b-border);
+      border-radius: 14px;
+    }
+  }
+
   @media (max-width: 640px) {
     .hero { padding: 16px 14px 20px; }
     .tabs-inner { padding: 8px 10px; gap: 6px; }
@@ -847,16 +1162,20 @@
 
   <nav class="tabs-bar" aria-label="複習分區">
     <div class="tabs-inner" role="tablist">
-      <button type="button" class="tab-btn" id="tab-cards" role="tab" aria-selected="true" aria-controls="panel-cards">🃏 重點卡片</button>
+      <button type="button" class="tab-btn" id="tab-mindmap" role="tab" aria-selected="true" aria-controls="panel-mindmap">🧠 心智圖總覽</button>
+      <button type="button" class="tab-btn" id="tab-cards" role="tab" aria-selected="false" aria-controls="panel-cards">🃏 重點卡片</button>
       <button type="button" class="tab-btn" id="tab-q10" role="tab" aria-selected="false" aria-controls="panel-q10">🏡 生活情境（10 題）</button>
       <button type="button" class="tab-btn" id="tab-q39" role="tab" aria-selected="false" aria-controls="panel-q39">🎯 挑戰練習（39 題）</button>
       <button type="button" class="tab-btn parent-tab" id="tab-parent" role="tab" aria-selected="false" aria-controls="panel-parent">🔒 家長答案與解析</button>
     </div>
   </nav>
 
-  <main class="wrap">
-    <!-- TAB 1: 重點卡片 -->
-    <section id="panel-cards" class="panel" role="tabpanel" aria-labelledby="tab-cards">
+  <!-- TAB 1: 滿版心智圖總覽 -->
+  <section id="panel-mindmap" class="panel" role="tabpanel" aria-labelledby="tab-mindmap"></section>
+
+  <main class="wrap" id="mainWrap" hidden>
+    <!-- TAB 2: 重點卡片 -->
+    <section id="panel-cards" class="panel" role="tabpanel" aria-labelledby="tab-cards" hidden>
       <div class="filter-bar" role="group" aria-label="重點主題篩選">
         <button type="button" class="pill-btn" data-card-filter="all" aria-pressed="true">全部重點（5 張）</button>
         <button type="button" class="pill-btn" data-card-filter="virus" aria-pressed="false">🦠 病毒來襲</button>
@@ -1114,6 +1433,7 @@ const GROUP_HEADERS = {
 
 // ===== Main Tabs =====
 const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+const mainWrapEl = document.getElementById('mainWrap');
 function activateTab(btn) {
   tabButtons.forEach(b => {
     const active = b === btn;
@@ -1121,8 +1441,312 @@ function activateTab(btn) {
     const panel = document.getElementById(b.getAttribute('aria-controls'));
     if (panel) panel.hidden = !active;
   });
+  const isMindMap = btn.id === 'tab-mindmap';
+  if (mainWrapEl) mainWrapEl.hidden = isMindMap;
+  if (isMindMap) {
+    drawMindMapLines();
+    requestAnimationFrame(drawMindMapLines);
+  }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
+// ===== Full-bleed Interactive Mind Map =====
+const MINDMAP_BRANCHES = [
+  {
+    id: 'cause',
+    side: 'left',
+    tone: 'b-purple',
+    stroke: '#6d28d9',
+    tag: '主幹 1 · 成因與症狀',
+    title: '病毒性腸胃炎',
+    summary: '輪狀病毒與諾羅病毒造成',
+    leaves: [
+      {
+        title: '兩種常見病毒',
+        body: '輪狀病毒主要是五歲以下幼童；諾羅病毒任何年齡層都可能感染，少量就能致病。',
+        pills: ['輪狀病毒（5歲以下）', '諾羅病毒（各年齡）', '11月–3月流行']
+      },
+      {
+        title: '常見四大症狀',
+        body: '主要症狀是嘔吐與腹瀉，也可能發燒、沒精神。（足癬、水痘、登革熱都不是！）',
+        pills: ['嘔吐', '腹瀉', '發燒', '沒精神']
+      }
+    ]
+  },
+  {
+    id: 'spread',
+    side: 'left',
+    tone: 'b-rose',
+    stroke: '#be123c',
+    tag: '主幹 2 · 傳染途徑',
+    title: '病毒怎麼傳播',
+    summary: '吃進髒食物、手口接觸、共食',
+    leaves: [
+      {
+        title: '不潔飲食與飲水',
+        body: '喝未煮沸的生水、吃未煮熟食物（沒熟的肉、貝類）或吃過期食品。',
+        pills: ['未煮沸生水', '未煮熟食物', '過期食品']
+      },
+      {
+        title: '手口途徑傳播',
+        body: '摸到病人飛沫、污染物、嘔吐物、排泄物或鞋底後，沒洗手就碰眼鼻口或食物。',
+        pills: ['不洗手碰嘴鼻眼', '手當傳播媒介']
+      },
+      {
+        title: '共食與不衛生備餐',
+        body: '和病患共食（含分食包裝餅乾）、共用餐具／手帕；生熟食混放、掉地食物撿來吃。',
+        pills: ['共食共餐具', '生熟食混放']
+      }
+    ]
+  },
+  {
+    id: 'prevent',
+    side: 'right',
+    tone: 'b-emerald',
+    stroke: '#047857',
+    tag: '主幹 3 · 六大預防',
+    title: '預防與洗手',
+    summary: '勤洗手、重食安、阻斷傳播',
+    leaves: [
+      {
+        title: '用肥皂澈底洗手',
+        body: '備餐、用餐、上廁所前後都要洗，不能只沖指尖！',
+        pills: ['內・外・夾・弓・大・立・腕']
+      },
+      {
+        title: '飲食衛生三守則',
+        body: '食材充分清洗、吃熟食喝煮沸白開水（尤其貝類要煮熟）、生熟食器具分開。',
+        pills: ['洗淨食材', '充分煮熟', '生熟器具分開']
+      },
+      {
+        title: '遠離傳染三守則',
+        body: '幫病患獨立準備餐具不共食、病患停止處理食物、生病或看診戴口罩、打噴嚏摀口鼻。',
+        pills: ['獨立餐具', '病患不備餐', '戴口罩摀口鼻']
+      }
+    ]
+  },
+  {
+    id: 'care',
+    side: 'right',
+    tone: 'b-amber',
+    stroke: '#b45309',
+    tag: '主幹 4 · 生病照護',
+    title: '照護與環境消毒',
+    summary: '清淡飲食、戴手套口罩、漂白水',
+    leaves: [
+      {
+        title: '腸胃休息三步驟',
+        body: '先暫停進食並補充水分 → 不嘔吐時少量多餐吃清淡食物（蒸蛋、蘋果泥、嫩葉蔬菜）→ 避開油炸、辣、鹹、甜食、豆類及奶類。',
+        pills: ['先補水休息', '清淡好消化', '避油炸刺激']
+      },
+      {
+        title: '保護家人與正確消毒',
+        body: '病患在家休息並分開空間；清嘔吐物／排泄物戴口罩和手套；酒精對諾羅效果不佳，改用稀釋含氯漂白水。',
+        pills: ['口罩＋手套', '20ml漂白水＋1L清水']
+      }
+    ]
+  },
+  {
+    id: 'nhi',
+    side: 'right',
+    tone: 'b-blue',
+    stroke: '#1d4ed8',
+    tag: '主幹 5 · 健保資源',
+    title: '就醫與健康資料',
+    summary: '健保卡、健康存摺、特約藥局',
+    leaves: [
+      {
+        title: '健保卡與個資保護',
+        body: '有全民健康保險圖案、姓名、身分證字號、生日、IC 晶片；看診掛號與打疫苗必帶，絕不轉借他人。',
+        pills: ['IC 晶片', '看診／打疫苗', '絕不外借']
+      },
+      {
+        title: '健康存摺與依醫囑領藥',
+        body: '用電腦、手機「健保快易通」或臨櫃申請，查門診／住院手術／用藥過敏／疫苗紀錄；持處方箋到健保特約藥局領藥。',
+        pills: ['健保快易通', '查4大紀錄', '健保特約藥局']
+      }
+    ]
+  }
+];
+
+let mmCollapsed = {};
+let mmFilter = 'all';
+
+function mmEl(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function drawMindMapLines() {
+  const panel = document.getElementById('panel-mindmap');
+  if (!panel || panel.hidden) return;
+  const canvas = panel.querySelector('.mm-canvas');
+  const svg = panel.querySelector('.mm-lines');
+  const root = panel.querySelector('.mm-root');
+  if (!canvas || !svg || !root) return;
+  if (window.innerWidth < 960) {
+    svg.innerHTML = '';
+    return;
+  }
+  const base = canvas.getBoundingClientRect();
+  const w = Math.max(1, Math.round(canvas.scrollWidth));
+  const h = Math.max(1, Math.round(canvas.scrollHeight));
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('width', String(w));
+  svg.setAttribute('height', String(h));
+
+  const rBox = root.getBoundingClientRect();
+  const rLeftX = rBox.left - base.left;
+  const rRightX = rBox.right - base.left;
+  const rMidY = rBox.top - base.top + rBox.height / 2;
+
+  const paths = [];
+  MINDMAP_BRANCHES.forEach(b => {
+    const branchEl = canvas.querySelector(`[data-branch-id="${b.id}"]`);
+    const headEl = branchEl && branchEl.querySelector('.mm-branch-head');
+    if (!branchEl || !headEl) return;
+    const dim = mmFilter !== 'all' && mmFilter !== b.id;
+    const opacity = dim ? '0.22' : '0.88';
+
+    const hBox = headEl.getBoundingClientRect();
+    const hMidY = hBox.top - base.top + hBox.height / 2;
+    const sx = b.side === 'left' ? rLeftX : rRightX;
+    const ex = b.side === 'left' ? (hBox.right - base.left) : (hBox.left - base.left);
+    const cx = (sx + ex) / 2;
+    paths.push(
+      `<path d="M ${sx.toFixed(1)} ${rMidY.toFixed(1)} C ${cx.toFixed(1)} ${rMidY.toFixed(1)}, ${cx.toFixed(1)} ${hMidY.toFixed(1)}, ${ex.toFixed(1)} ${hMidY.toFixed(1)}" fill="none" stroke="${b.stroke}" stroke-width="3.5" stroke-linecap="round" opacity="${opacity}" />`
+    );
+
+    if (!mmCollapsed[b.id]) {
+      const leaves = branchEl.querySelectorAll('.mm-leaf');
+      leaves.forEach(leafEl => {
+        const lBox = leafEl.getBoundingClientRect();
+        const lMidY = lBox.top - base.top + lBox.height / 2;
+        const lsx = b.side === 'left' ? (hBox.left - base.left) : (hBox.right - base.left);
+        const lex = b.side === 'left' ? (lBox.right - base.left) : (lBox.left - base.left);
+        const lcx = (lsx + lex) / 2;
+        paths.push(
+          `<path d="M ${lsx.toFixed(1)} ${hMidY.toFixed(1)} C ${lcx.toFixed(1)} ${hMidY.toFixed(1)}, ${lcx.toFixed(1)} ${lMidY.toFixed(1)}, ${lex.toFixed(1)} ${lMidY.toFixed(1)}" fill="none" stroke="${b.stroke}" stroke-width="2.5" stroke-linecap="round" opacity="${dim ? '0.18' : '0.68'}" />`
+        );
+      });
+    }
+  });
+  svg.innerHTML = paths.join('');
+}
+
+function renderMindMap() {
+  const host = document.getElementById('panel-mindmap');
+  if (!host) return;
+  host.replaceChildren();
+
+  const stage = mmEl('div', 'mm-stage');
+  const toolbar = mmEl('div', 'mm-toolbar');
+
+  const leftTools = mmEl('div', 'mm-toolbar-group');
+  const expandAll = mmEl('button', 'mm-tool-btn', '全部展開');
+  expandAll.type = 'button';
+  expandAll.addEventListener('click', () => { mmCollapsed = {}; renderMindMap(); });
+  const collapseAll = mmEl('button', 'mm-tool-btn', '只看主幹');
+  collapseAll.type = 'button';
+  collapseAll.addEventListener('click', () => {
+    MINDMAP_BRANCHES.forEach(b => { mmCollapsed[b.id] = true; });
+    renderMindMap();
+  });
+  const toCards = mmEl('button', 'mm-cta-btn', '🃏 看詳細重點卡片 →');
+  toCards.type = 'button';
+  toCards.addEventListener('click', () => activateTab(document.getElementById('tab-cards')));
+  leftTools.append(expandAll, collapseAll, toCards);
+
+  const filterTools = mmEl('div', 'mm-toolbar-group');
+  const allBtn = mmEl('button', 'mm-tool-btn' + (mmFilter === 'all' ? ' active' : ''), '全部主題');
+  allBtn.type = 'button';
+  allBtn.addEventListener('click', () => { mmFilter = 'all'; renderMindMap(); });
+  filterTools.appendChild(allBtn);
+  MINDMAP_BRANCHES.forEach(b => {
+    const fb = mmEl('button', 'mm-tool-btn' + (mmFilter === b.id ? ' active' : ''), b.title);
+    fb.type = 'button';
+    fb.addEventListener('click', () => {
+      mmFilter = mmFilter === b.id ? 'all' : b.id;
+      if (mmFilter === b.id) mmCollapsed[b.id] = false;
+      renderMindMap();
+    });
+    filterTools.appendChild(fb);
+  });
+
+  toolbar.append(leftTools, filterTools);
+  stage.appendChild(toolbar);
+
+  const canvas = mmEl('div', 'mm-canvas');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'mm-lines');
+  svg.setAttribute('aria-hidden', 'true');
+  canvas.appendChild(svg);
+
+  const board = mmEl('div', 'mm-board');
+  const leftCol = mmEl('div', 'mm-col mm-col-left');
+  const centerWrap = mmEl('div', 'mm-center-wrap');
+  const rightCol = mmEl('div', 'mm-col mm-col-right');
+
+  const root = mmEl('div', 'mm-root');
+  root.appendChild(mmEl('span', 'mm-root-kicker', '核心主題'));
+  root.appendChild(mmEl('strong', null, '健康保衛戰'));
+  root.appendChild(mmEl('span', null, '成因・傳染・預防・照護・健保'));
+  centerWrap.appendChild(root);
+
+  MINDMAP_BRANCHES.forEach(b => {
+    const isCollapsed = !!mmCollapsed[b.id];
+    const isDimmed = mmFilter !== 'all' && mmFilter !== b.id;
+    const branch = mmEl('div', `mm-branch ${b.tone}${isCollapsed ? ' collapsed' : ''}${isDimmed ? ' dimmed' : ''}`);
+    branch.setAttribute('data-branch-id', b.id);
+
+    const head = mmEl('button', 'mm-branch-head');
+    head.type = 'button';
+    head.setAttribute('aria-expanded', String(!isCollapsed));
+    const top = mmEl('div', 'mm-branch-top');
+    top.appendChild(mmEl('span', 'mm-branch-tag', b.tag));
+    top.appendChild(mmEl('span', 'mm-toggle-chip', isCollapsed ? '+' : '−'));
+    head.appendChild(top);
+    head.appendChild(mmEl('strong', null, b.title));
+    head.appendChild(mmEl('small', null, b.summary));
+    head.addEventListener('click', () => {
+      mmCollapsed[b.id] = !mmCollapsed[b.id];
+      renderMindMap();
+    });
+
+    const leaves = mmEl('div', 'mm-leaves');
+    b.leaves.forEach(leaf => {
+      const box = mmEl('article', 'mm-leaf');
+      box.appendChild(mmEl('b', null, leaf.title));
+      box.appendChild(mmEl('p', null, leaf.body));
+      if (leaf.pills && leaf.pills.length) {
+        const pills = mmEl('div', 'mm-pills');
+        leaf.pills.forEach(txt => pills.appendChild(mmEl('span', 'mm-pill', txt)));
+        box.appendChild(pills);
+      }
+      leaves.appendChild(box);
+    });
+
+    if (b.side === 'left') {
+      branch.append(leaves, head);
+      leftCol.appendChild(branch);
+    } else {
+      branch.append(head, leaves);
+      rightCol.appendChild(branch);
+    }
+  });
+
+  board.append(leftCol, centerWrap, rightCol);
+  canvas.appendChild(board);
+  stage.appendChild(canvas);
+  host.appendChild(stage);
+
+  drawMindMapLines();
+  requestAnimationFrame(drawMindMapLines);
+}
+
+window.addEventListener('resize', drawMindMapLines);
 tabButtons.forEach((btn, idx) => {
   btn.addEventListener('click', () => activateTab(btn));
   btn.addEventListener('keydown', e => {
@@ -1668,6 +2292,7 @@ document.getElementById('parentShow10Btn').addEventListener('click', () => {
   document.getElementById('parent10Section').hidden = false;
 });
 
+renderMindMap();
 renderQ10();
 renderQ39();
 buildParentPanels();
