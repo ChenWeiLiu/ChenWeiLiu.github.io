@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生活單字｜Week 1｜Airborn</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e7f2ea;
+    color: #1d2a22;
+    font-family: "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    overflow-x: hidden;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  a { color: #1f6b45; }
+  h1 { font-size: 1.55rem; line-height: 1.3; margin: 8px 0 4px; }
+  .sub { margin: 0 0 16px; color: #3d5346; }
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(40, 70, 50, 0.08);
+  }
+  .progress { font-weight: 700; margin: 0 0 10px; }
+  img.scene, img.thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    background: #e7f2ea;
+  }
+  .choices { display: grid; gap: 10px; margin-top: 14px; }
+  button.choice, button.next, button.again {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 12px;
+    border: 2px solid #c9ddd0;
+    background: #f7fbf8;
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  button.choice:hover { border-color: #2f8a57; }
+  button.choice.good { background: #d9f5e4; border-color: #1f8a4c; }
+  button.choice.bad { background: #fde2e0; border-color: #c44848; }
+  button.choice:disabled { cursor: default; }
+  button.next, button.again {
+    margin-top: 12px;
+    background: #1f6b45;
+    color: #fff;
+    border-color: #1f6b45;
+    font-size: 1.05rem;
+  }
+  .feedback { margin: 12px 0 0; font-size: 1.15rem; }
+  .zh { color: #1f6b45; }
+  .zy { color: #5c6f64; font-size: 0.95rem; }
+  .hidden { display: none; }
+  .score { font-size: 1.4rem; margin: 0 0 12px; }
+  .miss { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; margin: 10px 0; }
+  details {
+    margin-top: 18px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 12px 16px;
+  }
+  summary { cursor: pointer; font-weight: 700; }
+  .key {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid #e3eee7;
+  }
+  .key img { width: 88px; border-radius: 8px; }
+  @media (max-width: 520px) {
+    .miss { grid-template-columns: 88px 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="sub"><a href="en/vocabulary/index.html">← 回單字列表</a></p>
+  <h1>生活單字｜Week 1｜Airborn</h1>
+  <p class="sub">看圖，選出單字。圖上沒有英文。15 題照 01–15 的順序。</p>
+
+  <section class="card" id="quiz"></section>
+
+  <details id="answers">
+    <summary>解答區（15 題，核對時再打開）</summary>
+    <div id="answer-list"></div>
+  </details>
+
+  <details>
+    <summary>圖卡（有單字，練習前再看）</summary>
+    <div id="card-list"></div>
+  </details>
+</main>
+<script>
+const ITEMS = [
+  { n: "01", en: "panic", zh: "恐慌", zy: "ㄎㄨㄥˇ ㄏㄨㄤ", pos: "n.", mean: "a sudden strong fear", img: "images/airborn-w1/airborn-w1-01-panic.jpg", choices: ["delirious", "crazily", "panic", "disappear"] },
+  { n: "02", en: "favorable", zh: "有利的", zy: "ㄧㄡˇ ㄌㄧˋ ㄉㄜ˙", pos: "adj.", mean: "good and helpful", img: "images/airborn-w1/airborn-w1-02-favorable.jpg", choices: ["favorable", "reasonable", "unlikely", "sunny"] },
+  { n: "03", en: "porthole", zh: "舷窗", zy: "ㄒㄧㄢˊ ㄔㄨㄤ", pos: "n.", mean: "a round window on a ship", img: "images/airborn-w1/airborn-w1-03-porthole.jpg", choices: ["contents", "project", "disappear", "porthole"] },
+  { n: "04", en: "densely", zh: "密集地", zy: "ㄇㄧˋ ㄐㄧˊ ㄉㄧˋ", pos: "adv.", mean: "with many things packed close", img: "images/airborn-w1/airborn-w1-04-densely.jpg", choices: ["quickly", "densely", "nonstop", "crazily"] },
+  { n: "05", en: "reasonable", zh: "合理的", zy: "ㄏㄜˊ ㄌㄧˇ ㄉㄜ˙", pos: "adj.", mean: "fair and sensible", img: "images/airborn-w1/airborn-w1-05-reasonable.jpg", choices: ["favorable", "unlikely", "reasonable", "delirious"] },
+  { n: "06", en: "delirious", zh: "神智不清的", zy: "ㄕㄣˊ ㄓˋ ㄅㄨˋ ㄑㄧㄥ ㄉㄜ˙", pos: "adj.", mean: "confused because of a fever", img: "images/airborn-w1/airborn-w1-06-delirious.jpg", choices: ["delirious", "panic", "crazily", "sunny"] },
+  { n: "07", en: "project", zh: "投射", zy: "ㄊㄡˊ ㄕㄜˋ", pos: "v.", mean: "to shine a picture onto a surface", img: "images/airborn-w1/airborn-w1-07-project.jpg", choices: ["disappear", "contents", "porthole", "project"] },
+  { n: "08", en: "contents", zh: "內容物", zy: "ㄋㄟˋ ㄖㄨㄥˊ ㄨˋ", pos: "n.", mean: "the things inside", img: "images/airborn-w1/airborn-w1-08-contents.jpg", choices: ["porthole", "contents", "deficiency", "project"] },
+  { n: "09", en: "deficiency", zh: "缺陷", zy: "ㄑㄩㄝ ㄒㄧㄢˋ", pos: "n.", mean: "a flaw or something missing", img: "images/airborn-w1/airborn-w1-09-deficiency.jpg", choices: ["contents", "unlikely", "deficiency", "disappear"] },
+  { n: "10", en: "unlikely", zh: "不太可能的", zy: "ㄅㄨˋ ㄊㄞˋ ㄎㄜˇ ㄋㄥˊ ㄉㄜ˙", pos: "adj.", mean: "not expected", img: "images/airborn-w1/airborn-w1-10-unlikely.jpg", choices: ["unlikely", "favorable", "reasonable", "crazily"] },
+  { n: "11", en: "nonstop", zh: "不停的", zy: "ㄅㄨˋ ㄊㄧㄥˊ ㄉㄜ˙", pos: "adj.", mean: "without a stop", img: "images/airborn-w1/airborn-w1-11-nonstop.jpg", choices: ["quickly", "densely", "disappear", "nonstop"] },
+  { n: "12", en: "disappear", zh: "消失", zy: "ㄒㄧㄠ ㄕˇ", pos: "v.", mean: "to go out of sight", img: "images/airborn-w1/airborn-w1-12-disappear.jpg", choices: ["project", "disappear", "panic", "nonstop"] },
+  { n: "13", en: "sunny", zh: "晴朗的", zy: "ㄑㄧㄥˊ ㄌㄤˇ ㄉㄜ˙", pos: "adj.", mean: "full of sunshine", img: "images/airborn-w1/airborn-w1-13-sunny.jpg", choices: ["favorable", "quickly", "sunny", "nonstop"] },
+  { n: "14", en: "quickly", zh: "迅速地", zy: "ㄒㄩㄣˋ ㄙㄨˋ ㄉㄧˋ", pos: "adv.", mean: "in a fast way", img: "images/airborn-w1/airborn-w1-14-quickly.jpg", choices: ["quickly", "densely", "nonstop", "crazily"] },
+  { n: "15", en: "crazily", zh: "瘋狂地", zy: "ㄈㄥ ㄎㄨㄤˊ ㄉㄧˋ", pos: "adv.", mean: "in a wild, uncontrolled way", img: "images/airborn-w1/airborn-w1-15-crazily.jpg", choices: ["panic", "crazily", "delirious", "quickly"] }
+];
+
+const quiz = document.getElementById("quiz");
+let step = 0;
+let correctCount = 0;
+const misses = [];
+
+function line(item) {
+  return item.n + " " + item.en + " " + item.pos + " " + item.zh + " " + item.zy;
+}
+
+function renderKeys() {
+  const html = ITEMS.map(function (item) {
+    return '<div class="key"><img src="' + item.img + '" alt=""><div><strong>' + line(item) + '</strong><br><span class="zy">' + item.mean + '</span></div></div>';
+  }).join("");
+  document.getElementById("answer-list").innerHTML = html;
+  document.getElementById("card-list").innerHTML = html;
+}
+
+function showQuestion() {
+  const item = ITEMS[step];
+  const buttons = item.choices.map(function (word) {
+    return '<button class="choice" type="button" data-word="' + word + '">' + word + '</button>';
+  }).join("");
+  quiz.innerHTML = '<p class="progress">第 ' + item.n + ' / 15 題</p><img class="scene" src="' + item.img + '" alt=""><div class="choices">' + buttons + '</div><p class="feedback hidden" id="feedback"></p><button class="next hidden" id="next" type="button">下一題</button>';
+  quiz.querySelectorAll(".choice").forEach(function (btn) {
+    btn.addEventListener("click", function () { pick(item, btn); });
+  });
+}
+
+function pick(item, btn) {
+  if (quiz.dataset.locked === "1") return;
+  quiz.dataset.locked = "1";
+  const chosen = btn.getAttribute("data-word");
+  const ok = chosen === item.en;
+  if (ok) correctCount += 1;
+  else misses.push(item);
+  quiz.querySelectorAll(".choice").forEach(function (b) {
+    b.disabled = true;
+    if (b.getAttribute("data-word") === item.en) b.classList.add("good");
+    else if (b === btn) b.classList.add("bad");
+  });
+  const feedback = document.getElementById("feedback");
+  feedback.classList.remove("hidden");
+  feedback.innerHTML = (ok ? "對了。" : "這題是 ") + '<strong>' + item.en + '</strong> <span class="zh">' + item.zh + '</span> <span class="zy">' + item.zy + '</span><br>' + item.mean;
+  const next = document.getElementById("next");
+  next.classList.remove("hidden");
+  next.textContent = step === ITEMS.length - 1 ? "看結果" : "下一題";
+  next.onclick = function () {
+    step += 1;
+    quiz.dataset.locked = "0";
+    if (step >= ITEMS.length) showScore();
+    else showQuestion();
+  };
+}
+
+function showScore() {
+  const missHtml = misses.map(function (item) {
+    return '<div class="miss"><img class="thumb" src="' + item.img + '" alt=""><div><strong>' + item.en + '</strong> <span class="zh">' + item.zh + '</span></div></div>';
+  }).join("");
+  quiz.innerHTML = '<p class="score">' + correctCount + ' / 15 題答對</p>' + (misses.length ? missHtml : '<p>15 題都答對了。</p>') + '<button class="again" id="again" type="button">再做一次</button>';
+  document.getElementById("again").onclick = function () {
+    step = 0;
+    correctCount = 0;
+    misses.length = 0;
+    quiz.dataset.locked = "0";
+    showQuestion();
+  };
+}
+
+renderKeys();
+showQuestion();
+</script>
+</body>
+</html>
