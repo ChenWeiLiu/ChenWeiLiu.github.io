@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: Climate（氣候）</title>
+<style>
+:root {
+  --bg: #f4f7fb;
+  --ink: #1e293b;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --teal: #0f766e;
+  --teal-bg: #f0fdfa;
+  --blue: #1d4ed8;
+  --blue-bg: #eff6ff;
+  --purple: #6d28d9;
+  --purple-bg: #f5f3ff;
+  --green: #047857;
+  --green-bg: #ecfdf5;
+  --amber: #b45309;
+  --amber-bg: #fffbeb;
+  --rose: #be123c;
+  --rose-bg: #fff1f2;
+  --sky: #0369a1;
+  --sky-bg: #f0f9ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.7;
+  padding: 18px 14px 72px;
+}
+.app { max-width: 920px; margin: 0 auto; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.back, .badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; font-weight: 800; border-radius: 14px; padding: 8px 14px;
+}
+.back { background: #fff; color: var(--purple); border: 2px solid #c4b5fd; }
+.badge { background: var(--sky-bg); color: var(--sky); border: 2px solid #7dd3fc; }
+.hero {
+  color: #fff; border-radius: 24px; padding: 26px 24px; margin-bottom: 16px;
+  background: linear-gradient(135deg, #0369a1, #0f766e 55%, #4f46e5);
+}
+.hero p { margin: 0; }
+.hero h1 { margin: 6px 0 8px; font-size: clamp(26px, 4vw, 36px); line-height: 1.25; }
+.kicker { font-size: 14px; font-weight: 800; letter-spacing: .04em; opacity: .92; }
+.tabs {
+  position: sticky; top: 8px; z-index: 20;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  background: rgba(255,255,255,.96); border: 2px solid var(--line); border-radius: 18px;
+  padding: 8px; margin-bottom: 18px;
+}
+.tabs button {
+  border: 0; border-radius: 12px; padding: 12px 8px; font-weight: 800; font-size: 16px;
+  background: #f8fafc; color: var(--muted); cursor: pointer;
+}
+.tabs button.active[data-tab="study"] { background: var(--teal); color: #fff; }
+.tabs button.active[data-tab="practice"] { background: var(--blue); color: #fff; }
+.tabs button.active[data-tab="answers"] { background: var(--purple); color: #fff; }
+.panel { display: none; }
+.panel.active { display: block; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.jump a, .hint-btn, .speak {
+  text-decoration: none; font-weight: 800; border-radius: 999px; padding: 6px 12px; font-size: 14px;
+}
+.jump a { background: var(--sky-bg); color: var(--sky); border: 1.5px solid #7dd3fc; }
+.h {
+  border-radius: 14px; padding: 12px 16px; font-weight: 900; font-size: 20px; margin: 22px 0 12px;
+}
+.h-teal { background: var(--teal-bg); color: var(--teal); border-left: 7px solid var(--teal); }
+.h-blue { background: var(--blue-bg); color: var(--blue); border-left: 7px solid var(--blue); }
+.h-purple { background: var(--purple-bg); color: var(--purple); border-left: 7px solid var(--purple); }
+.h-amber { background: var(--amber-bg); color: var(--amber); border-left: 7px solid var(--amber); }
+.h-rose { background: var(--rose-bg); color: var(--rose); border-left: 7px solid var(--rose); }
+.card {
+  background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+  border: 1.5px solid var(--line); box-shadow: 0 4px 14px rgba(15,23,42,.05);
+}
+.card strong { color: var(--sky); }
+.bands { display: grid; gap: 8px; margin-bottom: 12px; }
+.band { border-radius: 14px; padding: 12px 14px; font-weight: 800; }
+.band small { display: block; font-weight: 650; }
+.b-polar { background: #e0f2fe; color: #075985; }
+.b-temp { background: #ecfdf5; color: #065f46; }
+.b-trop { background: #fff7ed; color: #9a3412; }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.vocab {
+  background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; cursor: pointer;
+}
+.vocab .word { font-size: 22px; font-weight: 900; color: var(--sky); }
+.vocab .mean { margin-top: 8px; }
+.vocab.hide .mean { display: none; }
+.row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.speak { border: 1.5px solid #6ee7b7; background: var(--green-bg); color: var(--green); cursor: pointer; }
+.check { display: flex; gap: 10px; align-items: flex-start; background: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; border: 1.5px solid var(--line); }
+.part { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 16px; border: 1.5px solid var(--line); }
+.part h3 { margin: 0 0 6px; }
+.note { color: var(--muted); margin: 0 0 12px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.modes button, .big {
+  border-radius: 14px; border: 2px solid var(--line); background: #fff; text-align: left; padding: 12px; cursor: pointer; font-weight: 800;
+}
+.modes button.active { border-color: var(--blue); background: var(--blue-bg); }
+.modes small { display: block; font-weight: 650; color: var(--muted); }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.term, .def, .opt, .tfb, .chip {
+  width: 100%; text-align: left; margin-bottom: 8px; border-radius: 12px; border: 2px solid var(--line);
+  background: #fff; padding: 10px 12px; font-weight: 750; cursor: pointer; font-size: 16px;
+}
+.term.on, .def.on, .chip.on { border-color: var(--blue); background: var(--blue-bg); }
+.term.ok, .def.ok, .opt.ok, .tfb.ok, .chip.ok { border-color: var(--green); background: var(--green-bg); }
+.term.bad, .def.bad, .opt.bad, .tfb.bad, .chip.bad { border-color: var(--rose); background: var(--rose-bg); }
+.q { margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+.fb { display: none; margin-top: 6px; font-weight: 750; }
+.fb.show { display: block; }
+.fb.ok { color: var(--green); }
+.fb.bad { color: var(--rose); }
+.hint { display: none; margin-top: 6px; background: var(--amber-bg); border-left: 5px solid var(--amber); padding: 8px 10px; border-radius: 8px; }
+.hint.show { display: block; }
+.hint-btn { border: 1.5px solid #fcd34d; background: var(--amber-bg); color: var(--amber); cursor: pointer; }
+.slot {
+  min-height: 46px; border: 2px dashed #93c5fd; border-radius: 12px; padding: 8px; margin: 6px 0 10px; background: #f8fafc;
+}
+.slot.has { border-style: solid; background: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+.big.go { background: var(--blue); color: #fff; border-color: var(--blue); }
+.score { display: none; margin-top: 16px; background: #fff; border-radius: 18px; padding: 16px; text-align: center; border: 2px solid #c4b5fd; }
+.score.show { display: block; }
+.score b { display: block; font-size: 40px; color: var(--purple); }
+.lock { background: #fff; border-radius: 18px; padding: 22px; text-align: center; border: 2px solid #c4b5fd; }
+.answers { display: none; }
+.answers.on { display: block; }
+.ans { background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; border: 1.5px solid var(--line); }
+.tag { display: inline-block; background: var(--purple-bg); color: var(--purple); font-weight: 900; border-radius: 999px; padding: 2px 10px; margin-right: 6px; }
+@media (max-width: 700px) {
+  .modes, .match, .tabs { grid-template-columns: 1fr; }
+  .tabs { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="back" href="../../en/science/index.html">← 回英文自然</a>
+    <span class="badge">Grade 5 Science · Lesson 6</span>
+  </div>
+  <header class="hero">
+    <p class="kicker">LESSON 6</p>
+    <h1>Climate（氣候）</h1>
+    <p>先看重點，再做互動練習。做完才看對錯。家長答案預設鎖住。</p>
+  </header>
+  <div class="tabs" role="tablist">
+    <button type="button" class="active" data-tab="study">重點</button>
+    <button type="button" data-tab="practice">練習</button>
+    <button type="button" data-tab="answers">家長答案</button>
+  </div>
+
+  <section id="panel-study" class="panel active">
+    <div class="jump">
+      <a href="#c-diff">氣候和天氣</a>
+      <a href="#c-regions">三個氣候區</a>
+      <a href="#c-land">七種土地</a>
+      <a href="#c-change">什麼會改變氣候</a>
+      <a href="#c-words">單字</a>
+      <a href="#c-traps">易錯</a>
+    </div>
+
+    <div class="h h-teal" id="c-diff">氣候和天氣不一樣</div>
+    <article class="card">
+      <p><strong>Weather</strong> 天氣：一天一天會變。</p>
+      <p><strong>Climate</strong> 氣候：一個地方一整年的平均天氣型態。天氣會跟著這個型態走。</p>
+    </article>
+
+    <div class="h h-blue" id="c-regions">三個氣候區</div>
+    <div class="bands" aria-label="三個氣候區由北到南">
+      <div class="band b-polar">Polar 極地<small>靠近北極和南極。冷，而且乾。</small></div>
+      <div class="band b-temp">Temperate 溫帶<small>在極地和熱帶中間。夏天暖，冬天冷或涼。降水不少。</small></div>
+      <div class="band b-trop">Tropical 熱帶<small>靠近赤道。通常整年又熱又多雨，得到的太陽能量最多。很多地方有乾季和雨季。</small></div>
+      <div class="band b-temp">Temperate 溫帶<small>另一側也是溫帶，在熱帶和極地中間。</small></div>
+      <div class="band b-polar">Polar 極地<small>另一極也是冷而乾。</small></div>
+    </div>
+    <article class="card">極地比溫帶冷，因為離赤道較遠，得到的直射陽光較少。</article>
+
+    <div class="h h-purple" id="c-land">七種土地</div>
+    <article class="card">這些是氣候造成的土地樣子。名稱不是那三個氣候區。</article>
+    <article class="card"><strong>ice cap</strong> 冰帽：dry and cold，乾而冷。</article>
+    <article class="card"><strong>taiga</strong> 泰加林：wet and cold，濕而冷。</article>
+    <article class="card"><strong>coniferous forest</strong> 針葉林：damp and cold，潮而冷。</article>
+    <article class="card"><strong>deciduous forest</strong> 落葉林：damp and warm，潮而暖。</article>
+    <article class="card"><strong>grassland</strong> 草原：dry and warm，乾而暖。</article>
+    <article class="card"><strong>desert</strong> 沙漠：dry and hot，乾而熱。</article>
+    <article class="card"><strong>rain forest</strong> 雨林：wet and hot，濕而熱。</article>
+
+    <div class="h h-amber" id="c-change">四件會改變氣候的事</div>
+    <article class="card">
+      <p><strong>Altitude 海拔。</strong>離海平面多高，用公尺算。海平面是 0 公尺。愈高，氣候愈涼。很高的山頂氧氣較少，土壤很少，能住的生物也少。</p>
+    </article>
+    <article class="card">
+      <p><strong>Latitude 緯度。</strong>離赤道多遠，用度數算。離赤道愈遠，直射陽光愈少，氣候愈涼。</p>
+    </article>
+    <article class="card">
+      <p><strong>Bodies of water 大片的水。</strong>水的溫度變得很慢。旁邊的水若是冷的，氣候會比原本更涼、更濕。水若是暖的，會更暖、更濕。海邊冬夏溫差通常比內陸小，空氣裡的水氣也較多。</p>
+      <p>London 約在緯度 51°，冬天平均約 0°C 到 7°C。Goose Bay 約在 52°，冬天平均約 -10°C 到 -35°C。兩邊緯度差不多，Goose Bay 冷很多，因為北邊來的海水很冷。London 冬天比較暖，因為南邊來的海水較暖。</p>
+    </article>
+    <article class="card">
+      <p><strong>Mountains 山，和 rain shadow 雨影。</strong>山會擋住氣流。濕空氣撞上山，被迫上升，變成雲，把雨或雪下在這一側。翻過山後的空氣變乾。很少下雨的那一側叫做 rain shadow。</p>
+    </article>
+    <article class="card">玉山山頂比台中市區涼，是因為海拔更高，不是因為兩個地方一個在赤道、一個在極地。</article>
+
+    <div class="h h-teal" id="c-words">單字卡</div>
+    <p class="note">點卡片看中文。喇叭只讀英文。</p>
+    <div class="vocab-grid" id="vocabGrid"></div>
+
+    <div class="h h-rose" id="c-traps">易錯</div>
+    <article class="card">天氣不是氣候。天氣看一天，氣候看一整年的型態。</article>
+    <article class="card">三個氣候區是 polar、temperate、tropical。沙漠、森林、草原是土地種類，不是這三個區的名字。</article>
+    <article class="card">海拔愈高愈涼，不是愈熱。</article>
+    <article class="card">rain shadow 是少雨的那一側，不是多雨的那一側。</article>
+    <article class="card">London 冬天比 Goose Bay 暖，是因為海水較暖，不是因為 London 離赤道近很多。兩邊緯度只差約 1°。</article>
+
+    <div class="h h-green h-teal">我能自己說出來嗎</div>
+    <label class="check"><input type="checkbox"> 我能說氣候和天氣差在哪裡。</label>
+    <label class="check"><input type="checkbox"> 我能說出 polar、temperate、tropical。</label>
+    <label class="check"><input type="checkbox"> 我能把七種土地配上乾濕和冷熱。</label>
+    <label class="check"><input type="checkbox"> 我能說海拔、緯度、大片的水各會怎樣改氣候。</label>
+    <label class="check"><input type="checkbox"> 我能說 rain shadow 是哪一側。</label>
+  </section>
+
+  <section id="panel-practice" class="panel">
+    <div class="modes">
+      <button type="button" id="modeSubmit" class="active">寫完再對答案<small>先做完，再一次看分數。</small></button>
+      <button type="button" id="modeInstant">做一題看一題<small>每答一題就知道對不對。</small></button>
+    </div>
+    <p class="note">一共 100 分。配對 14、選擇 32、是非 24、填概念 30。提示不直接給答案。</p>
+
+    <div class="part">
+      <h3>Part A. Matching · 14 points</h3>
+      <p class="note">先點左邊的土地，再點右邊的描述。每個描述只用一次。</p>
+      <div class="match">
+        <div id="matchTerms"></div>
+        <div id="matchDefs"></div>
+      </div>
+    </div>
+    <div class="part">
+      <h3>Part B. Choose one · 32 points</h3>
+      <div id="mcBox"></div>
+    </div>
+    <div class="part">
+      <h3>Part C. True or False · 24 points</h3>
+      <div id="tfBox"></div>
+    </div>
+    <div class="part">
+      <h3>Part D. Put the idea in the blank · 30 points</h3>
+      <p class="note">先點空格，再點下面的句子。放錯可以再點一次拿回來。</p>
+      <div id="saBox"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="big go" id="gradeBtn">對答案</button>
+      <button type="button" class="big" id="resetBtn">全部重做</button>
+    </div>
+    <p id="missing" class="note"></p>
+    <div class="score" id="scoreBox"><span>這次分數</span><b id="scoreNum">0 / 100</b><span id="scoreDetail"></span></div>
+  </section>
+
+  <section id="panel-answers" class="panel">
+    <div class="lock" id="lockBox">
+      <h2>家長答案鎖住了</h2>
+      <p>Lilian 做練習時不要開這一頁。要對答案時再解鎖。</p>
+      <button type="button" class="big go" id="unlockBtn">解鎖家長答案</button>
+    </div>
+    <div class="answers" id="answerBox">
+      <div class="actions"><button type="button" class="big" id="relockBtn">重新鎖上</button></div>
+      <div class="h h-purple">Part A · 每題 2 分</div>
+      <div class="ans"><span class="tag">ice cap</span>dry and cold</div>
+      <div class="ans"><span class="tag">taiga</span>wet and cold</div>
+      <div class="ans"><span class="tag">coniferous forest</span>damp and cold</div>
+      <div class="ans"><span class="tag">deciduous forest</span>damp and warm</div>
+      <div class="ans"><span class="tag">grassland</span>dry and warm</div>
+      <div class="ans"><span class="tag">desert</span>dry and hot</div>
+      <div class="ans"><span class="tag">rain forest</span>wet and hot</div>
+      <div class="h h-blue">Part B · 每題 4 分</div>
+      <div class="ans"><span class="tag">B1</span><strong>b.</strong> Climate 是一整年的平均天氣型態。a 只是一天的天氣，c 是一場雨，d 是海拔。</div>
+      <div class="ans"><span class="tag">B2</span><strong>b.</strong> 天氣一天天變，氣候是整年的型態。a 說反了。</div>
+      <div class="ans"><span class="tag">B3</span><strong>b.</strong> 三個氣候區是 polar、temperate、tropical。a 和 c 是土地種類。</div>
+      <div class="ans"><span class="tag">B4</span><strong>c.</strong> 熱帶靠近赤道，通常又熱又多雨，得到的太陽能量最多。</div>
+      <div class="ans"><span class="tag">B5</span><strong>b.</strong> 極地離赤道較遠，直射陽光較少，所以比溫帶冷。</div>
+      <div class="ans"><span class="tag">B6</span><strong>a.</strong> 海拔愈高，氣候愈涼。</div>
+      <div class="ans"><span class="tag">B7</span><strong>b.</strong> 兩邊緯度差不多。Goose Bay 冬天冷，是因為冷海水。London 較暖，是因為暖海水。</div>
+      <div class="ans"><span class="tag">B8</span><strong>a.</strong> rain shadow 是濕空氣爬升、把雨雪下完之後，很少下雨的那一側。</div>
+      <div class="h h-teal">Part C · 每題 3 分</div>
+      <div class="ans"><span class="tag">C1 T</span>海拔就是離海平面多高。</div>
+      <div class="ans"><span class="tag">C2 T</span>海平面的海拔是 0 公尺。</div>
+      <div class="ans"><span class="tag">C3 T</span>緯度用度數，量的是離赤道多遠。</div>
+      <div class="ans"><span class="tag">C4 T</span>大片水旁邊的土地，常常比離水遠的地方更濕。</div>
+      <div class="ans"><span class="tag">C5 F</span>London 旁邊是較暖的海水，所以冬天比同緯度的 Goose Bay 暖，不是更冷。</div>
+      <div class="ans"><span class="tag">C6 F</span>愈高愈涼，不是愈暖。</div>
+      <div class="ans"><span class="tag">C7 T</span>熱帶得到的太陽能量最多。</div>
+      <div class="ans"><span class="tag">C8 F</span>rain shadow 是乾的那一側。</div>
+      <div class="h h-amber">Part D · 每格 5 分</div>
+      <div class="ans"><span class="tag">D1</span>Weather changes from day to day. Climate is the average weather pattern through the year. 另外兩句是陷阱。</div>
+      <div class="ans"><span class="tag">D2</span>玉山山頂比較涼，是因為海拔更高。不是因為緯度差很多，也不是這一題要考的雨影。</div>
+      <div class="ans"><span class="tag">D3</span>濕空氣上升後變涼，把雨或雪下掉。rain shadow 是乾的那一側。下沉後變得更濕、以及濕的那一側，都不是雨影。</div>
+    </div>
+  </section>
+</div>
+<script>
+var instant = false;
+var pickedTerm = null;
+var matchMap = {};
+var slotPick = null;
+var saFill = {};
+
+var LANDS = [
+  { id: "ice", term: "ice cap", def: "dry and cold" },
+  { id: "taiga", term: "taiga", def: "wet and cold" },
+  { id: "coni", term: "coniferous forest", def: "damp and cold" },
+  { id: "deci", term: "deciduous forest", def: "damp and warm" },
+  { id: "grass", term: "grassland", def: "dry and warm" },
+  { id: "desert", term: "desert", def: "dry and hot" },
+  { id: "rain", term: "rain forest", def: "wet and hot" }
+];
+
+var WORDS = [
+  ["climate", "氣候", "一整年的平均天氣型態。"],
+  ["weather", "天氣", "一天一天會改變。"],
+  ["polar", "極地", "靠近南北極，冷而乾。"],
+  ["temperate", "溫帶", "在極地和熱帶中間。夏天暖，冬天冷或涼。"],
+  ["tropical", "熱帶", "靠近赤道，通常整年又熱又多雨。"],
+  ["altitude", "海拔", "離海平面多高，用公尺。愈高愈涼。"],
+  ["sea level", "海平面", "陸地和海相遇的高度，是 0 公尺。"],
+  ["latitude", "緯度", "離赤道多遠，用度數。"],
+  ["precipitation", "降水", "落下來的水，例如雨或雪。"],
+  ["rain shadow", "雨影", "山的另一側，雨水很少。"]
+];
+
+var MC = [
+  { id: "B1", q: "What is climate?", hint: "想一整年，不要想一個下午。",
+    choices: ["The weather on one afternoon.", "The average weather pattern of an area through the year.", "Only the rain in one storm.", "How high land is above the sea."], a: 1 },
+  { id: "B2", q: "How is weather different from climate?", hint: "一個看一天，一個看整年。",
+    choices: ["Weather stays the same all year, and climate changes every hour.", "Weather changes from day to day. Climate is the pattern through the year.", "They mean the same thing.", "Weather is found only near the equator."], a: 1 },
+  { id: "B3", q: "Which three are the climate regions in this lesson?", hint: "土地的名字不是這三個區。",
+    choices: ["desert, grassland, and forest", "polar, temperate, and tropical", "ice cap, taiga, and rain forest", "mountain, ocean, and city"], a: 1 },
+  { id: "B4", q: "Which sentence describes a tropical region?", hint: "看它離赤道近不近。",
+    choices: ["It is near the poles, and it is cold and dry.", "It has warm summers and cool or cold winters.", "It is near the equator, is usually hot and rainy, and gets the most energy from the sun.", "It is cold because the land is high above sea level."], a: 2 },
+  { id: "B5", q: "Why are polar regions colder than temperate regions?", hint: "比一比誰離赤道比較遠。",
+    choices: ["Polar regions are closer to the equator.", "Polar regions are farther from the equator and get less direct sunlight.", "Polar regions are always next to warm ocean water.", "Polar regions are below sea level."], a: 1 },
+  { id: "B6", q: "What happens as altitude gets higher?", hint: "往上爬的時候，溫度怎麼變。",
+    choices: ["The climate gets cooler.", "The climate gets warmer.", "Altitude does not change climate.", "Every mountain side gets more rain."], a: 0 },
+  { id: "B7", q: "London is about 51 degrees latitude. Goose Bay is about 52 degrees. Goose Bay winters are much colder, about -10 C to -35 C. London winters are about 0 C to 7 C. Why?", hint: "緯度差不多，所以差在水。",
+    choices: ["Goose Bay is much closer to the equator.", "Cold ocean water reaches Goose Bay. Warm ocean water reaches London.", "London is on top of a very high mountain.", "Goose Bay gets more direct sunlight."], a: 1 },
+  { id: "B8", q: "What is a rain shadow?", hint: "濕空氣先爬升，水下完了，另一側剩下什麼。",
+    choices: ["The side of a mountain that gets very little rain after moist air drops its water on the way up.", "The shadow a tree makes on a rainy day.", "A place that is always rainy because it is near the sea.", "The wet side where the air drops its rain."], a: 0 }
+];
+
+var TF = [
+  { id: "C1", s: "Altitude is a measurement of how high land is above sea level.", a: true, why: "海拔就是離海平面多高。" },
+  { id: "C2", s: "Sea level is 0 meters of altitude.", a: true, why: "海平面是 0 公尺。" },
+  { id: "C3", s: "Latitude measures how far a place is from the equator, and it is measured in degrees.", a: true, why: "緯度用度數量離赤道多遠。" },
+  { id: "C4", s: "Land next to a large body of water often has a wetter climate than land far from water.", a: true, why: "大片水旁邊通常更濕。" },
+  { id: "C5", s: "London is cooler than it should be because the ocean water next to it is very cold.", a: false, why: "London 旁邊的海水較暖，所以冬天比較暖。" },
+  { id: "C6", s: "The higher a place is above sea level, the warmer its climate.", a: false, why: "愈高愈涼。" },
+  { id: "C7", s: "Tropical regions receive the most energy from the sun.", a: true, why: "熱帶得到的太陽能量最多。" },
+  { id: "C8", s: "A rain shadow is the wet side of a mountain.", a: false, why: "雨影是乾的那一側。" }
+];
+
+var SA = [
+  { id: "D1", prompt: "How is climate different from weather?", points: 5,
+    slots: [{ id: "weather", label: "Weather" }, { id: "climate", label: "Climate" }],
+    chips: [
+      { id: "day", text: "changes from day to day", slot: "weather" },
+      { id: "year", text: "is the average weather pattern through the year", slot: "climate" },
+      { id: "noon", text: "is only the temperature at noon today", slot: "" },
+      { id: "high", text: "is how high the land is above the sea", slot: "" }
+    ],
+    hint: "一個看一天，一個看整年的型態。" },
+  { id: "D2", prompt: "Why is the top of Jade Mountain cooler than Taichung city?", points: 10,
+    slots: [{ id: "why", label: "Because" }],
+    chips: [
+      { id: "alt", text: "the top has a higher altitude, so it is cooler", slot: "why" },
+      { id: "lat", text: "Taichung is much closer to the equator", slot: "" },
+      { id: "shadow", text: "Taichung is the rain shadow of Jade Mountain", slot: "" }
+    ],
+    hint: "想高度，不要想赤道。" },
+  { id: "D3", prompt: "What happens in a rain shadow?", points: 5,
+    slots: [{ id: "up", label: "On the way up, moist air" }, { id: "dry", label: "The rain shadow is" }],
+    chips: [
+      { id: "drop", text: "rises, cools, and drops rain or snow", slot: "up" },
+      { id: "dryside", text: "the dry side of the mountain", slot: "dry" },
+      { id: "wetter", text: "gets wetter as it sinks down", slot: "" },
+      { id: "wetside", text: "the wet side of the mountain", slot: "" }
+    ],
+    hint: "水在上坡下掉。另一側剩下的空氣是乾的。" }
+];
+
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function shuffle(list) {
+  var a = list.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-tab") === name);
+  });
+  document.querySelectorAll(".panel").forEach(function (p) {
+    p.classList.toggle("active", p.id === "panel-" + name);
+  });
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll(".tabs button").forEach(function (b) {
+  b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+});
+
+function renderVocab() {
+  document.getElementById("vocabGrid").innerHTML = WORDS.map(function (w, i) {
+    return '<article class="vocab" id="v' + i + '"><div class="row"><div class="word">' + w[0] + '</div><button type="button" class="speak" data-say="' + w[0] + '">讀</button></div><div class="mean"><b>' + w[1] + '</b><br>' + w[2] + '</div></article>';
+  }).join("");
+  document.querySelectorAll("#vocabGrid .vocab").forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (e.target.classList.contains("speak")) return;
+      card.classList.toggle("hide");
+    });
+  });
+  document.querySelectorAll(".speak").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      speak(btn.getAttribute("data-say"));
+    });
+  });
+}
+
+function renderMatch() {
+  document.getElementById("matchTerms").innerHTML = LANDS.map(function (item) {
+    return '<button type="button" class="term" data-id="' + item.id + '">' + item.term + '</button>';
+  }).join("");
+  document.getElementById("matchDefs").innerHTML = shuffle(LANDS).map(function (item) {
+    return '<button type="button" class="def" data-id="' + item.id + '">' + item.def + '</button>';
+  }).join("");
+  document.querySelectorAll(".term").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".term").forEach(function (t) { t.classList.remove("on"); });
+      btn.classList.add("on");
+      pickedTerm = btn.getAttribute("data-id");
+    });
+  });
+  document.querySelectorAll(".def").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!pickedTerm) return;
+      var defId = btn.getAttribute("data-id");
+      Object.keys(matchMap).forEach(function (k) { if (matchMap[k] === defId) delete matchMap[k]; });
+      matchMap[pickedTerm] = defId;
+      paintMatch();
+      if (instant) grade(false);
+    });
+  });
+}
+
+function paintMatch() {
+  document.querySelectorAll(".term, .def").forEach(function (el) {
+    el.classList.remove("ok", "bad");
+  });
+  document.querySelectorAll(".term").forEach(function (btn) {
+    var id = btn.getAttribute("data-id");
+    var hit = matchMap[id];
+    var land = LANDS.filter(function (x) { return x.id === id; })[0];
+    btn.textContent = land.term + (hit ? " → " + landText(hit) : "");
+  });
+}
+
+function landText(id) {
+  var land = LANDS.filter(function (x) { return x.id === id; })[0];
+  return land ? land.def : "";
+}
+
+function renderMc() {
+  document.getElementById("mcBox").innerHTML = MC.map(function (item, n) {
+    var opts = item.choices.map(function (c, i) {
+      return '<button type="button" class="opt" data-q="' + item.id + '" data-i="' + i + '">' + "abcd"[i] + ". " + c + "</button>";
+    }).join("");
+    return '<div class="q" id="q-' + item.id + '"><b>' + (n + 1) + ". " + item.q + '</b><div>' + opts + '</div><button type="button" class="hint-btn" data-h="h-' + item.id + '">提示</button><div class="hint" id="h-' + item.id + '">' + item.hint + '</div><div class="fb" id="fb-' + item.id + '"></div></div>';
+  }).join("");
+  document.querySelectorAll(".opt").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var q = btn.getAttribute("data-q");
+      document.querySelectorAll('.opt[data-q="' + q + '"]').forEach(function (o) { o.classList.remove("on"); });
+      btn.classList.add("on");
+      if (instant) grade(false);
+    });
+  });
+}
+
+function renderTf() {
+  document.getElementById("tfBox").innerHTML = TF.map(function (item, n) {
+    return '<div class="q"><b>' + (n + 1) + ". " + item.s + '</b><div><button type="button" class="tfb" data-q="' + item.id + '" data-v="true">True</button><button type="button" class="tfb" data-q="' + item.id + '" data-v="false">False</button></div><div class="fb" id="fb-' + item.id + '"></div></div>';
+  }).join("");
+  document.querySelectorAll(".tfb").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var q = btn.getAttribute("data-q");
+      document.querySelectorAll('.tfb[data-q="' + q + '"]').forEach(function (o) { o.classList.remove("on"); });
+      btn.classList.add("on");
+      if (instant) grade(false);
+    });
+  });
+}
+
+function renderSa() {
+  document.getElementById("saBox").innerHTML = SA.map(function (item, n) {
+    var slots = item.slots.map(function (s) {
+      return '<div><b>' + s.label + '</b><div class="slot" id="slot-' + item.id + "-" + s.id + '" data-q="' + item.id + '" data-slot="' + s.id + '"></div></div>';
+    }).join("");
+    var chips = item.chips.map(function (c) {
+      return '<button type="button" class="chip" id="chip-' + item.id + "-" + c.id + '" data-q="' + item.id + '" data-chip="' + c.id + '">' + c.text + "</button>";
+    }).join("");
+    return '<div class="q"><b>' + (n + 1) + ". " + item.prompt + "</b>" + slots + chips + '<button type="button" class="hint-btn" data-h="h-' + item.id + '">提示</button><div class="hint" id="h-' + item.id + '">' + item.hint + '</div><div class="fb" id="fb-' + item.id + '"></div></div>';
+  }).join("");
+  document.querySelectorAll(".slot").forEach(function (slot) {
+    slot.addEventListener("click", function () {
+      document.querySelectorAll(".slot").forEach(function (s) { s.classList.remove("on"); });
+      slot.classList.add("on");
+      slotPick = { q: slot.getAttribute("data-q"), slot: slot.getAttribute("data-slot") };
+      var chipId = saFill[slotPick.q + ":" + slotPick.slot];
+      if (chipId) {
+        delete saFill[slotPick.q + ":" + slotPick.slot];
+        paintSa();
+      }
+    });
+  });
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      if (!slotPick || slotPick.q !== chip.getAttribute("data-q")) return;
+      var cid = chip.getAttribute("data-chip");
+      Object.keys(saFill).forEach(function (k) {
+        if (k.indexOf(slotPick.q + ":") === 0 && saFill[k] === cid) delete saFill[k];
+      });
+      saFill[slotPick.q + ":" + slotPick.slot] = cid;
+      paintSa();
+      if (instant) grade(false);
+    });
+  });
+}
+
+function paintSa() {
+  document.querySelectorAll(".slot").forEach(function (slot) {
+    var key = slot.getAttribute("data-q") + ":" + slot.getAttribute("data-slot");
+    var cid = saFill[key];
+    slot.classList.toggle("has", !!cid);
+    slot.textContent = "";
+    if (!cid) return;
+    var item = SA.filter(function (q) { return q.id === slot.getAttribute("data-q"); })[0];
+    var chip = item.chips.filter(function (c) { return c.id === cid; })[0];
+    slot.textContent = chip.text;
+  });
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    var q = chip.getAttribute("data-q");
+    var cid = chip.getAttribute("data-chip");
+    var used = Object.keys(saFill).some(function (k) { return k.indexOf(q + ":") === 0 && saFill[k] === cid; });
+    chip.style.display = used ? "none" : "";
+  });
+}
+
+function wireHints() {
+  document.querySelectorAll(".hint-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.getElementById(btn.getAttribute("data-h")).classList.toggle("show");
+    });
+  });
+}
+
+function clearMarks() {
+  document.querySelectorAll(".ok, .bad").forEach(function (el) { el.classList.remove("ok", "bad"); });
+  document.querySelectorAll(".fb").forEach(function (el) { el.className = "fb"; el.textContent = ""; });
+}
+
+function grade(finalClick) {
+  clearMarks();
+  var score = 0;
+  var missing = 0;
+  LANDS.forEach(function (land) {
+    var term = document.querySelector('.term[data-id="' + land.id + '"]');
+    var chosen = matchMap[land.id];
+    if (!chosen) { missing++; return; }
+    var def = document.querySelector('.def[data-id="' + chosen + '"]');
+    var good = chosen === land.id;
+    term.classList.add(good ? "ok" : "bad");
+    if (def && (finalClick || instant)) def.classList.add(good ? "ok" : "bad");
+    if (good) score += 2;
+  });
+  MC.forEach(function (item) {
+    var picked = document.querySelector('.opt.on[data-q="' + item.id + '"]');
+    if (!picked) { missing++; return; }
+    var good = Number(picked.getAttribute("data-i")) === item.a;
+    document.querySelectorAll('.opt[data-q="' + item.id + '"]').forEach(function (o) {
+      if (Number(o.getAttribute("data-i")) === item.a && (finalClick || instant)) o.classList.add("ok");
+    });
+    if (!good) picked.classList.add("bad");
+    var fb = document.getElementById("fb-" + item.id);
+    if (finalClick || instant) {
+      fb.className = "fb show " + (good ? "ok" : "bad");
+      fb.textContent = good ? "對了。" : "再看綠色的那一個。";
+    }
+    if (good) score += 4;
+  });
+  TF.forEach(function (item) {
+    var picked = document.querySelector('.tfb.on[data-q="' + item.id + '"]');
+    if (!picked) { missing++; return; }
+    var good = (picked.getAttribute("data-v") === "true") === item.a;
+    picked.classList.add(good ? "ok" : "bad");
+    var fb = document.getElementById("fb-" + item.id);
+    if (finalClick || instant) {
+      fb.className = "fb show " + (good ? "ok" : "bad");
+      fb.textContent = (good ? "對了。" : "這題是 " + (item.a ? "True" : "False") + "。") + item.why;
+    }
+    if (good) score += 3;
+  });
+  SA.forEach(function (item) {
+    var filled = 0;
+    var goodCount = 0;
+    item.slots.forEach(function (s) {
+      var cid = saFill[item.id + ":" + s.id];
+      var slot = document.getElementById("slot-" + item.id + "-" + s.id);
+      if (!cid) return;
+      filled++;
+      var chip = item.chips.filter(function (c) { return c.id === cid; })[0];
+      var good = chip.slot === s.id;
+      slot.classList.add(good ? "ok" : "bad");
+      if (good) { score += item.points; goodCount++; }
+    });
+    if (filled < item.slots.length) missing++;
+    var fb = document.getElementById("fb-" + item.id);
+    if ((finalClick || instant) && filled) {
+      var all = goodCount === item.slots.length;
+      fb.className = "fb show " + (all ? "ok" : "bad");
+      fb.textContent = all ? "這題的空格都放對了。" : "綠色是放對的空格。";
+    }
+  });
+  document.getElementById("missing").textContent = missing ? "還有 " + missing + " 題沒做完，空的算 0 分。" : "";
+  var box = document.getElementById("scoreBox");
+  if (finalClick || instant) {
+    box.classList.add("show");
+    document.getElementById("scoreNum").textContent = score + " / 100";
+    document.getElementById("scoreDetail").textContent = "配對、選擇、是非、填概念都算在裡面。";
+  }
+}
+
+function resetAll() {
+  pickedTerm = null;
+  matchMap = {};
+  slotPick = null;
+  saFill = {};
+  renderMatch();
+  renderMc();
+  renderTf();
+  renderSa();
+  wireHints();
+  document.getElementById("scoreBox").classList.remove("show");
+  document.getElementById("missing").textContent = "";
+}
+
+document.getElementById("modeSubmit").addEventListener("click", function () {
+  instant = false;
+  document.getElementById("modeSubmit").classList.add("active");
+  document.getElementById("modeInstant").classList.remove("active");
+});
+document.getElementById("modeInstant").addEventListener("click", function () {
+  instant = true;
+  document.getElementById("modeInstant").classList.add("active");
+  document.getElementById("modeSubmit").classList.remove("active");
+  grade(false);
+});
+document.getElementById("gradeBtn").addEventListener("click", function () { grade(true); });
+document.getElementById("resetBtn").addEventListener("click", resetAll);
+document.getElementById("unlockBtn").addEventListener("click", function () {
+  document.getElementById("lockBox").style.display = "none";
+  document.getElementById("answerBox").classList.add("on");
+});
+document.getElementById("relockBtn").addEventListener("click", function () {
+  document.getElementById("answerBox").classList.remove("on");
+  document.getElementById("lockBox").style.display = "block";
+});
+
+renderVocab();
+resetAll();
+</script>
+</body>
+</html>
