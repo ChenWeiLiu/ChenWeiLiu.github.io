@@ -787,6 +787,30 @@
             transform: none !important;
         }
 
+        .line-speak-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            margin: 0 6px 0 0 !important;
+            padding: 0 !important;
+            border: none;
+            border-radius: 999px !important;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 14px !important;
+            line-height: 1;
+            box-shadow: none !important;
+            vertical-align: middle;
+            cursor: pointer;
+        }
+
+        .line-speak-btn:hover {
+            background: #bae6fd !important;
+            transform: none !important;
+        }
+
         .modal-footer {
             padding: 16px 24px;
             border-top: 2px solid #edf2f7;
@@ -1564,6 +1588,17 @@
             return escapeHtml(text).replace(pattern, '<span class="target-highlight">$1</span>');
         }
 
+        function speakHtmlText(btn) {
+            const text = btn && btn.getAttribute("data-speak");
+            if (!text) return;
+            speakOnce(text);
+        }
+
+        function lineSpeakButton(text, label) {
+            if (!text) return "";
+            return `<button type="button" class="line-speak-btn" data-speak="${escapeHtml(text)}" onclick="speakHtmlText(this)" aria-label="${escapeHtml(label)}">🔊</button>`;
+        }
+
         function renderCurrentPrompt() {
             const box = document.getElementById("currentWordDisplay");
             const peekBtn = document.getElementById("peekCurrentBtn");
@@ -1605,8 +1640,8 @@
                     <div>${headRight}</div>
                 </div>
                 <div class="prompt-line"><strong>詞性與中文：</strong>[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)}</div>
-                <div class="prompt-line"><strong>Definition：</strong>${escapeHtml(w.definition)}</div>
-                <div class="prompt-line prompt-sentence"><strong>Example：</strong>${sentenceHtml}</div>
+                <div class="prompt-line">${lineSpeakButton(w.definition, "Play definition")}<strong>Definition：</strong>${escapeHtml(w.definition)}</div>
+                <div class="prompt-line prompt-sentence">${lineSpeakButton(w.sentence, "Play example")}<strong>Example：</strong>${sentenceHtml}</div>
                 ${collocHtml}
                 <div class="prompt-frame"><strong>Sentence Frame（造句框）：</strong>${frameHtml}</div>
             `;
@@ -1637,8 +1672,8 @@
                             <button type="button" class="audio-play-btn" onclick="speakByNum('${w.num}')">🔊 唸一次</button>
                         </div>
                         <div class="answer-sub">[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)} · ${escapeHtml(w.breakdown)} ${escapeHtml(w.ipa)}</div>
-                        <div class="answer-detail"><strong>Definition：</strong>${escapeHtml(w.definition)}</div>
-                        <div class="answer-detail sentence"><strong>Example：</strong>${highlightTargetText(w.sentence, w)}</div>
+                        <div class="answer-detail">${lineSpeakButton(w.definition, "Play definition")}<strong>Definition：</strong>${escapeHtml(w.definition)}</div>
+                        <div class="answer-detail sentence">${lineSpeakButton(w.sentence, "Play example")}<strong>Example：</strong>${highlightTargetText(w.sentence, w)}</div>
                         ${collocHtml}
                         <div class="answer-detail frame"><strong>造句框：</strong>${highlightTargetText(w.sentenceFrame, w)}</div>
                     </article>
@@ -2297,8 +2332,8 @@
                                     ${badgeHtml}
                                 </div>
                                 <div class="exam-item-sub">[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)} • ${escapeHtml(w.breakdown)} ${escapeHtml(w.ipa)}</div>
-                                <div class="exam-item-sub">💡 ${escapeHtml(w.definition)}</div>
-                                <div class="exam-item-sub" style="color:#0369a1;">📝 ${highlightTargetText(w.sentence, w)}</div>
+                                <div class="exam-item-sub">${lineSpeakButton(w.definition, "Play definition")}💡 ${escapeHtml(w.definition)}</div>
+                                <div class="exam-item-sub" style="color:#0369a1;">${lineSpeakButton(w.sentence, "Play example")}📝 ${highlightTargetText(w.sentence, w)}</div>
                                 ${collocLine}
                                 <div class="exam-item-sub">✍️ 造句框：${highlightTargetText(w.sentenceFrame, w)}</div>
                             </div>
