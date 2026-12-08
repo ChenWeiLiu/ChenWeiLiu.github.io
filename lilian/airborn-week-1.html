@@ -887,6 +887,8 @@
     <div class="tab-label">週次範圍：</div>
     <div class="word-set-tabs">
         <button class="tab-btn active" id="tabAirborn" onclick="switchWordSet('airborn')">🎈 Week 1｜Airborn（15字）</button>
+        <button class="tab-btn" id="tabLife" onclick="switchWordSet('life')">✈️ 機場與登機生活單字（10字）</button>
+        <button class="tab-btn" id="tabAll" onclick="switchWordSet('all')">🔀 全部混合（25字）</button>
         <a class="tab-btn" href="airborn-week-2.html" style="text-decoration:none; display:inline-flex; align-items:center;">🎈 Week 2｜Airborn</a>
         <a class="tab-btn" href="airborn-week-3.html" style="text-decoration:none; display:inline-flex; align-items:center;">🎈 Week 3｜Airborn</a>
     </div>
@@ -895,7 +897,7 @@
         <span>🙈 <strong>題目與解答分開</strong>：測驗中不顯示英文拼字，照 01–15 順序出題；做完後自動跳出「核對解答」，也可於下方獨立「解答區」查看。</span>
     </div>
 
-    <p style="font-size: 17px; color: #555; margin: 10px 0 4px;">按下 <strong>Next Word</strong> 或 <strong>🎯 自動測驗模式</strong> 聽音作答（依 01–15 單字順序出題）。</p>
+    <p id="quizLead" style="font-size: 17px; color: #555; margin: 10px 0 4px;">按下 <strong>Next Word</strong> 或 <strong>🎯 自動測驗模式</strong> 聽音作答（依 01–15 單字順序出題）。</p>
     <div id="currentWordDisplay">
         <div class="prompt-empty">按下 <strong>Next Word</strong> 開始第 01 題，或按 <strong>🎯 自動測驗模式</strong> 依序聽寫全部 15 題。</div>
     </div>
@@ -920,7 +922,7 @@
 
     <div class="learn-controls">
         <h3>📖 自動學習模式</h3>
-        <p style="font-size: 16px; color: #555;">按下播放，依 01–15 順序聽讀：唸單字 → 逐字拼讀 → 音節拆解 → 完整唸一次 → 停頓跟讀（未播放時不顯示解答）</p>
+        <p id="learnLead" style="font-size: 16px; color: #555;">按下播放，依 01–15 順序聽讀：唸單字 → 逐字拼讀 → 音節拆解 → 完整唸一次 → 停頓跟讀（未播放時不顯示解答）</p>
         <div class="loop-selector">
             <label for="loopCount">循環次數：</label>
             <select id="loopCount">
@@ -948,7 +950,7 @@
 
     <div class="container">
         <div class="list-box">
-            <h2>Words To Study（題目順序 01–15）</h2>
+            <h2 id="studyHeading">Words To Study（題目順序 01–15）</h2>
             <ul id="leftList"></ul>
         </div>
 
@@ -965,7 +967,7 @@
         <div class="answer-section-head">
             <div>
                 <h2 id="answerKeyHeading">🔑 解答區（與題目分開）</h2>
-                <p class="answer-section-note">包含 01–15 完整英文拼字、詞性、英文定義、原例句、搭配詞與造句框；學生作答時保持收合，核對時再開啟。</p>
+                <p class="answer-section-note" id="answerNote">包含 01–15 完整英文拼字、詞性、英文定義、原例句、搭配詞與造句框；學生作答時保持收合，核對時再開啟。</p>
             </div>
             <button type="button" class="btn-toggle-answer" id="toggleAnswerKeyBtn" aria-expanded="false" onclick="toggleAnswerKeySection()">👁️ 開啟解答區（15 題）</button>
         </div>
@@ -1322,6 +1324,159 @@
                 ]
         }
 ];
+        const lifeWords = [
+        {
+                "num": "16",
+                "word": "passport",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "護照",
+                "breakdown": "pass - port",
+                "ipa": "/ˈpæspɔːrt/",
+                "phonicsSounds": ["pas", "port"],
+                "definition": "an official booklet that shows who you are and lets you travel to other countries",
+                "sentence": "She showed her passport at the airport before she boarded the plane.",
+                "collocations": ["show your passport", "a valid passport"],
+                "sentenceFrame": "I showed my passport to the (noun) at the airport.",
+                "maskForms": ["passport"]
+        },
+        {
+                "num": "17",
+                "word": "visa",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "簽證",
+                "breakdown": "vi - sa",
+                "ipa": "/ˈviːzə/",
+                "phonicsSounds": ["vee", "zuh"],
+                "definition": "a stamp or paper that lets you enter another country",
+                "sentence": "He needed a visa before he could fly to another country.",
+                "collocations": ["a tourist visa", "apply for a visa"],
+                "sentenceFrame": "He needed a visa before he could (verb) to (place).",
+                "maskForms": ["visa"]
+        },
+        {
+                "num": "18",
+                "word": "luggage",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "行李",
+                "breakdown": "lug - gage",
+                "ipa": "/ˈlʌɡɪdʒ/",
+                "phonicsSounds": ["lug", "ij"],
+                "definition": "the bags you take with you on a trip",
+                "sentence": "They put their luggage on the scale at the check-in counter.",
+                "collocations": ["heavy luggage", "check the luggage"],
+                "sentenceFrame": "They put the luggage on the (noun) and waited.",
+                "maskForms": ["luggage"]
+        },
+        {
+                "num": "19",
+                "word": "carry on",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "手提行李",
+                "breakdown": "car - ry on",
+                "ipa": "/ˈkæri ɔːn/",
+                "phonicsSounds": ["ka", "ree", "on"],
+                "definition": "a small bag you take with you onto the plane",
+                "sentence": "She kept her carry on under the seat during the flight.",
+                "collocations": ["a small carry on", "stow a carry on"],
+                "sentenceFrame": "She kept her carry on (place) during the flight.",
+                "maskForms": ["carry on"]
+        },
+        {
+                "num": "20",
+                "word": "boarding pass",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "登機證",
+                "breakdown": "board - ing pass",
+                "ipa": "/ˈbɔːrdɪŋ pæs/",
+                "phonicsSounds": ["bor", "ding", "pas"],
+                "definition": "a card that shows your seat and lets you get on the plane",
+                "sentence": "The agent checked her boarding pass at the gate.",
+                "collocations": ["scan a boarding pass", "a mobile boarding pass"],
+                "sentenceFrame": "Please hold your boarding pass when you reach the (noun).",
+                "maskForms": ["boarding pass"]
+        },
+        {
+                "num": "21",
+                "word": "boarding area",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "候機室",
+                "breakdown": "board - ing ar - e - a",
+                "ipa": "/ˈbɔːrdɪŋ ˈɛriə/",
+                "phonicsSounds": ["bor", "ding", "air", "ee", "uh"],
+                "definition": "the place where passengers wait before they get on the plane",
+                "sentence": "We waited in the boarding area until our row was called.",
+                "collocations": ["a crowded boarding area", "sit in the boarding area"],
+                "sentenceFrame": "We sat in the boarding area until the (noun) opened.",
+                "maskForms": ["boarding area"]
+        },
+        {
+                "num": "22",
+                "word": "departure time",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "離開的時間",
+                "breakdown": "de - par - ture time",
+                "ipa": "/dɪˈpɑːrtʃər taɪm/",
+                "phonicsSounds": ["dih", "par", "cher", "time"],
+                "definition": "the time when a plane leaves",
+                "sentence": "Our departure time is ten fifteen, so we left home early.",
+                "collocations": ["check the departure time", "the departure time changed"],
+                "sentenceFrame": "Our departure time is (time), so we should (verb) early.",
+                "maskForms": ["departure time"]
+        },
+        {
+                "num": "23",
+                "word": "departure",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "離境",
+                "breakdown": "de - par - ture",
+                "ipa": "/dɪˈpɑːrtʃər/",
+                "phonicsSounds": ["dih", "par", "cher"],
+                "definition": "the act of leaving a place, especially leaving a country",
+                "sentence": "After departure, the plane rose above the clouds.",
+                "collocations": ["after departure", "the departure gate"],
+                "sentenceFrame": "After departure, the plane (verb) above the (noun).",
+                "maskForms": ["departure"]
+        },
+        {
+                "num": "24",
+                "word": "delay",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "遲到",
+                "breakdown": "de - lay",
+                "ipa": "/dɪˈleɪ/",
+                "phonicsSounds": ["dih", "lay"],
+                "definition": "a wait that makes something happen later than planned",
+                "sentence": "The storm caused a delay, so we sat at the gate.",
+                "collocations": ["a long delay", "cause a delay"],
+                "sentenceFrame": "The (noun) caused a delay, so the flight was late.",
+                "maskForms": ["delay"]
+        },
+        {
+                "num": "25",
+                "word": "boarding",
+                "posType": "noun",
+                "pos": "n. 名詞",
+                "translation": "登機",
+                "breakdown": "board - ing",
+                "ipa": "/ˈbɔːrdɪŋ/",
+                "phonicsSounds": ["bor", "ding"],
+                "definition": "the time when passengers get onto the plane",
+                "sentence": "Boarding begins when the gate agent calls the first rows.",
+                "collocations": ["boarding time", "start boarding"],
+                "sentenceFrame": "Boarding starts when the agent calls the (noun).",
+                "maskForms": ["boarding"]
+        }
+        ];
+        const allAirbornWords = airbornWords.concat(lifeWords);
         const miracleWords = airbornWords;
 
         let currentWordObj = null;
@@ -1332,6 +1487,53 @@
         let availableWords = [...airbornWords];
         let currentWordSet = 'airborn';
         let usVoice = null;
+
+        function activeWords() {
+            if (currentWordSet === 'life') return lifeWords;
+            if (currentWordSet === 'all') return allAirbornWords;
+            return airbornWords;
+        }
+
+        function setRangeText() {
+            const words = activeWords();
+            if (!words.length) return "01–15";
+            return words[0].num + "–" + words[words.length - 1].num;
+        }
+
+        function updateSetChrome() {
+            const words = activeWords();
+            const range = setRangeText();
+            const count = words.length;
+            const lead = document.getElementById("quizLead");
+            if (lead) {
+                lead.innerHTML = "按下 <strong>Next Word</strong> 或 <strong>🎯 自動測驗模式</strong> 聽音作答（依 " + range + " 單字順序出題）。";
+            }
+            const learn = document.getElementById("learnLead");
+            if (learn) {
+                learn.textContent = "按下播放，依 " + range + " 順序聽讀：唸單字 → 逐字拼讀 → 音節拆解 → 完整唸一次 → 停頓跟讀（未播放時不顯示解答）";
+            }
+            const heading = document.getElementById("studyHeading");
+            if (heading) heading.textContent = "Words To Study（題目順序 " + range + "）";
+            const note = document.getElementById("answerNote");
+            if (note) {
+                note.textContent = "包含 " + range + " 完整英文拼字、詞性、英文定義、原例句、搭配詞與造句框；學生作答時保持收合，核對時再開啟。";
+            }
+            const banner = document.getElementById("examModeBanner");
+            const btn = document.getElementById("toggleAnswerKeyBtn");
+            if (!isAnswerKeyOpen) {
+                if (btn) btn.textContent = "👁️ 開啟解答區（" + count + " 題）";
+                if (banner) {
+                    banner.classList.remove("revealed");
+                    banner.innerHTML = "<span>🙈 <strong>題目與解答分開</strong>：測驗中不顯示英文拼字，照 " + range + " 順序出題；做完後自動跳出「核對解答」，也可於下方獨立「解答區」查看。</span>";
+                }
+            }
+            document.querySelectorAll(".tab-btn[id^='tab']").forEach(function (el) {
+                el.classList.remove("active");
+            });
+            const tabMap = { airborn: "tabAirborn", life: "tabLife", all: "tabAll" };
+            const tab = document.getElementById(tabMap[currentWordSet] || "tabAirborn");
+            if (tab) tab.classList.add("active");
+        }
 
         function escapeHtml(str) {
             return String(str)
@@ -1366,7 +1568,8 @@
             const box = document.getElementById("currentWordDisplay");
             const peekBtn = document.getElementById("peekCurrentBtn");
             if (!currentWordObj) {
-                box.innerHTML = '<div class="prompt-empty">按下 <strong>Next Word</strong> 開始第 01 題，或按 <strong>🎯 自動測驗模式</strong> 依序聽寫全部 15 題。</div>';
+                const startNum = activeWords().length ? activeWords()[0].num : "01";
+                box.innerHTML = '<div class="prompt-empty">按下 <strong>Next Word</strong> 開始第 ' + startNum + ' 題，或按 <strong>🎯 自動測驗模式</strong> 依序聽寫全部 ' + activeWords().length + ' 題。</div>';
                 if (peekBtn) peekBtn.textContent = "👁️ 看這題答案";
                 return;
             }
@@ -1398,7 +1601,7 @@
 
             box.innerHTML = `
                 <div class="prompt-header">
-                    <span class="prompt-num">Question #${w.num} / ${airbornWords.length}</span>
+                    <span class="prompt-num">Question #${w.num}（${setRangeText()}）</span>
                     <div>${headRight}</div>
                 </div>
                 <div class="prompt-line"><strong>詞性與中文：</strong>[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)}</div>
@@ -1421,7 +1624,7 @@
         function renderAnswerKeyCards() {
             const grid = document.getElementById("answerCardsGrid");
             if (!grid) return;
-            grid.innerHTML = airbornWords.map((w, idx) => {
+            grid.innerHTML = activeWords().map((w) => {
                 const collocHtml = (w.collocations && w.collocations.length > 0)
                     ? `<div class="answer-detail"><strong>搭配詞：</strong><div class="colloc-chips">${w.collocations.map(c => `<span class="colloc-chip">${escapeHtml(c)}</span>`).join("")}</div></div>`
                     : "";
@@ -1431,7 +1634,7 @@
                             <div class="answer-word-title">
                                 <span class="answer-word-num">${w.num}</span>${escapeHtml(w.word)}
                             </div>
-                            <button type="button" class="audio-play-btn" onclick="speakByIndex(${idx})">🔊 唸一次</button>
+                            <button type="button" class="audio-play-btn" onclick="speakByNum('${w.num}')">🔊 唸一次</button>
                         </div>
                         <div class="answer-sub">[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)} · ${escapeHtml(w.breakdown)} ${escapeHtml(w.ipa)}</div>
                         <div class="answer-detail"><strong>Definition：</strong>${escapeHtml(w.definition)}</div>
@@ -1459,9 +1662,8 @@
             } else {
                 content.hidden = true;
                 btn.setAttribute("aria-expanded", "false");
-                btn.textContent = "👁️ 開啟解答區（15 題）";
                 banner.classList.remove("revealed");
-                banner.innerHTML = '<span>🙈 <strong>題目與解答分開</strong>：測驗中不顯示英文拼字，照 01–15 順序出題；做完後自動跳出「核對解答」，也可於下方獨立「解答區」查看。</span>';
+                updateSetChrome();
             }
             refreshLists();
         }
@@ -1476,9 +1678,15 @@
             testedWords = [];
             currentWordObj = null;
             revealCurrentWord = false;
-            availableWords = [...airbornWords];
+            isAnswerKeyOpen = false;
+            const answerContent = document.getElementById("answerKeyContent");
+            if (answerContent) answerContent.hidden = true;
+            const answerBtn = document.getElementById("toggleAnswerKeyBtn");
+            if (answerBtn) answerBtn.setAttribute("aria-expanded", "false");
+            availableWords = activeWords().slice();
             document.getElementById("statusBox").innerText = "";
             document.body.style.background = "#f0f8ff";
+            updateSetChrome();
             renderCurrentPrompt();
             refreshLists();
         }
@@ -1525,11 +1733,16 @@
         loadVoices();
 
         function findWordByNum(num) {
-            return airbornWords.find(w => w.num === num);
+            return allAirbornWords.find(w => w.num === num);
         }
 
         function speakByIndex(idx) {
-            if (airbornWords[idx]) speakOnce(airbornWords[idx].word);
+            if (allAirbornWords[idx]) speakOnce(allAirbornWords[idx].word);
+        }
+
+        function speakByNum(num) {
+            const w = findWordByNum(num);
+            if (w) speakOnce(w.word);
         }
 
         function toggleWordSelection(num) {
@@ -1575,7 +1788,7 @@
                     const label = isAnswerKeyOpen
                         ? `#${w.num} ${escapeHtml(w.word)}`
                         : `#${w.num} ${escapeHtml(w.translation)}`;
-                    const wordIdx = airbornWords.findIndex(item => item.num === w.num);
+                    const wordIdx = allAirbornWords.findIndex(item => item.num === w.num);
                     return `<li class="tested">
                         <span onclick="speakByIndex(${wordIdx})" style="cursor:pointer;">🔊 ${label} <span class="pos-badge">(${escapeHtml(w.posType)})</span>${badge}</span>
                         <button type="button" class="mark-wrong-quick-btn" onclick="quickToggleMistake('${w.num}')">❌ 標為錯題</button>
@@ -1617,7 +1830,7 @@
             const wordsToTest = selectedWords.length > 0 ? selectedWords : availableWords;
 
             if (wordsToTest.length === 0) {
-                document.getElementById("statusBox").innerText = "All 15 words tested! Great job! 🎉 正在開啟解答核對...";
+                document.getElementById("statusBox").innerText = "All words tested! Great job! 🎉 正在開啟解答核對...";
                 document.body.style.background = "#d6ffd6";
                 playSuccessChime();
                 setTimeout(() => {
@@ -1782,7 +1995,7 @@
             }
 
             document.getElementById("autoQuizStatus").innerText =
-                `開始自動測驗（依序 01–15），共 ${autoQuizWordsQueue.length} 個單字`;
+                `開始自動測驗（依序 ${setRangeText()}），共 ${autoQuizWordsQueue.length} 個單字`;
             await waitMs(1000);
 
             for (let i = 0; i < autoQuizWordsQueue.length; i++) {
@@ -2012,7 +2225,7 @@
             });
 
             const map = getStudentMistakesMap(currentStudent);
-            const mistakeWordsInLesson = airbornWords.filter(w => (map[w.word] || 0) > 0);
+            const mistakeWordsInLesson = allAirbornWords.filter(w => (map[w.word] || 0) > 0);
             const badgeEl = document.getElementById('totalMistakeBadge');
             if (badgeEl) badgeEl.textContent = mistakeWordsInLesson.length;
 
@@ -2024,7 +2237,7 @@
         }
 
         function getAllPossibleWords() {
-            return [...airbornWords];
+            return allAirbornWords.slice();
         }
 
         // ============= Web Audio 提示音 =============
@@ -2069,7 +2282,7 @@
             listEl.innerHTML = testedWords.map((w, idx) => {
                 const count = map[w.word] || 0;
                 const badgeHtml = count > 0 ? `<span class="mistake-badge">⚠️ 歷史錯過 ${count} 次</span>` : '';
-                const wordIdx = airbornWords.findIndex(item => item.num === w.num);
+                const wordIdx = allAirbornWords.findIndex(item => item.num === w.num);
                 const collocLine = (w.collocations && w.collocations.length)
                     ? `<div class="exam-item-sub">🔗 搭配詞：${escapeHtml(w.collocations.join(" / "))}</div>`
                     : "";
@@ -2146,7 +2359,7 @@
 
             checkedMistakeWords.forEach(word => incrementWordMistake(word, currentStudent));
 
-            const wrongWordObjs = airbornWords.filter(w => checkedMistakeWords.has(w.word));
+            const wrongWordObjs = allAirbornWords.filter(w => checkedMistakeWords.has(w.word));
             closeExamModal();
 
             availableWords = [...wrongWordObjs];
@@ -2188,7 +2401,7 @@
             const listEl = document.getElementById('notebookWordList');
             const map = getStudentMistakesMap(currentStudent);
 
-            const mistakeWords = airbornWords
+            const mistakeWords = allAirbornWords
                 .filter(w => (map[w.word] || 0) > 0)
                 .sort((a, b) => (map[b.word] || 0) - (map[a.word] || 0));
 
@@ -2204,7 +2417,7 @@
             } else {
                 listEl.innerHTML = mistakeWords.map(w => {
                     const count = map[w.word];
-                    const wordIdx = airbornWords.findIndex(item => item.num === w.num);
+                    const wordIdx = allAirbornWords.findIndex(item => item.num === w.num);
                     return `
                         <div class="exam-review-item is-wrong">
                             <div class="exam-item-left">
@@ -2254,7 +2467,7 @@
 
         function retestAllNotebookMistakes() {
             const map = getStudentMistakesMap(currentStudent);
-            const mistakeWords = airbornWords.filter(w => (map[w.word] || 0) > 0);
+            const mistakeWords = allAirbornWords.filter(w => (map[w.word] || 0) > 0);
 
             if (mistakeWords.length === 0) {
                 alert("目前沒有錯題可以測驗！");
@@ -2282,6 +2495,7 @@
         }
 
         updateStudentUI();
+        updateSetChrome();
         refreshLists();
         renderCurrentPrompt();
 
@@ -2295,11 +2509,11 @@
             } else if (testedWords && testedWords.length > 0) {
                 words = testedWords;
             } else {
-                words = airbornWords;
+                words = activeWords();
             }
 
             const payload = {
-                title: "Week 1｜Airborn",
+                title: currentWordSet === "life" ? "Week 1｜Airborn｜機場與登機" : (currentWordSet === "all" ? "Week 1｜Airborn＋生活單字" : "Week 1｜Airborn"),
                 words: words,
                 student: currentStudent || "Lilian",
                 returnUrl: window.location.href
