@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Earth's Resources — Lesson 6 Practice</title>
+    <style>
+        :root {
+            --ink: #0b1f33;
+            --muted: #3d5166;
+            --sea: #075985;
+            --sea-soft: #e0f2fe;
+            --leaf: #0f766e;
+            --leaf-soft: #ccfbf1;
+            --card: #ffffff;
+            --line: #d5e4ef;
+            --ok: #166534;
+            --ok-bg: #dcfce7;
+            --warn: #9a3412;
+            --warn-bg: #ffedd5;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: "Avenir Next", "Segoe UI", "Chalkboard SE", sans-serif;
+            font-size: 1.12rem;
+            line-height: 1.5;
+            background: linear-gradient(165deg, #e0f2fe 0%, #f0fdf4 55%, #fff7ed 100%);
+            padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 32px);
+        }
+        header, main { max-width: 820px; margin: 0 auto; }
+        header { padding-top: 6px; }
+        .top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--sea);
+            font-weight: 800;
+            font-size: 0.98rem;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #bae6fd;
+            border-radius: 999px;
+            padding: 6px 14px;
+        }
+        .back-link:hover { background: #ffffff; border-color: var(--sea); }
+        .lesson-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--leaf-soft);
+            color: var(--leaf);
+            font-weight: 800;
+            font-size: 0.92rem;
+            border-radius: 999px;
+            padding: 6px 12px;
+        }
+        h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); color: var(--sea); line-height: 1.15; }
+        .zh { color: var(--muted); font-weight: 700; margin: 4px 0 0; }
+        nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 18px; }
+        nav button, .go, .secondary, .choice, .sort-btn, .hear, .wcard-check {
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        nav button {
+            border: 3px solid var(--sea);
+            background: #ffffff;
+            color: var(--sea);
+            border-radius: 999px;
+            min-height: 48px;
+            padding: 8px 16px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        nav button.on { background: var(--sea); color: #ffffff; }
+        button:focus-visible, a:focus-visible { outline: 4px solid #0284c7; outline-offset: 2px; }
+        .panel { display: none; }
+        .panel.on { display: block; }
+        .card, .q {
+            background: var(--card);
+            border-radius: 22px;
+            box-shadow: 0 8px 24px rgba(7, 89, 133, 0.08);
+            padding: 18px 20px;
+            margin: 0 0 14px;
+            border: 1px solid rgba(186, 230, 253, 0.7);
+        }
+        h2 { margin: 0 0 8px; font-size: 1.32rem; color: var(--ink); }
+        .intro-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .progress-wrap { margin-top: 12px; }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--sea);
+            margin-bottom: 6px;
+        }
+        .track {
+            height: 16px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .track i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0284c7, #0f766e);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+        .q-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .q-title {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex: 1 1 240px;
+            font-size: 1.18rem;
+            font-weight: 800;
+            margin: 0;
+        }
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 11px;
+            background: var(--sea-soft);
+            color: var(--sea);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .q.answered .q-num { background: var(--ok-bg); color: var(--ok); }
+        .hear {
+            border-radius: 999px;
+            border: 2px solid #bae6fd;
+            background: #f8fafc;
+            color: var(--sea);
+            min-height: 40px;
+            padding: 6px 14px;
+            font-size: 0.94rem;
+            flex-shrink: 0;
+        }
+        .hear:hover { background: var(--sea-soft); border-color: var(--sea); }
+        .choices { display: grid; gap: 10px; margin-top: 8px; }
+        .choice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            border-radius: 16px;
+            border: 3px solid #bae6fd;
+            background: #ffffff;
+            color: var(--ink);
+            min-height: 54px;
+            padding: 12px 14px;
+            font-size: 1.06rem;
+            transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+        }
+        .choice:hover { border-color: #38bdf8; background: #f8fcff; }
+        .choice.on {
+            border-color: var(--sea);
+            background: var(--sea-soft);
+            color: #082f49;
+        }
+        .opt-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: var(--sea);
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .choice.on .opt-badge { background: var(--sea); color: #ffffff; }
+        .opt-text { flex: 1 1 auto; }
+        .sort-list { display: grid; gap: 12px; margin-top: 12px; }
+        .sort-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: #f8fafc;
+            border: 2px solid var(--line);
+        }
+        .sort-row.picked { border-color: #7dd3fc; background: #f0f9ff; }
+        .sort-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.12rem;
+            min-width: 140px;
+        }
+        .sort-emoji { font-size: 1.5rem; line-height: 1; }
+        .sort-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 240px; justify-content: flex-end; }
+        .sort-btn {
+            flex: 1 1 120px;
+            border-radius: 14px;
+            border: 3px solid #bae6fd;
+            background: #ffffff;
+            color: var(--ink);
+            min-height: 46px;
+            padding: 8px 12px;
+            font-size: 0.98rem;
+            text-align: center;
+        }
+        .sort-btn:hover { border-color: #38bdf8; }
+        .sort-btn.on { border-color: var(--sea); background: var(--sea); color: #ffffff; }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .go {
+            flex: 2 1 240px;
+            border-radius: 16px;
+            border: 3px solid var(--sea);
+            background: #0369a1;
+            color: #ffffff;
+            min-height: 54px;
+            padding: 12px 18px;
+            font-size: 1.12rem;
+        }
+        .go:hover { background: var(--sea); }
+        .secondary {
+            flex: 1 1 130px;
+            border-radius: 16px;
+            border: 3px solid #bae6fd;
+            background: #ffffff;
+            color: var(--sea);
+            min-height: 54px;
+            padding: 12px 14px;
+            font-size: 1rem;
+        }
+        .secondary:hover { background: var(--sea-soft); border-color: var(--sea); }
+        .summary-banner {
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin: 10px 0 14px;
+            font-weight: 800;
+        }
+        .summary-banner.done { background: var(--ok-bg); color: var(--ok); }
+        .summary-banner.missing { background: var(--warn-bg); color: var(--warn); }
+        .summary-list { display: grid; gap: 8px; margin: 12px 0; }
+        .summary-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            font-size: 1rem;
+        }
+        .summary-item b { color: var(--sea); }
+        .summary-empty { color: var(--warn); font-weight: 700; }
+        .parent-note {
+            margin: 12px 0 0;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: #f0f9ff;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+        .copy-status {
+            margin: 8px 0 0;
+            color: var(--ok);
+            font-weight: 800;
+            font-size: 0.95rem;
+            min-height: 1.3em;
+        }
+        .grid { display: grid; gap: 12px; }
+        @media (min-width: 680px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+        .wcard {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 16px 18px;
+            box-shadow: 0 8px 24px rgba(7, 89, 133, 0.08);
+            border: 2px solid rgba(186, 230, 253, 0.75);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .wcard.known { background: #f0fdf4; border-color: #86efac; }
+        .wcard-word { font-size: 1.25rem; font-weight: 800; color: var(--sea); margin: 0; }
+        .wcard-zh { font-size: 1rem; font-weight: 700; color: var(--muted); margin: 0; }
+        .wcard-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+        .wcard-check {
+            border-radius: 999px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--muted);
+            min-height: 40px;
+            padding: 6px 12px;
+            font-size: 0.92rem;
+        }
+        .wcard.known .wcard-check {
+            border-color: #22c55e;
+            background: var(--ok-bg);
+            color: var(--ok);
+        }
+        @media (max-width: 520px) {
+            body { font-size: 1.04rem; padding-left: 12px; padding-right: 12px; }
+            .card, .q { padding: 14px 14px; border-radius: 18px; }
+            .sort-actions { justify-content: stretch; }
+        }
+        @media print {
+            body { background: #ffffff; padding: 0; font-size: 11pt; }
+            nav, .back-link, .hear, .actions, #words { display: none !important; }
+            .panel { display: block !important; }
+            #practice { display: block !important; }
+            .card, .q { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+            .choice.on, .sort-btn.on { border: 2px solid #0b1f33; background: #e2e8f0; color: #0b1f33; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-row">
+            <a class="back-link" href="../../index.html">← Barry's Hub 返回列表</a>
+            <span class="lesson-pill">🌍 G3 Science · Lesson 6</span>
+        </div>
+        <h1>Earth's Resources</h1>
+        <p class="zh">地球的資源・學生互動練習</p>
+        <nav aria-label="Lesson sections">
+            <button type="button" class="tab on" data-tab="practice">Practice 練習 (8 題)</button>
+            <button type="button" class="tab" data-tab="words">Key Words 單字聽讀</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="practice" class="panel on">
+            <article class="card">
+                <div class="intro-head">
+                    <div>
+                        <h2>Practice Questions</h2>
+                        <p class="zh">Choose the best answer. For Question 8, sort each resource.</p>
+                        <p class="zh" style="font-size:0.98rem;">請為第 1–7 題選出最適合的選項，第 8 題請替四個資源分類。</p>
+                    </div>
+                    <button type="button" class="hear" data-say="Earth's Resources, Lesson 6 Practice. Choose the best answer. For Question 8, sort each resource.">🔊 Hear it</button>
+                </div>
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="progressLabel">Answered 已作答：0 / 8</span>
+                        <span id="progressPct">0%</span>
+                    </div>
+                    <div class="track" aria-hidden="true"><i id="progressBar"></i></div>
+                </div>
+            </article>
+
+            <div id="questionList"></div>
+
+            <article class="card">
+                <div class="actions">
+                    <button type="button" class="go" id="showSummaryBtn">Review My Answers 整理我的作答</button>
+                    <button type="button" class="secondary" id="printBtn">🖨️ Print 列印</button>
+                    <button type="button" class="secondary" id="resetBtn">↺ Reset 清空</button>
+                </div>
+            </article>
+
+            <article class="card" id="summaryCard" hidden></article>
+        </section>
+
+        <section id="words" class="panel">
+            <article class="card">
+                <h2>Key Words 單字聽讀</h2>
+                <p class="zh">點「🔊 Hear it」聽發音，會唸後點「我會唸」做記號。</p>
+            </article>
+            <div class="grid two" id="wordGrid"></div>
+        </section>
+    </main>
+
+    <script>
+        const STORAGE_KEY = "barry-g3-science-l6-earths-resources-v1";
+
+        const MC_QUESTIONS = [
+            {
+                num: 1,
+                prompt: "What is a natural resource?",
+                options: [
+                    { key: "A", text: "A material found naturally on or in Earth that is useful to people" },
+                    { key: "B", text: "Anything made in a factory" },
+                    { key: "C", text: "A tool used only by scientists" }
+                ]
+            },
+            {
+                num: 2,
+                prompt: "Which sentence describes a renewable resource?",
+                options: [
+                    { key: "A", text: "It can be replaced naturally within a person’s lifetime." },
+                    { key: "B", text: "It can never be used again after one day." },
+                    { key: "C", text: "It is always made of metal." }
+                ]
+            },
+            {
+                num: 3,
+                prompt: "Coal, oil, and natural gas are:",
+                options: [
+                    { key: "A", text: "surface water" },
+                    { key: "B", text: "fossil fuels" },
+                    { key: "C", text: "man-made resources" }
+                ]
+            },
+            {
+                num: 4,
+                prompt: "What is fuel?",
+                options: [
+                    { key: "A", text: "Anything we burn for energy" },
+                    { key: "B", text: "A kind of soil" },
+                    { key: "C", text: "Water stored underground" }
+                ]
+            },
+            {
+                num: 5,
+                prompt: "Which one is a natural resource?",
+                options: [
+                    { key: "A", text: "Soil" },
+                    { key: "B", text: "A plastic cup" },
+                    { key: "C", text: "A wooden chair made in a factory" }
+                ]
+            },
+            {
+                num: 6,
+                prompt: "What does a wind turbine do?",
+                options: [
+                    { key: "A", text: "It changes moving energy from wind into electricity." },
+                    { key: "B", text: "It changes coal into water." },
+                    { key: "C", text: "It stores sunlight inside a cloud." }
+                ]
+            },
+            {
+                num: 7,
+                prompt: "Which action helps conserve natural resources?",
+                options: [
+                    { key: "A", text: "Leave the faucet running while you wash your hands." },
+                    { key: "B", text: "Take a short shower and turn off the water while you soap your hands." },
+                    { key: "C", text: "Throw away clean paper after one use." }
+                ]
+            }
+        ];
+
+        const SORT_ITEMS = [
+            { id: "sunlight", label: "sunlight", emoji: "☀️" },
+            { id: "trees", label: "trees", emoji: "🌳" },
+            { id: "coal", label: "coal", emoji: "🪨" },
+            { id: "metal", label: "metal", emoji: "⚙️" }
+        ];
+
+        const SORT_LABELS = ["Renewable", "Nonrenewable"];
+
+        const WORD_BANK = [
+            { id: "natural-resource", en: "natural resource", zh: "自然資源" },
+            { id: "renewable-resource", en: "renewable resource", zh: "可再生資源" },
+            { id: "nonrenewable-resource", en: "nonrenewable resource", zh: "不可再生資源" },
+            { id: "fossil-fuels", en: "fossil fuels", zh: "化石燃料" },
+            { id: "coal-oil-gas", en: "coal, oil, and natural gas", zh: "煤、石油與天然氣" },
+            { id: "fuel", en: "fuel", zh: "燃料" },
+            { id: "soil", en: "soil", zh: "土壤" },
+            { id: "wind-turbine", en: "wind turbine", zh: "風力發電機" },
+            { id: "electricity", en: "electricity", zh: "電力" },
+            { id: "conserve", en: "conserve", zh: "節約／保育" },
+            { id: "sunlight", en: "sunlight", zh: "陽光" },
+            { id: "metal", en: "metal", zh: "金屬" }
+        ];
+
+        const state = loadState();
+
+        function defaultState() {
+            return { mc: {}, sort: {}, knownWords: [] };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return defaultState();
+                const parsed = JSON.parse(raw);
+                return {
+                    mc: parsed && typeof parsed.mc === "object" && parsed.mc ? parsed.mc : {},
+                    sort: parsed && typeof parsed.sort === "object" && parsed.sort ? parsed.sort : {},
+                    knownWords: Array.isArray(parsed && parsed.knownWords) ? parsed.knownWords : []
+                };
+            } catch (err) {
+                return defaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                return;
+            }
+        }
+
+        function esc(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function speak(text) {
+            try {
+                if (!window.speechSynthesis) return;
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = "en-US";
+                utter.rate = 0.9;
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                return;
+            }
+        }
+
+        function isSortComplete() {
+            return SORT_ITEMS.every(function (item) {
+                return Boolean(state.sort[item.id]);
+            });
+        }
+
+        function countAnswered() {
+            let count = 0;
+            MC_QUESTIONS.forEach(function (q) {
+                if (state.mc[q.num]) count += 1;
+            });
+            if (isSortComplete()) count += 1;
+            return count;
+        }
+
+        function updateProgress() {
+            const done = countAnswered();
+            const pct = Math.round((done / 8) * 100);
+            document.getElementById("progressLabel").textContent = "Answered 已作答：" + done + " / 8";
+            document.getElementById("progressPct").textContent = pct + "%";
+            document.getElementById("progressBar").style.width = pct + "%";
+        }
+
+        function renderQuestions() {
+            const host = document.getElementById("questionList");
+            const mcHtml = MC_QUESTIONS.map(function (q) {
+                const chosen = state.mc[q.num] || "";
+                const speechText = "Question " + q.num + ". " + q.prompt + " " + q.options.map(function (o) {
+                    return o.key + ". " + o.text;
+                }).join(" ");
+                const optsHtml = q.options.map(function (o) {
+                    const active = chosen === o.key ? " on" : "";
+                    return (
+                        "<button type='button' class='choice" + active + "' data-q='" + q.num + "' data-opt='" + o.key + "' aria-pressed='" + (chosen === o.key ? "true" : "false") + "'>" +
+                        "<span class='opt-badge'>" + o.key + "</span>" +
+                        "<span class='opt-text'>" + esc(o.text) + "</span>" +
+                        "</button>"
+                    );
+                }).join("");
+                return (
+                    "<article class='q" + (chosen ? " answered" : "") + "'>" +
+                    "<div class='q-top'>" +
+                    "<p class='q-title'><span class='q-num'>" + q.num + "</span><span>" + esc(q.prompt) + "</span></p>" +
+                    "<button type='button' class='hear' data-say='" + esc(speechText) + "'>🔊 Hear it</button>" +
+                    "</div>" +
+                    "<div class='choices'>" + optsHtml + "</div>" +
+                    "</article>"
+                );
+            }).join("");
+
+            const sortDone = isSortComplete();
+            const sortSpeech = "Question 8. Sort the resources. Choose Renewable or Nonrenewable beside each one: sunlight, trees, coal, metal.";
+            const sortRowsHtml = SORT_ITEMS.map(function (item) {
+                const picked = state.sort[item.id] || "";
+                const btns = SORT_LABELS.map(function (label) {
+                    const active = picked === label ? " on" : "";
+                    return (
+                        "<button type='button' class='sort-btn" + active + "' data-sort-id='" + item.id + "' data-sort-val='" + label + "' aria-pressed='" + (picked === label ? "true" : "false") + "'>" +
+                        label +
+                        "</button>"
+                    );
+                }).join("");
+                return (
+                    "<div class='sort-row" + (picked ? " picked" : "") + "'>" +
+                    "<div class='sort-item'><span class='sort-emoji' aria-hidden='true'>" + item.emoji + "</span><span>" + esc(item.label) + "</span></div>" +
+                    "<div class='sort-actions'>" + btns + "</div>" +
+                    "</div>"
+                );
+            }).join("");
+
+            const q8Html =
+                "<article class='q" + (sortDone ? " answered" : "") + "'>" +
+                "<div class='q-top'>" +
+                "<p class='q-title'><span class='q-num'>8</span><span>Sort the resources.</span></p>" +
+                "<button type='button' class='hear' data-say='" + esc(sortSpeech) + "'>🔊 Hear it</button>" +
+                "</div>" +
+                "<p class='zh' style='margin-top:0;'>Choose <b>Renewable</b> or <b>Nonrenewable</b> beside each one. 請幫以下四項選擇分類。</p>" +
+                "<div class='sort-list'>" + sortRowsHtml + "</div>" +
+                "</article>";
+
+            host.innerHTML = mcHtml + q8Html;
+            updateProgress();
+        }
+
+        function buildPlainSummary() {
+            const lines = ["Earth's Resources — Lesson 6 My Answers"];
+            MC_QUESTIONS.forEach(function (q) {
+                const chosen = state.mc[q.num];
+                const opt = q.options.find(function (o) { return o.key === chosen; });
+                lines.push(q.num + ". " + (opt ? opt.key + " — " + opt.text : "(Not answered)"));
+            });
+            const sortParts = SORT_ITEMS.map(function (item) {
+                return item.label + ": " + (state.sort[item.id] || "(Not selected)");
+            });
+            lines.push("8. " + sortParts.join(" | "));
+            return lines.join("\n");
+        }
+
+        function renderSummary() {
+            const card = document.getElementById("summaryCard");
+            const missing = [];
+            MC_QUESTIONS.forEach(function (q) {
+                if (!state.mc[q.num]) missing.push("Q" + q.num);
+            });
+            if (!isSortComplete()) missing.push("Q8");
+
+            const bannerHtml = missing.length === 0
+                ? "<div class='summary-banner done'>All 8 questions answered! 8 題都完成了，請交給家長核對。</div>"
+                : "<div class='summary-banner missing'>Still left to finish 還有題目未完成：" + esc(missing.join(", ")) + "</div>";
+
+            const mcSummary = MC_QUESTIONS.map(function (q) {
+                const chosen = state.mc[q.num];
+                const opt = q.options.find(function (o) { return o.key === chosen; });
+                const valHtml = opt
+                    ? "<span><b>" + opt.key + ".</b> " + esc(opt.text) + "</span>"
+                    : "<span class='summary-empty'>未作答</span>";
+                return "<div class='summary-item'><b>Q" + q.num + "</b>" + valHtml + "</div>";
+            }).join("");
+
+            const q8Summary = SORT_ITEMS.map(function (item) {
+                const picked = state.sort[item.id];
+                return (
+                    "<div class='summary-item'><b>Q8 · " + esc(item.label) + "</b>" +
+                    (picked ? "<span><b>" + esc(picked) + "</b></span>" : "<span class='summary-empty'>未選擇</span>") +
+                    "</div>"
+                );
+            }).join("");
+
+            card.hidden = false;
+            card.innerHTML =
+                "<h2>My Answer Sheet 我的作答清單</h2>" +
+                bannerHtml +
+                "<div class='summary-list'>" + mcSummary + q8Summary + "</div>" +
+                "<div class='actions' style='margin-top:12px;'>" +
+                "<button type='button' class='secondary' id='copySummaryBtn'>📋 Copy My Answers 複製我的作答</button>" +
+                "</div>" +
+                "<p class='copy-status' id='copyStatus' aria-live='polite'></p>" +
+                "<p class='parent-note'>家長核對提醒：本公開練習頁僅記錄學生作答，標準答案與解析請對照私人解答指南或 Notion 家長頁。</p>";
+
+            document.getElementById("copySummaryBtn").addEventListener("click", function () {
+                const text = buildPlainSummary();
+                const statusEl = document.getElementById("copyStatus");
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        statusEl.textContent = "已複製到剪貼簿！";
+                    }).catch(function () {
+                        statusEl.textContent = "無法自動複製，請直接對照上方清單。";
+                    });
+                } else {
+                    statusEl.textContent = "目前瀏覽器不支援自動複製，請直接對照上方清單。";
+                }
+            });
+
+            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function renderWords() {
+            const grid = document.getElementById("wordGrid");
+            grid.innerHTML = WORD_BANK.map(function (item) {
+                const known = state.knownWords.indexOf(item.id) >= 0;
+                return (
+                    "<article class='wcard" + (known ? " known" : "") + "'>" +
+                    "<p class='wcard-word'>" + esc(item.en) + "</p>" +
+                    "<p class='wcard-zh'>" + esc(item.zh) + "</p>" +
+                    "<div class='wcard-btns'>" +
+                    "<button type='button' class='hear' data-say='" + esc(item.en) + "'>🔊 Hear it</button>" +
+                    "<button type='button' class='wcard-check' data-word-id='" + item.id + "' aria-pressed='" + (known ? "true" : "false") + "'>" +
+                    (known ? "✓ 我會唸了" : "○ 我會唸") +
+                    "</button>" +
+                    "</div>" +
+                    "</article>"
+                );
+            }).join("");
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll(".panel").forEach(function (panel) {
+                panel.classList.toggle("on", panel.id === tabId);
+            });
+            document.querySelectorAll(".tab").forEach(function (btn) {
+                btn.classList.toggle("on", btn.dataset.tab === tabId);
+            });
+        }
+
+        document.querySelectorAll(".tab").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                showTab(btn.dataset.tab);
+            });
+        });
+
+        document.body.addEventListener("click", function (event) {
+            const hearBtn = event.target.closest(".hear");
+            if (hearBtn && hearBtn.dataset.say) {
+                speak(hearBtn.dataset.say);
+                return;
+            }
+            const choiceBtn = event.target.closest("[data-q]");
+            if (choiceBtn) {
+                const qNum = Number(choiceBtn.dataset.q);
+                const opt = choiceBtn.dataset.opt;
+                state.mc[qNum] = opt;
+                saveState();
+                renderQuestions();
+                if (!document.getElementById("summaryCard").hidden) renderSummary();
+                return;
+            }
+            const sortBtn = event.target.closest("[data-sort-id]");
+            if (sortBtn) {
+                state.sort[sortBtn.dataset.sortId] = sortBtn.dataset.sortVal;
+                saveState();
+                renderQuestions();
+                if (!document.getElementById("summaryCard").hidden) renderSummary();
+                return;
+            }
+            const wordBtn = event.target.closest("[data-word-id]");
+            if (wordBtn) {
+                const id = wordBtn.dataset.wordId;
+                const idx = state.knownWords.indexOf(id);
+                if (idx >= 0) state.knownWords.splice(idx, 1);
+                else state.knownWords.push(id);
+                saveState();
+                renderWords();
+            }
+        });
+
+        document.getElementById("showSummaryBtn").addEventListener("click", renderSummary);
+        document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+        document.getElementById("resetBtn").addEventListener("click", function () {
+            state.mc = {};
+            state.sort = {};
+            saveState();
+            renderQuestions();
+            document.getElementById("summaryCard").hidden = true;
+        });
+
+        renderQuestions();
+        renderWords();
+        if (location.hash === "#words") showTab("words");
+    </script>
+</body>
+</html>
