@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027/01/08（五）G5 萬字王 81–90｜2027 Spelling Bee</title>
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+<body>
+  <main class="shell">
+    <nav class="top-nav" aria-label="測驗頁導覽">
+      <a class="nav-pill" href="index.html">← 返回 G5 萬字王總覽</a>
+      <div class="session-pager" id="sessionPager"></div>
+    </nav>
+
+    <header class="page-hero">
+      <p class="kicker">G5 SPELLING BEE · 2027 · G5 上 · 第 09 / 27 回</p>
+      <h1>🐝 2027/01/08（五）G5 萬字王 81–90</h1>
+      <p class="lead">G5 上・第 09 回・共 10 個單字（#81–90）。出題與自動測驗播音時不顯示拼字，揭曉或完成後顯示音節、音標與釋義。</p>
+    </header>
+
+    <section class="mode-banner" id="modeBanner" aria-live="polite">
+      <div id="modeBannerText">🙈 <strong>防破題測驗模式</strong>：出題與清單皆隱藏英文拼字。</div>
+      <div class="mode-toggles">
+        <label class="hint-toggle-label">
+          <input type="checkbox" id="defHintCheckbox" checked />
+          <span>💡 顯示英文釋義提示</span>
+        </label>
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleListSpellingBtn">👁️ 顯示清單拼字</button>
+      </div>
+    </section>
+
+    <section class="prompt-card" id="currentWordDisplay" aria-live="polite"></section>
+
+    <div class="action-bar" role="group" aria-label="測驗操作按鈕">
+      <button type="button" class="btn btn-primary" id="nextWordBtn">▶️ Next Word</button>
+      <button type="button" class="btn btn-replay" id="replayWordBtn">🔊 Replay Current Word</button>
+      <button type="button" class="btn btn-phonics" id="showPhonicsBtn">🔤 Show Phonics</button>
+      <button type="button" class="btn btn-reveal" id="revealBtn">👁️ 揭曉這題答案</button>
+      <button type="button" class="btn btn-auto" id="autoQuizBtn">🎯 自動測驗模式</button>
+      <button type="button" class="btn btn-stop" id="stopQuizBtn" style="display:none;">⏹ 停止測驗</button>
+      <button type="button" class="btn btn-handwriting" id="handwritingBtn">✍️ 手寫測驗 (AI 評判)</button>
+      <button type="button" class="btn btn-secondary" id="resetQuizBtn">↺ 重新開始</button>
+    </div>
+
+    <div class="status-stack">
+      <div id="autoQuizStatus" aria-live="polite"></div>
+      <div id="statusBox" aria-live="polite"></div>
+    </div>
+
+    <div class="voice-bar">
+      <label for="voiceSelector">選擇發音（en-US）：</label>
+      <select id="voiceSelector"></select>
+    </div>
+
+    <section class="selected-box" id="selectedWordsDisplay" aria-label="Selected Words">
+      <div class="selected-head">
+        <h2>⭐ Selected Words <span class="count-pill" id="selectedCount">0 字</span></h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="clearSelectedBtn" hidden>清空已選</button>
+      </div>
+      <div class="selected-chips" id="selectedWordsList"></div>
+    </section>
+
+    <section class="lists-grid" aria-label="單字清單">
+      <div class="list-box">
+        <div class="list-box-head">
+          <h2>📘 Words To Study</h2>
+          <span class="count-pill" id="studyCount">0 字</span>
+        </div>
+        <ul class="word-list" id="leftList"></ul>
+      </div>
+
+      <div class="list-box tested-box">
+        <div class="list-box-head">
+          <h2>✅ Words Tested</h2>
+          <span class="count-pill" id="testedCount">0 字</span>
+        </div>
+        <ol class="word-list" id="rightList"></ol>
+      </div>
+    </section>
+
+    <section class="answer-section" id="answerReviewSection" aria-labelledby="answerKeyTitle">
+      <div class="answer-head">
+        <div>
+          <h2 id="answerKeyTitle">📋 本回單字解答與音標總覽</h2>
+          <p class="answer-note">測驗期間保持收合以避免破題；所有單字考完後會自動展開核對，也可隨時手動展開。</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleAnswerKeyBtn" aria-expanded="false">👁️ 開啟本回解答區</button>
+      </div>
+      <div id="answerKeyContent" hidden>
+        <div class="answer-cards-grid" id="answerCardsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.G5_QUIZ_CONFIG = { date: "2027-01-08" };
+  </script>
+  <script src="words-data.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>
