@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barry G3 萬字王（2027 Spelling Bee）時程總覽</title>
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+<body>
+  <main class="shell">
+    <nav class="top-nav" aria-label="頁頂導覽">
+      <a class="nav-pill" href="../index.html">← 返回 Barry 首頁</a>
+      <a class="nav-pill" href="#wordBankLookup" id="jumpLookupBtn">🔍 243 字庫速查</a>
+    </nav>
+
+    <header class="page-hero">
+      <p class="kicker">BARRY · G3 SPELLING BEE · 2027</p>
+      <h1>🐝 Barry G3 萬字王（2027 Spelling Bee）</h1>
+      <p class="lead">共 243 個單字（#1 ability ～ #243 within）、26 回每日／周末進度與階段總複習，全面支援防破題聽音練習、模擬抽考與 AI 手寫評判。</p>
+    </header>
+
+    <section class="milestones-grid" aria-label="重要競賽日程">
+      <article class="contest-banner">
+        <div>
+          <h2 class="contest-banner-title">🏆 班級初賽日（暫定）</h2>
+          <p class="contest-banner-sub">完成 26 回每日進度與階段總複習後迎戰初賽。</p>
+        </div>
+        <span class="contest-date-pill">2027/03/03（三）</span>
+      </article>
+      <article class="contest-banner championship">
+        <div>
+          <h2 class="contest-banner-title">👑 全校萬字王冠軍賽（暫定）</h2>
+          <p class="contest-banner-sub">班級初賽晉級後挑戰全校萬字王冠軍賽。</p>
+        </div>
+        <span class="contest-date-pill">2027/04/27（二）</span>
+      </article>
+    </section>
+
+    <section class="rule-callout" aria-label="練習與抽考規則">
+      📌 小考規則：每天背 10 個單字，抽考 5 個（周末背 20 個，抽考 10 個）。各回預設載入完整範圍，也可一鍵切換「🎲 模擬抽考」依抽考題數隨機測驗。
+    </section>
+
+    <section class="stats-grid" aria-label="進度統計">
+      <article class="stat-card" style="--accent:#0284c7;">
+        <div class="stat-value">243 字</div>
+        <div class="stat-label">完整單字庫</div>
+        <div class="stat-desc">#1 ability ～ #243 within（以題號 1–243 完整收錄）</div>
+      </article>
+      <article class="stat-card" style="--accent:#0f766e;">
+        <div class="stat-value">20 回</div>
+        <div class="stat-label">每日與周末進度</div>
+        <div class="stat-desc">G3 上 15 回（12/29–1/19）・G3 下 5 回（2/12–2/18）</div>
+      </article>
+      <article class="stat-card" style="--accent:#6d28d9;">
+        <div class="stat-value">6 回</div>
+        <div class="stat-label">階段與總複習抽考</div>
+        <div class="stat-desc">2/19–2/26 各抽 10 字・3/2 總複習 1–243 抽 20 字</div>
+      </article>
+    </section>
+
+    <section aria-labelledby="g3UpTitle">
+      <h2 class="section-heading" id="g3UpTitle">📘 G3 上每日與周末進度（12/29–1/19）<span class="section-badge" id="g3UpCount">15 回</span></h2>
+      <div class="schedule-grid" id="g3UpGrid"></div>
+    </section>
+
+    <section aria-labelledby="g3DownTitle">
+      <h2 class="section-heading" id="g3DownTitle">📗 G3 下每日與周末進度（2/12–2/18）<span class="section-badge" id="g3DownCount">5 回</span></h2>
+      <div class="schedule-grid" id="g3DownGrid"></div>
+    </section>
+
+    <section aria-labelledby="reviewTitle">
+      <h2 class="section-heading" id="reviewTitle">🎯 階段與總複習（2/19–3/2）<span class="section-badge" id="reviewCount">6 回</span></h2>
+      <div class="schedule-grid" id="reviewGrid"></div>
+    </section>
+
+    <section class="answer-section" id="wordBankLookup" aria-labelledby="lookupTitle">
+      <div class="answer-head">
+        <div>
+          <h2 id="lookupTitle">🔍 243 字庫速查（含音節、美式音標與釋義）</h2>
+          <p class="answer-note">可依單字、編號或英文釋義搜尋全部 243 字，點擊「🔊 唸」可立即聽美式發音。</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="toggleLookupBtn" aria-expanded="false">👁️ 展開全部 243 字庫</button>
+      </div>
+      <div id="lookupContent" hidden style="margin-top:14px;">
+        <div class="bank-controls">
+          <input type="search" id="lookupSearch" class="bank-search" placeholder="搜尋單字、編號（例如 191）或英文釋義…" aria-label="搜尋單字" />
+          <button type="button" class="filter-pill active" data-lookup-filter="all">全部 243 字</button>
+          <button type="button" class="filter-pill" data-lookup-filter="s1">G3 上（#1–180）</button>
+          <button type="button" class="filter-pill" data-lookup-filter="s2">G3 下（#181–243）</button>
+        </div>
+        <div id="lookupMeta" class="answer-note" style="margin-bottom:10px;"></div>
+        <div class="answer-cards-grid" id="lookupGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="words-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const data = window.G3_SPELLING_BEE_DATA;
+      if (!data) return;
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatDisplayDate(dateStr) {
+        return dateStr.replace(/-/g, "/");
+      }
+
+      function sessionCardHtml(s) {
+        const isReview = s.type === "review";
+        const isSem2 = s.semester === "G3(下)";
+        const semLabel = s.semester === "G3(上)" ? "G3 上" : "G3 下";
+        const accent = isReview ? "#6d28d9" : (isSem2 ? "#0f766e" : "#0284c7");
+        const tagClass = isReview ? "sem-tag review-tag" : (isSem2 ? "sem-tag sem-2" : "sem-tag");
+        const idxStr = String(s.no).padStart(2, "0");
+        const isRevised = s.date === "2027-01-14" || s.date === "2027-01-15";
+        const isThirteen = s.date === "2027-02-18";
+
+        const rangeText = isReview
+          ? (s.wordCount === data.totalWords
+              ? `1–243 總複習（預設抽考 ${s.quizCount} 字）`
+              : `複習 ${s.range.replace("-", "–")}（共 ${s.wordCount} 字・預設抽考 ${s.quizCount} 字）`)
+          : `單字 #${s.range.replace("-", "–")}（背 ${s.wordCount} 字・抽考 ${s.quizCount} 字）`;
+
+        const extraTag = isReview
+          ? `<span class="sem-tag review-tag">抽考 ${s.quizCount} 字</span>`
+          : (isRevised
+              ? '<span class="sem-tag revised-tag">原表紅字修訂</span>'
+              : (s.wordCount === 20
+                  ? '<span class="sem-tag revised-tag">周末 20 字</span>'
+                  : (isThirteen ? '<span class="sem-tag revised-tag">實為 13 字</span>' : "")));
+
+        const subnote = (isRevised || isThirteen)
+          ? `<div class="session-subnote">📌 ${escapeHtml(s.note)}</div>`
+          : "";
+
+        return `
+          <a class="session-card" href="${s.date}.html" style="--accent:${accent};">
+            <div class="session-main">
+              <div class="session-meta">
+                <span class="session-idx">第 ${idxStr} 回</span>
+                <span class="${tagClass}">${semLabel}</span>
+                ${extraTag}
+              </div>
+              <div class="session-date">${formatDisplayDate(s.date)}（${escapeHtml(s.weekday)}）</div>
+              <div class="session-range">${escapeHtml(rangeText)}</div>
+              ${subnote}
+            </div>
+            <span class="session-go">開始練習 →</span>
+          </a>
+        `;
+      }
+
+      const upCards = [];
+      const downCards = [];
+      const reviewCards = [];
+
+      data.schedule.forEach(s => {
+        const html = sessionCardHtml(s);
+        if (s.type === "review") reviewCards.push(html);
+        else if (s.semester === "G3(上)") upCards.push(html);
+        else downCards.push(html);
+      });
+
+      document.getElementById("g3UpGrid").innerHTML = upCards.join("");
+      document.getElementById("g3DownGrid").innerHTML = downCards.join("");
+      document.getElementById("reviewGrid").innerHTML = reviewCards.join("");
+      document.getElementById("g3UpCount").textContent = `${upCards.length} 回`;
+      document.getElementById("g3DownCount").textContent = `${downCards.length} 回`;
+      document.getElementById("reviewCount").textContent = `${reviewCards.length} 回`;
+
+      // Word bank lookup
+      let lookupOpen = false;
+      let lookupFilter = "all";
+      let lookupQuery = "";
+
+      function speakWord(word) {
+        if (typeof speechSynthesis === "undefined") return;
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(word);
+          u.lang = "en-US";
+          u.rate = 0.78;
+          speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+      window.__g3LookupSpeak = speakWord;
+
+      function renderLookup() {
+        const q = lookupQuery.trim().toLowerCase();
+        const filtered = data.words.filter(w => {
+          if (lookupFilter === "s1" && w.num > 180) return false;
+          if (lookupFilter === "s2" && w.num <= 180) return false;
+          if (!q) return true;
+          return (
+            String(w.num) === q ||
+            w.word.toLowerCase().includes(q) ||
+            w.definition.toLowerCase().includes(q)
+          );
+        });
+        document.getElementById("lookupMeta").textContent = `符合 ${filtered.length} / ${data.words.length} 個單字`;
+        document.getElementById("lookupGrid").innerHTML = filtered
+          .map(w => {
+            const dup = w.duplicateNote
+              ? `<div class="answer-dup">🔁 ${escapeHtml(w.duplicateNote)}</div>`
+              : "";
+            return `
+              <article class="answer-card">
+                <div class="answer-card-top">
+                  <div class="answer-word"><span class="answer-num">#${w.num}</span> ${escapeHtml(w.word)}</div>
+                  <button type="button" class="inline-speak-btn" style="margin:0;" onclick="window.__g3LookupSpeak('${escapeHtml(w.word)}')">🔊 唸</button>
+                </div>
+                <div class="answer-phonics">${escapeHtml(w.breakdown)} &nbsp;·&nbsp; ${escapeHtml(w.ipa)}</div>
+                <div class="answer-def">${escapeHtml(w.definition)}</div>
+                <div class="word-item-sub" style="margin-top:6px;">排程：<a href="${w.date}.html" style="color:#0284c7; font-weight:700; text-decoration:none;">${formatDisplayDate(w.date)}（${escapeHtml(w.weekday)}）</a></div>
+                ${dup}
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      const toggleBtn = document.getElementById("toggleLookupBtn");
+      const content = document.getElementById("lookupContent");
+      toggleBtn.addEventListener("click", () => {
+        lookupOpen = !lookupOpen;
+        content.hidden = !lookupOpen;
+        toggleBtn.setAttribute("aria-expanded", String(lookupOpen));
+        toggleBtn.textContent = lookupOpen ? "🙈 收合 243 字庫" : "👁️ 展開全部 243 字庫";
+        if (lookupOpen) renderLookup();
+      });
+
+      document.getElementById("jumpLookupBtn").addEventListener("click", () => {
+        if (!lookupOpen) toggleBtn.click();
+      });
+
+      document.getElementById("lookupSearch").addEventListener("input", e => {
+        lookupQuery = e.target.value || "";
+        renderLookup();
+      });
+
+      document.querySelectorAll("[data-lookup-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          lookupFilter = btn.getAttribute("data-lookup-filter") || "all";
+          document.querySelectorAll("[data-lookup-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderLookup();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
