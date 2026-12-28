@@ -467,8 +467,8 @@
 
         .answer-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 16px;
             margin-top: 18px;
         }
 
@@ -787,6 +787,181 @@
             transform: none !important;
         }
 
+        .line-speak-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            margin: 0 6px 0 0 !important;
+            padding: 0 !important;
+            border: none;
+            border-radius: 999px !important;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 14px !important;
+            line-height: 1;
+            box-shadow: none !important;
+            vertical-align: middle;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .line-speak-btn:hover {
+            background: #bae6fd !important;
+            transform: none !important;
+        }
+
+        .def-zh {
+            color: #475569;
+            font-size: 0.94em;
+        }
+
+        .section-block {
+            margin-top: 10px;
+        }
+
+        .section-block-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .examples-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .example-item {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            padding: 8px 11px;
+        }
+
+        .example-en {
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+            color: #0369a1;
+            font-size: 15.5px;
+            line-height: 1.5;
+        }
+
+        .example-num {
+            font-weight: 800;
+            color: #0284c7;
+            margin-right: 4px;
+            flex-shrink: 0;
+        }
+
+        .example-zh {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.45;
+            margin-top: 3px;
+            padding-left: 34px;
+        }
+
+        .tips-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #f59e0b;
+            border-radius: 10px;
+            padding: 10px 13px;
+            margin-top: 10px;
+        }
+
+        .tips-box .sub-card-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #92400e;
+            margin-bottom: 5px;
+        }
+
+        .tip-item {
+            font-size: 14px;
+            color: #78350f;
+            line-height: 1.5;
+            margin: 3px 0;
+        }
+
+        .builder-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 4px solid #16a34a;
+            border-radius: 10px;
+            padding: 10px 13px;
+            margin-top: 10px;
+        }
+
+        .builder-box .sub-card-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #166534;
+            margin-bottom: 6px;
+        }
+
+        .builder-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .builder-label {
+            display: inline-block;
+            min-width: 104px;
+            flex-shrink: 0;
+            font-weight: 700;
+            color: #15803d;
+            background: #dcfce7;
+            border-radius: 6px;
+            padding: 1px 7px;
+            font-size: 12.5px;
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        .builder-val {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .word-bank-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .word-bank-chip {
+            background: #ffffff;
+            border: 1px solid #86efac;
+            color: #166534;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .locked-hint-box {
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 9px 13px;
+            margin-top: 10px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
         .modal-footer {
             padding: 16px 24px;
             border-top: 2px solid #edf2f7;
@@ -862,6 +1037,15 @@
 
             .answer-cards-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .builder-row {
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .example-zh {
+                padding-left: 0;
             }
         }
     </style>
@@ -965,7 +1149,7 @@
         <div class="answer-section-head">
             <div>
                 <h2 id="answerKeyHeading">🔑 解答區（與題目分開）</h2>
-                <p class="answer-section-note">包含 01–15 完整英文拼字、詞性、英文定義、原例句、搭配詞與造句框；學生作答時保持收合，核對時再開啟。</p>
+                <p class="answer-section-note">包含 01–15 完整英文拼字、詞性、中英文定義、3 句中英對照例句（支援 🔊 朗讀）、搭配詞、Focus Tips 與 Guided Sentence Builder；學生作答時保持收合，核對時再開啟。</p>
             </div>
             <button type="button" class="btn-toggle-answer" id="toggleAnswerKeyBtn" aria-expanded="false" onclick="toggleAnswerKeySection()">👁️ 開啟解答區（15 題）</button>
         </div>
@@ -988,15 +1172,52 @@
                 "phonicsSounds": [
                         "gloo"
                 ],
-                "definition": "a sticky substance used for sticking objects together",
+                "definition": "a sticky substance used for sticking objects together.",
+                "definitionZh": "用來把東西黏在一起的黏稠物",
                 "sentence": "The artist used glue to stick blocks together to make a wooden sculpture.",
-                "collocations": [
-                        "apply glue",
-                        "use glue",
-                        "spill glue"
+                "examples": [
+                        {
+                                "en": "The artist used glue to stick blocks together to make a wooden sculpture.",
+                                "zh": "藝術家用膠水把積木黏在一起，做成一座木雕。"
+                        },
+                        {
+                                "en": "He used glue to stick the red paper to the box and finished the model ship.",
+                                "zh": "他用膠水把紅紙黏到盒子上，完成了模型船。"
+                        },
+                        {
+                                "en": "Please do not spill glue on the table because it will stick to your books.",
+                                "zh": "請不要把膠水灑在桌上，因為它會黏到你的書。"
+                        }
                 ],
-                "sentenceFrame": "He used glue to stick the (adj.) (n.) to the (n.) and …",
+                "collocations": [
+                        "use glue",
+                        "spill glue",
+                        "apply glue"
+                ],
+                "sentenceFrame": "He used glue to stick the (adjective) (noun) to the (noun) and …",
+                "tips": [
+                        "glue is a noun here. Say the glue or some glue.",
+                        "Collocations: use glue; spill glue.",
+                        "Pattern: use glue to stick A to B."
+                ],
+                "builder": {
+                        "pattern": "He used glue to stick the (adjective) (noun) to the (noun) and …",
+                        "tryItA": "He used glue to stick the ＿＿＿＿＿＿ ＿＿＿＿＿＿ to the ＿＿＿＿＿＿.（形容詞、東西、黏到哪裡）",
+                        "tryItB": "He used glue to stick the ＿＿＿＿＿＿ ＿＿＿＿＿＿ to the ＿＿＿＿＿＿ and ＿＿＿＿＿＿.（形容詞、東西、地方、然後做了什麼）",
+                        "sampleAnswer": "He used glue to stick the red paper to the box and made a card.",
+                        "wordBank": [
+                                "paper",
+                                "box",
+                                "stick",
+                                "spill",
+                                "apply",
+                                "model"
+                        ]
+                },
                 "maskForms": [
+                        "glued",
+                        "gluing",
+                        "glues",
                         "glue"
                 ]
         },
@@ -1011,11 +1232,51 @@
                 "phonicsSounds": [
                         "brooz"
                 ],
-                "definition": "an injury appearing as a purple or dark mark on the skin",
+                "definition": "an injury appearing as a purple or dark mark on the skin.",
+                "definitionZh": "皮膚上紫色或深色的傷痕",
                 "sentence": "After falling off his skateboard, Max had a big bruise on his elbow.",
-                "collocations": [],
-                "sentenceFrame": "The (n.) got a (adj.) bruise because he tried to (v.) and …",
+                "examples": [
+                        {
+                                "en": "After falling off his skateboard, Max had a big bruise on his elbow.",
+                                "zh": "Max 從滑板上摔下來後，手肘有一大塊瘀青。"
+                        },
+                        {
+                                "en": "The boy got a dark bruise because he tried to climb the fence and slipped.",
+                                "zh": "男孩想爬圍欄卻滑下來，因此有了一塊深色瘀青。"
+                        },
+                        {
+                                "en": "A purple bruise on her knee showed where she had bumped the table yesterday.",
+                                "zh": "她膝蓋上的紫色瘀青，顯示她昨天撞到了桌子。"
+                        }
+                ],
+                "collocations": [
+                        "a big bruise",
+                        "a dark bruise"
+                ],
+                "sentenceFrame": "The (noun) got a (adjective) bruise because he tried to (verb) and …",
+                "tips": [
+                        "bruise is a noun. Say a bruise on the elbow.",
+                        "Collocations: a big bruise; a dark bruise.",
+                        "Use because to tell how the person got it."
+                ],
+                "builder": {
+                        "pattern": "The (noun) got a (adjective) bruise because he tried to (verb) and …",
+                        "tryItA": "The ＿＿＿＿＿＿ got a ＿＿＿＿＿＿ bruise because he tried to ＿＿＿＿＿＿.（誰、形容詞、動作）",
+                        "tryItB": "The ＿＿＿＿＿＿ got a ＿＿＿＿＿＿ bruise because he tried to ＿＿＿＿＿＿ and ＿＿＿＿＿＿.（誰、形容詞、動作、結果）",
+                        "sampleAnswer": "The boy got a dark bruise because he tried to skate and fell.",
+                        "wordBank": [
+                                "boy",
+                                "dark",
+                                "purple",
+                                "skate",
+                                "climb",
+                                "elbow"
+                        ]
+                },
                 "maskForms": [
+                        "bruised",
+                        "bruising",
+                        "bruises",
                         "bruise"
                 ]
         },
@@ -1030,15 +1291,51 @@
                 "phonicsSounds": [
                         "looz"
                 ],
-                "definition": "to be unable to find something",
+                "definition": "to be unable to find something.",
+                "definitionZh": "找不到某樣東西",
                 "sentence": "Luna was panicking after she lost her keys and got locked out of her car.",
+                "examples": [
+                        {
+                                "en": "Luna was panicking after she lost her keys and got locked out of her car.",
+                                "zh": "Luna 弄丟鑰匙、被鎖在車外之後，驚慌了起來。"
+                        },
+                        {
+                                "en": "Do not lose the map, or we will never be able to find the hidden harbor.",
+                                "zh": "不要弄丟地圖，否則我們永遠找不到那個隱蔽的港口。"
+                        },
+                        {
+                                "en": "The team did not want to lose the game after practicing every day for a month.",
+                                "zh": "這支隊伍每天練習了一個月，不想輸掉比賽。"
+                        }
+                ],
                 "collocations": [
                         "lose keys",
                         "lose a game",
                         "lose your mind"
                 ],
-                "sentenceFrame": "Don’t lose the (n.) or we’ll never be able to …",
+                "sentenceFrame": "Do not lose the (noun), or we will never be able to …",
+                "tips": [
+                        "lose is a verb. Past form: lost. Do not write loose.",
+                        "Collocations: lose keys; lose a game.",
+                        "Use or to warn what happens next."
+                ],
+                "builder": {
+                        "pattern": "Do not lose the (noun), or we will never be able to …",
+                        "tryItA": "Do not lose the ＿＿＿＿＿＿, or we will never be able to ＿＿＿＿＿＿.（東西、後果）",
+                        "tryItB": "She lost her ＿＿＿＿＿＿ and then she ＿＿＿＿＿＿.（弄丟的東西、後來的事）",
+                        "sampleAnswer": "Do not lose the map, or we will never be able to find the harbor.",
+                        "wordBank": [
+                                "keys",
+                                "map",
+                                "game",
+                                "harbor",
+                                "lost",
+                                "locked"
+                        ]
+                },
                 "maskForms": [
+                        "losing",
+                        "loses",
                         "lost",
                         "lose"
                 ]
@@ -1054,11 +1351,51 @@
                 "phonicsSounds": [
                         "vyoo"
                 ],
-                "definition": "what you can see from a particular place",
+                "definition": "what you can see from a particular place.",
+                "definitionZh": "從某個地方看出去的景象",
                 "sentence": "The view from the mountain top was amazing and clear in the Himalayas.",
-                "collocations": [],
-                "sentenceFrame": "From the top of the (place), we had a view of the (n.) and …",
+                "examples": [
+                        {
+                                "en": "The view from the mountain top was amazing and clear in the Himalayas.",
+                                "zh": "喜馬拉雅山山頂的景色又美又清楚。"
+                        },
+                        {
+                                "en": "From the top of the tower, we had a view of the harbor and the blue sea.",
+                                "zh": "我們從塔頂看見港口和藍色大海的景色。"
+                        },
+                        {
+                                "en": "The passengers loved the view when the airship rose above the white clouds.",
+                                "zh": "飛船升到白雲之上時，乘客很喜歡那片景色。"
+                        }
+                ],
+                "collocations": [
+                        "a clear view",
+                        "the view from the top"
+                ],
+                "sentenceFrame": "From the top of the (place), we had a view of the (noun) and …",
+                "tips": [
+                        "view is a noun here. Say a view of the sea.",
+                        "Collocations: a clear view; the view from the top.",
+                        "Use from to say where you are standing."
+                ],
+                "builder": {
+                        "pattern": "From the top of the (place), we had a view of the (noun) and …",
+                        "tryItA": "From the top of the ＿＿＿＿＿＿, we had a view of the ＿＿＿＿＿＿.（地方、看到的東西）",
+                        "tryItB": "From the top of the ＿＿＿＿＿＿, we had a view of the ＿＿＿＿＿＿ and ＿＿＿＿＿＿.（地方、兩樣景色）",
+                        "sampleAnswer": "From the top of the tower, we had a view of the harbor and the sea.",
+                        "wordBank": [
+                                "tower",
+                                "mountain",
+                                "harbor",
+                                "sea",
+                                "clouds",
+                                "amazing"
+                        ]
+                },
                 "maskForms": [
+                        "viewed",
+                        "viewing",
+                        "views",
                         "view"
                 ]
         },
@@ -1074,12 +1411,51 @@
                         "kun",
                         "fyooz"
                 ],
-                "definition": "to make someone unable to think clearly",
-                "sentence": "The magician's tricks can confuse even the smartest people.",
-                "collocations": [],
-                "sentenceFrame": "The (n.) confused the (person) by (v.ing) with the (n.).",
+                "definition": "to make someone unable to think clearly.",
+                "definitionZh": "讓人想不清楚",
+                "sentence": "The magician's tricks can confuse even the smartest people in the crowded room.",
+                "examples": [
+                        {
+                                "en": "The magician's tricks can confuse even the smartest people in the crowded room.",
+                                "zh": "魔術師的把戲即使在擁擠的房間裡，也能讓最聰明的人困惑。"
+                        },
+                        {
+                                "en": "The old map confused the sailor by mixing the old route with the new one.",
+                                "zh": "這張舊地圖把舊航線和新航線混在一起，讓水手困惑。"
+                        },
+                        {
+                                "en": "Too many signs can confuse visitors when they try to find the station at night.",
+                                "zh": "晚上找車站時，太多指標會讓遊客困惑。"
+                        }
+                ],
+                "collocations": [
+                        "confuse people",
+                        "a confusing map"
+                ],
+                "sentenceFrame": "The (noun) confused the (person) by changing the (noun).",
+                "tips": [
+                        "confuse is a verb. confused is the past form.",
+                        "Collocations: confuse people; a confusing map.",
+                        "Use by to say how someone was confused."
+                ],
+                "builder": {
+                        "pattern": "The (noun) confused the (person) by changing the (noun).",
+                        "tryItA": "The ＿＿＿＿＿＿ confused the ＿＿＿＿＿＿ with a ＿＿＿＿＿＿.（東西、誰、用什麼）",
+                        "tryItB": "The ＿＿＿＿＿＿ confused the ＿＿＿＿＿＿ by changing the ＿＿＿＿＿＿.（東西、誰、改了什麼）",
+                        "sampleAnswer": "The map confused the sailor by changing the route.",
+                        "wordBank": [
+                                "map",
+                                "sailor",
+                                "tricks",
+                                "signs",
+                                "route",
+                                "visitors"
+                        ]
+                },
                 "maskForms": [
+                        "confusing",
                         "confused",
+                        "confuses",
                         "confuse"
                 ]
         },
@@ -1094,15 +1470,52 @@
                 "phonicsSounds": [
                         "krooz"
                 ],
-                "definition": "a journey on a large ship for pleasure",
+                "definition": "a journey on a large ship for pleasure.",
+                "definitionZh": "搭大船出遊的旅程",
                 "sentence": "The family went on a cruise to explore the Caribbean islands during their summer vacation.",
-                "collocations": [
-                        "Caribbean cruise",
-                        "luxury cruise",
-                        "summer cruise"
+                "examples": [
+                        {
+                                "en": "The family went on a cruise to explore the Caribbean islands during their summer vacation.",
+                                "zh": "這家人在暑假搭郵輪，去探索加勒比海的島嶼。"
+                        },
+                        {
+                                "en": "Our class went on a summer cruise and saw bright fish and green islands.",
+                                "zh": "我們班參加了夏季郵輪旅行，看見亮色的魚和綠色島嶼。"
+                        },
+                        {
+                                "en": "A luxury cruise sailed past the coast while the band played music on the deck.",
+                                "zh": "一艘豪華郵輪駛過海岸，樂隊在甲板上演奏。"
+                        }
                 ],
-                "sentenceFrame": "The (group) went on a cruise and saw (adj.) (n.) and …",
+                "collocations": [
+                        "summer cruise",
+                        "luxury cruise",
+                        "Caribbean cruise"
+                ],
+                "sentenceFrame": "The (group) went on a cruise and saw (adjective) (noun) and …",
+                "tips": [
+                        "cruise is a noun here. Say go on a cruise.",
+                        "Collocations: summer cruise; luxury cruise.",
+                        "Use and to add what people saw."
+                ],
+                "builder": {
+                        "pattern": "The (group) went on a cruise and saw (adjective) (noun) and …",
+                        "tryItA": "The ＿＿＿＿＿＿ went on a cruise and saw ＿＿＿＿＿＿ ＿＿＿＿＿＿.（誰、形容詞、看到的東西）",
+                        "tryItB": "The ＿＿＿＿＿＿ went on a cruise and saw ＿＿＿＿＿＿ ＿＿＿＿＿＿ and ＿＿＿＿＿＿.（誰、形容詞、兩樣東西）",
+                        "sampleAnswer": "The family went on a cruise and saw bright fish and green islands.",
+                        "wordBank": [
+                                "family",
+                                "islands",
+                                "fish",
+                                "summer",
+                                "luxury",
+                                "deck"
+                        ]
+                },
                 "maskForms": [
+                        "cruising",
+                        "cruised",
+                        "cruises",
                         "cruise"
                 ]
         },
@@ -1118,11 +1531,49 @@
                         "joo",
                         "ul"
                 ],
-                "definition": "a precious stone used to decorate valuable items",
-                "sentence": "The royal crown had a big, shiny jewel in the center so it was very valuable.",
-                "collocations": [],
-                "sentenceFrame": "The (adj.) jewel was (set, placed, located, found) in the center of the (n.).",
+                "definition": "a precious stone used to decorate valuable items.",
+                "definitionZh": "用來裝飾貴重物品的寶石",
+                "sentence": "The royal crown had a big, shiny jewel in the center, so it was very valuable.",
+                "examples": [
+                        {
+                                "en": "The royal crown had a big, shiny jewel in the center, so it was very valuable.",
+                                "zh": "王冠中央有一顆又大又亮的寶石，所以非常貴重。"
+                        },
+                        {
+                                "en": "The blue jewel was set in the center of the silver crown on the red pillow.",
+                                "zh": "那顆藍色寶石鑲在紅枕頭上的銀王冠中央。"
+                        },
+                        {
+                                "en": "Guards watched the jewel because it was the most valuable stone in the palace.",
+                                "zh": "守衛看著這顆寶石，因為它是宮殿裡最貴重的石頭。"
+                        }
+                ],
+                "collocations": [
+                        "a shiny jewel",
+                        "a valuable jewel"
+                ],
+                "sentenceFrame": "The (adjective) jewel was set in the center of the (noun).",
+                "tips": [
+                        "jewel is a noun. Plural: jewels.",
+                        "Collocations: a shiny jewel; a valuable jewel.",
+                        "Say set in the center of something."
+                ],
+                "builder": {
+                        "pattern": "The (adjective) jewel was set in the center of the (noun).",
+                        "tryItA": "The ＿＿＿＿＿＿ jewel was set in the center of the ＿＿＿＿＿＿.（形容詞、物品）",
+                        "tryItB": "The ＿＿＿＿＿＿ jewel was found in the center of the ＿＿＿＿＿＿.（形容詞、物品）",
+                        "sampleAnswer": "The shiny jewel was set in the center of the crown.",
+                        "wordBank": [
+                                "shiny",
+                                "blue",
+                                "crown",
+                                "ring",
+                                "center",
+                                "valuable"
+                        ]
+                },
                 "maskForms": [
+                        "jewels",
                         "jewel"
                 ]
         },
@@ -1137,11 +1588,49 @@
                 "phonicsSounds": [
                         "floot"
                 ],
-                "definition": "a musical instrument of the woodwind family",
+                "definition": "a musical instrument of the woodwind family.",
+                "definitionZh": "木管家族的一種樂器",
                 "sentence": "The musician played a beautiful song on his silver flute at the restaurant.",
-                "collocations": [],
-                "sentenceFrame": "The (n.) played the flute so well that the (n.) began to (v.).",
+                "examples": [
+                        {
+                                "en": "The musician played a beautiful song on his silver flute at the restaurant.",
+                                "zh": "音樂家在餐廳用銀色長笛吹了一首優美的曲子。"
+                        },
+                        {
+                                "en": "The girl played the flute so well that the birds began to sing along with her.",
+                                "zh": "女孩長笛吹得很好，鳥都跟著她一起唱。"
+                        },
+                        {
+                                "en": "A clear flute song floated across the deck while the sun went down over the sea.",
+                                "zh": "太陽沉到海上時，清晰的長笛聲飄過甲板。"
+                        }
+                ],
+                "collocations": [
+                        "silver flute",
+                        "play the flute"
+                ],
+                "sentenceFrame": "The (noun) played the flute so well that the (noun) began to (verb).",
+                "tips": [
+                        "flute is a noun. Say play the flute.",
+                        "Collocations: silver flute; play the flute.",
+                        "Use so well that to show the result."
+                ],
+                "builder": {
+                        "pattern": "The (noun) played the flute so well that the (noun) began to (verb).",
+                        "tryItA": "The ＿＿＿＿＿＿ played the flute so well that the ＿＿＿＿＿＿ began to ＿＿＿＿＿＿.（誰、誰被影響、動作）",
+                        "tryItB": "The musician played a ＿＿＿＿＿＿ song on his ＿＿＿＿＿＿ flute at the ＿＿＿＿＿＿.（形容詞、形容詞、地點）",
+                        "sampleAnswer": "The girl played the flute so well that the birds began to sing.",
+                        "wordBank": [
+                                "girl",
+                                "birds",
+                                "song",
+                                "silver",
+                                "restaurant",
+                                "deck"
+                        ]
+                },
                 "maskForms": [
+                        "flutes",
                         "flute"
                 ]
         },
@@ -1156,15 +1645,50 @@
                 "phonicsSounds": [
                         "root"
                 ],
-                "definition": "a way or course taken to get from one place to another",
+                "definition": "a way or course taken to get from one place to another.",
+                "definitionZh": "從一地到另一地所走的路",
                 "sentence": "We took the quiet, scenic route to see the countryside views on our road trip.",
+                "examples": [
+                        {
+                                "en": "We took the quiet, scenic route to see the countryside views on our road trip.",
+                                "zh": "我們走安靜的風景路線，好在公路旅行中看鄉間景色。"
+                        },
+                        {
+                                "en": "They followed a narrow route that passed by the old lighthouse and the rocky beach.",
+                                "zh": "他們沿著一條窄路走，經過舊燈塔和岩石海灘。"
+                        },
+                        {
+                                "en": "The direct route was faster, but the scenic route showed more of the green hills.",
+                                "zh": "直達路線比較快，但風景路線能看到更多綠色山丘。"
+                        }
+                ],
                 "collocations": [
                         "scenic route",
-                        "dangerous route",
-                        "direct route"
+                        "direct route",
+                        "dangerous route"
                 ],
-                "sentenceFrame": "They followed a (adj.) route that passed by the (place).",
+                "sentenceFrame": "They followed a (adjective) route that passed by the (place).",
+                "tips": [
+                        "route is a noun. Say take a route or follow a route.",
+                        "Collocations: scenic route; direct route.",
+                        "Use that to describe where the route goes."
+                ],
+                "builder": {
+                        "pattern": "They followed a (adjective) route that passed by the (place).",
+                        "tryItA": "They followed a ＿＿＿＿＿＿ route that passed by the ＿＿＿＿＿＿.（形容詞、地方）",
+                        "tryItB": "We took the ＿＿＿＿＿＿ route to see the ＿＿＿＿＿＿ on our trip.（形容詞、景色）",
+                        "sampleAnswer": "They followed a quiet route that passed by the lighthouse.",
+                        "wordBank": [
+                                "scenic",
+                                "quiet",
+                                "direct",
+                                "lighthouse",
+                                "beach",
+                                "hills"
+                        ]
+                },
                 "maskForms": [
+                        "routes",
                         "route"
                 ]
         },
@@ -1180,10 +1704,47 @@
                         "kar",
                         "toon"
                 ],
-                "definition": "an animated drawing in a TV show or movie",
+                "definition": "an animated drawing in a TV show or movie.",
+                "definitionZh": "電視或電影裡的動畫圖",
                 "sentence": "The children laughed at the funny cartoons on TV about a crazy guy and an evil monkey genius.",
-                "collocations": [],
-                "sentenceFrame": "The cartoon showed a (adj.) (n.) chasing a (adj.) (n.) through the (adj.) (place).",
+                "examples": [
+                        {
+                                "en": "The children laughed at the funny cartoons on TV about a crazy guy and an evil monkey genius.",
+                                "zh": "孩子們看著電視上那個瘋子和邪惡猴子天才的搞笑卡通，笑了起來。"
+                        },
+                        {
+                                "en": "The cartoon showed a brave cat chasing a silly dog through the rainy city.",
+                                "zh": "卡通裡一隻勇敢的貓，追著一隻傻狗穿過下雨的城市。"
+                        },
+                        {
+                                "en": "We watched a short cartoon after dinner because the story made everyone laugh out loud.",
+                                "zh": "晚餐後我們看了一部短卡通，因為故事讓大家都大笑。"
+                        }
+                ],
+                "collocations": [
+                        "a funny cartoon",
+                        "watch a cartoon"
+                ],
+                "sentenceFrame": "The cartoon showed a (adjective) (noun) chasing a (adjective) (noun) through the (place).",
+                "tips": [
+                        "cartoon is a noun. Plural: cartoons.",
+                        "Collocations: a funny cartoon; watch a cartoon.",
+                        "Use because to say why people laughed."
+                ],
+                "builder": {
+                        "pattern": "The cartoon showed a (adjective) (noun) chasing a (adjective) (noun) through the (place).",
+                        "tryItA": "The cartoon showed a ＿＿＿＿＿＿ ＿＿＿＿＿＿ chasing a ＿＿＿＿＿＿.（形容詞、動物、另一個動物）",
+                        "tryItB": "The cartoon showed a ＿＿＿＿＿＿ ＿＿＿＿＿＿ chasing a ＿＿＿＿＿＿ through the ＿＿＿＿＿＿.（形容詞、動物、動物、地方）",
+                        "sampleAnswer": "The cartoon showed a brave cat chasing a silly dog through the city.",
+                        "wordBank": [
+                                "cat",
+                                "dog",
+                                "brave",
+                                "silly",
+                                "city",
+                                "funny"
+                        ]
+                },
                 "maskForms": [
                         "cartoons",
                         "cartoon"
@@ -1202,15 +1763,50 @@
                         "uh",
                         "noo"
                 ],
-                "definition": "a broad road in a town or city",
+                "definition": "a broad road in a town or city.",
+                "definitionZh": "城鎮裡寬闊的路",
                 "sentence": "The parade marched down the wide, crowded avenue to celebrate their national holiday.",
+                "examples": [
+                        {
+                                "en": "The parade marched down the wide, crowded avenue to celebrate their national holiday.",
+                                "zh": "遊行隊伍沿著又寬又擠的大街前進，慶祝國定假日。"
+                        },
+                        {
+                                "en": "We walked down the busy avenue and saw flags all around the tall buildings.",
+                                "zh": "我們走在熱鬧的大街上，看見高樓四周都是旗子。"
+                        },
+                        {
+                                "en": "Cars moved slowly along the main avenue while people waved from the sidewalks.",
+                                "zh": "人們在人行道上揮手時，車子沿著主要大街慢慢移動。"
+                        }
+                ],
                 "collocations": [
                         "wide avenue",
                         "busy avenue",
                         "main avenue"
                 ],
-                "sentenceFrame": "We walk down the (adj.) avenue and see (n.) all around the (n.).",
+                "sentenceFrame": "We walked down the (adjective) avenue and saw (noun) all around the (noun).",
+                "tips": [
+                        "avenue is a noun. Say down the avenue.",
+                        "Collocations: wide avenue; busy avenue.",
+                        "Use while to show two actions at the same time."
+                ],
+                "builder": {
+                        "pattern": "We walked down the (adjective) avenue and saw (noun) all around the (noun).",
+                        "tryItA": "We walked down the ＿＿＿＿＿＿ avenue and saw ＿＿＿＿＿＿.（形容詞、看到的東西）",
+                        "tryItB": "We walked down the ＿＿＿＿＿＿ avenue and saw ＿＿＿＿＿＿ all around the ＿＿＿＿＿＿.（形容詞、東西、周圍的東西）",
+                        "sampleAnswer": "We walked down the busy avenue and saw flags all around the buildings.",
+                        "wordBank": [
+                                "wide",
+                                "busy",
+                                "main",
+                                "flags",
+                                "buildings",
+                                "parade"
+                        ]
+                },
                 "maskForms": [
+                        "avenues",
                         "avenue"
                 ]
         },
@@ -1225,15 +1821,50 @@
                 "phonicsSounds": [
                         "yooth"
                 ],
-                "definition": "the period between childhood and adult age",
-                "sentence": "During his youth, Marco loved to play soccer with friends.",
-                "collocations": [
-                        "happy youth",
-                        "troubled youth",
-                        "early youth"
+                "definition": "the period between childhood and adult age.",
+                "definitionZh": "童年和成年之間的那段時間",
+                "sentence": "During his youth, Marco loved to play soccer with his friends every weekend.",
+                "examples": [
+                        {
+                                "en": "During his youth, Marco loved to play soccer with his friends every weekend.",
+                                "zh": "Marco 在青少年時期，每個週末都喜歡和朋友踢足球。"
+                        },
+                        {
+                                "en": "In his early youth, he once climbed a roof and then got into trouble because he slipped.",
+                                "zh": "他年少時曾爬上屋頂，後來因為滑倒而惹上麻煩。"
+                        },
+                        {
+                                "en": "She remembered her happy youth when the family spent long summers by the sea.",
+                                "zh": "她想起快樂的青少年時期，那時家人在海邊度過漫長的夏天。"
+                        }
                 ],
-                "sentenceFrame": "In his early youth, he once (v.ed) and then he got into trouble because …",
+                "collocations": [
+                        "early youth",
+                        "happy youth",
+                        "troubled youth"
+                ],
+                "sentenceFrame": "In his early youth, he once (verb) and then got into trouble because …",
+                "tips": [
+                        "youth is a noun. Say during his youth or in her youth.",
+                        "Collocations: early youth; happy youth.",
+                        "Use because to explain the trouble."
+                ],
+                "builder": {
+                        "pattern": "In his early youth, he once (verb) and then got into trouble because …",
+                        "tryItA": "In his early youth, he once ＿＿＿＿＿＿ and got into trouble.（動作）",
+                        "tryItB": "In his early youth, he once ＿＿＿＿＿＿ and got into trouble because ＿＿＿＿＿＿.（動作、原因）",
+                        "sampleAnswer": "In his early youth, he once climbed a roof and got into trouble because he slipped.",
+                        "wordBank": [
+                                "early",
+                                "happy",
+                                "soccer",
+                                "roof",
+                                "friends",
+                                "summers"
+                        ]
+                },
                 "maskForms": [
+                        "youths",
                         "youth"
                 ]
         },
@@ -1249,16 +1880,52 @@
                         "uh",
                         "soom"
                 ],
-                "definition": "to suppose to be the case without proof, to guess",
-                "sentence": "The girl made a mistake when she assumed the men would catch her.",
+                "definition": "to suppose something is true without proof; to guess.",
+                "definitionZh": "沒有證據就以為某事是真的",
+                "sentence": "The girl made a mistake when she assumed the men would catch her in time.",
+                "examples": [
+                        {
+                                "en": "The girl made a mistake when she assumed the men would catch her in time.",
+                                "zh": "女孩以為那些人會及時接住她，結果她錯了。"
+                        },
+                        {
+                                "en": "Do not assume the story is true just because the stranger said so at the door.",
+                                "zh": "不要只因為門口的陌生人這麼說，就假定故事是真的。"
+                        },
+                        {
+                                "en": "I assumed the answer was easy, but the last question was much harder than I thought.",
+                                "zh": "我以為答案很容易，但最後一題比我想的難得多。"
+                        }
+                ],
                 "collocations": [
                         "assume the worst",
-                        "assume the answer",
-                        "assume a fact"
+                        "assume a fact",
+                        "assume the answer"
                 ],
-                "sentenceFrame": "Don’t assume the (n.) is true just because the (n.) said so.",
+                "sentenceFrame": "Do not assume the (noun) is true just because the (noun) said so.",
+                "tips": [
+                        "assume is a verb. Past form: assumed.",
+                        "Collocations: assume the worst; assume a fact.",
+                        "Use just because to show a weak reason."
+                ],
+                "builder": {
+                        "pattern": "Do not assume the (noun) is true just because the (noun) said so.",
+                        "tryItA": "Do not assume the ＿＿＿＿＿＿ is true just because the ＿＿＿＿＿＿ said so.（事情、誰）",
+                        "tryItB": "She assumed the ＿＿＿＿＿＿ would ＿＿＿＿＿＿, but she was wrong.（事物、動作）",
+                        "sampleAnswer": "Do not assume the story is true just because the stranger said so.",
+                        "wordBank": [
+                                "story",
+                                "stranger",
+                                "answer",
+                                "true",
+                                "mistake",
+                                "facts"
+                        ]
+                },
                 "maskForms": [
+                        "assuming",
                         "assumed",
+                        "assumes",
                         "assume"
                 ]
         },
@@ -1275,11 +1942,49 @@
                         "pyoo",
                         "tur"
                 ],
-                "definition": "an electronic device for storing and processing data",
+                "definition": "an electronic device for storing and processing data.",
+                "definitionZh": "用來儲存和處理資料的電子裝置",
                 "sentence": "The secretary used the computer in the office to finish her project on time.",
-                "collocations": [],
-                "sentenceFrame": "She started her project about (n.) on the computer but then …",
+                "examples": [
+                        {
+                                "en": "The secretary used the computer in the office to finish her project on time.",
+                                "zh": "祕書用辦公室的電腦，準時完成了她的專題。"
+                        },
+                        {
+                                "en": "She started her project about whales on the computer, but then the power went out.",
+                                "zh": "她在電腦上開始做關於鯨魚的專題，但後來停電了。"
+                        },
+                        {
+                                "en": "The computer stored the ship's map, so the crew could check the route at night.",
+                                "zh": "電腦存著船的地圖，所以船員晚上可以核對路線。"
+                        }
+                ],
+                "collocations": [
+                        "use the computer",
+                        "start a project on the computer"
+                ],
+                "sentenceFrame": "She started her project about (noun) on the computer, but then …",
+                "tips": [
+                        "computer is a noun. Say on the computer.",
+                        "Collocations: use the computer; start a project on the computer.",
+                        "Use so to show what people could do next."
+                ],
+                "builder": {
+                        "pattern": "She started her project about (noun) on the computer, but then …",
+                        "tryItA": "She started her project about ＿＿＿＿＿＿ on the computer.（主題）",
+                        "tryItB": "She started her project about ＿＿＿＿＿＿ on the computer, but then ＿＿＿＿＿＿.（主題、後來的事）",
+                        "sampleAnswer": "She started her project about whales on the computer, but then the power went out.",
+                        "wordBank": [
+                                "project",
+                                "whales",
+                                "map",
+                                "office",
+                                "power",
+                                "route"
+                        ]
+                },
                 "maskForms": [
+                        "computers",
                         "computer"
                 ]
         },
@@ -1295,15 +2000,51 @@
                         "uh",
                         "kyooz"
                 ],
-                "definition": "to charge someone with an offense or crime",
-                "sentence": "The judge didn't want to accuse anyone without knowing all the facts.",
-                "collocations": [
-                        "rightly accuse (someone)",
-                        "falsely accuse (someone)"
+                "definition": "to charge someone with an offense or crime.",
+                "definitionZh": "說某人做了錯事或犯罪",
+                "sentence": "The judge did not want to accuse anyone without knowing all the facts first.",
+                "examples": [
+                        {
+                                "en": "The judge did not want to accuse anyone without knowing all the facts first.",
+                                "zh": "法官不想在還沒弄清所有事實之前指控任何人。"
+                        },
+                        {
+                                "en": "The guard accused the boy of taking the jewel, even though there was no proof.",
+                                "zh": "守衛指控男孩拿走寶石，即使沒有證據。"
+                        },
+                        {
+                                "en": "Do not falsely accuse a friend before you listen to the whole story carefully.",
+                                "zh": "在仔細聽完整個故事之前，不要誣告朋友。"
+                        }
                 ],
-                "sentenceFrame": "The (n.) accused the (n.) of (v.ing), even though there was no (proof, evidence, reason for it etc.).",
+                "collocations": [
+                        "falsely accuse",
+                        "rightly accuse"
+                ],
+                "sentenceFrame": "The (noun) accused the (noun) of (verb-ing), even though there was no proof.",
+                "tips": [
+                        "accuse is a verb. Say accuse someone of something.",
+                        "Collocations: falsely accuse; rightly accuse.",
+                        "Use even though when there is no proof."
+                ],
+                "builder": {
+                        "pattern": "The (noun) accused the (noun) of (verb-ing), even though there was no proof.",
+                        "tryItA": "The ＿＿＿＿＿＿ accused the ＿＿＿＿＿＿ of ＿＿＿＿＿＿.（誰、誰、做了什麼）",
+                        "tryItB": "The ＿＿＿＿＿＿ accused the ＿＿＿＿＿＿ of ＿＿＿＿＿＿, even though there was no proof.（誰、誰、動作）",
+                        "sampleAnswer": "The guard accused the boy of taking the jewel, even though there was no proof.",
+                        "wordBank": [
+                                "guard",
+                                "boy",
+                                "jewel",
+                                "proof",
+                                "judge",
+                                "facts"
+                        ]
+                },
                 "maskForms": [
+                        "accusing",
                         "accused",
+                        "accuses",
                         "accuse"
                 ]
         }
@@ -1348,6 +2089,65 @@
             return escapeHtml(text).replace(pattern, '<span class="target-highlight">$1</span>');
         }
 
+        function speakHtmlText(btn) {
+            const text = btn && btn.getAttribute("data-speak");
+            if (!text) return;
+            speakOnce(text);
+        }
+
+        function lineSpeakButton(text, label) {
+            if (!text) return "";
+            return `<button type="button" class="line-speak-btn" data-speak="${escapeHtml(text)}" onclick="speakHtmlText(this)" aria-label="${escapeHtml(label)}">🔊</button>`;
+        }
+
+        function renderExamplesHtml(w, reveal) {
+            const list = (w.examples && w.examples.length)
+                ? w.examples
+                : [{ en: w.sentence, zh: "" }];
+            const items = list.map((ex, i) => {
+                const enHtml = reveal ? highlightTargetText(ex.en, w) : maskTargetText(ex.en, w);
+                const zhHtml = ex.zh ? `<div class="example-zh">${escapeHtml(ex.zh)}</div>` : "";
+                return `
+                    <div class="example-item">
+                        <div class="example-en">
+                            ${lineSpeakButton(ex.en, "Play example " + (i + 1))}
+                            <span><span class="example-num">${i + 1}.</span>${enHtml}</span>
+                        </div>
+                        ${zhHtml}
+                    </div>
+                `;
+            }).join("");
+            return `<div class="section-block"><div class="section-block-title">📝 Examples（中英對照例句）</div><div class="examples-list">${items}</div></div>`;
+        }
+
+        function renderTipsHtml(w, reveal) {
+            if (!w.tips || !w.tips.length) return "";
+            const items = w.tips.map(tip => {
+                const txt = reveal ? highlightTargetText(tip, w) : maskTargetText(tip, w);
+                return `<div class="tip-item">• ${txt}</div>`;
+            }).join("");
+            return `<div class="tips-box"><div class="sub-card-title">💡 Focus Tips</div>${items}</div>`;
+        }
+
+        function renderBuilderHtml(w, reveal) {
+            if (!w.builder) return "";
+            const b = w.builder;
+            const fmt = (txt) => reveal ? highlightTargetText(txt, w) : maskTargetText(txt, w);
+            const bankChips = (b.wordBank || []).map(item =>
+                `<span class="word-bank-chip">${fmt(item)}</span>`
+            ).join("");
+            return `
+                <div class="builder-box">
+                    <div class="sub-card-title">✍️ Guided Sentence Builder</div>
+                    <div class="builder-row"><span class="builder-label">Pattern</span><span class="builder-val">${fmt(b.pattern)}</span></div>
+                    <div class="builder-row"><span class="builder-label">Try it A</span><span class="builder-val">${fmt(b.tryItA)}</span></div>
+                    <div class="builder-row"><span class="builder-label">Try it B</span><span class="builder-val">${fmt(b.tryItB)}</span></div>
+                    <div class="builder-row"><span class="builder-label">Sample answer</span><span class="builder-val">${lineSpeakButton(b.sampleAnswer, "Play sample answer")}${fmt(b.sampleAnswer)}</span></div>
+                    <div class="builder-row"><span class="builder-label">Word bank</span><div class="word-bank-chips">${bankChips}</div></div>
+                </div>
+            `;
+        }
+
         function renderCurrentPrompt() {
             const box = document.getElementById("currentWordDisplay");
             const peekBtn = document.getElementById("peekCurrentBtn");
@@ -1360,10 +2160,6 @@
             const w = currentWordObj;
             const showAnswer = revealCurrentWord;
             if (peekBtn) peekBtn.textContent = showAnswer ? "🙈 隱藏這題答案" : "👁️ 看這題答案";
-
-            const sentenceHtml = showAnswer
-                ? highlightTargetText(w.sentence, w)
-                : maskTargetText(w.sentence, w);
 
             const frameHtml = showAnswer
                 ? highlightTargetText(w.sentenceFrame, w)
@@ -1382,16 +2178,22 @@
                 ? `<span class="prompt-word-reveal">${escapeHtml(w.word)}</span> <span class="prompt-meta">(${escapeHtml(w.posType)}) · ${escapeHtml(w.breakdown)} ${escapeHtml(w.ipa)}</span>`
                 : `<span class="prompt-masked">______</span> <span class="prompt-meta">(${escapeHtml(w.posType)})</span>`;
 
+            const defZhHtml = w.definitionZh ? ` <span class="def-zh">（${escapeHtml(w.definitionZh)}）</span>` : "";
+
+            const extraAfterExamples = showAnswer
+                ? `${renderTipsHtml(w, true)}${renderBuilderHtml(w, true)}`
+                : `<div class="prompt-frame"><strong>Sentence Frame（造句框）：</strong>${frameHtml}</div><div class="locked-hint-box">🔒 <strong>Focus Tips</strong> 與 <strong>Guided Sentence Builder</strong> 將於點擊「👁️ 看這題答案」後顯示（避免測驗提前破題）。</div>`;
+
             box.innerHTML = `
                 <div class="prompt-header">
                     <span class="prompt-num">Question #${w.num} / ${airbornWords.length}</span>
                     <div>${headRight}</div>
                 </div>
                 <div class="prompt-line"><strong>詞性與中文：</strong>[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)}</div>
-                <div class="prompt-line"><strong>Definition：</strong>${escapeHtml(w.definition)}</div>
-                <div class="prompt-line prompt-sentence"><strong>Example：</strong>${sentenceHtml}</div>
+                <div class="prompt-line">${lineSpeakButton(w.definition, "Play definition")}<strong>Definition：</strong>${escapeHtml(w.definition)}${defZhHtml}</div>
+                ${renderExamplesHtml(w, showAnswer)}
                 ${collocHtml}
-                <div class="prompt-frame"><strong>Sentence Frame（造句框）：</strong>${frameHtml}</div>
+                ${extraAfterExamples}
             `;
         }
 
@@ -1409,8 +2211,9 @@
             if (!grid) return;
             grid.innerHTML = airbornWords.map((w, idx) => {
                 const collocHtml = (w.collocations && w.collocations.length > 0)
-                    ? `<div class="answer-detail"><strong>搭配詞：</strong><div class="colloc-chips">${w.collocations.map(c => `<span class="colloc-chip">${escapeHtml(c)}</span>`).join("")}</div></div>`
+                    ? `<div class="answer-detail"><strong>Collocations（搭配詞）：</strong><div class="colloc-chips">${w.collocations.map(c => `<span class="colloc-chip">${highlightTargetText(c, w)}</span>`).join("")}</div></div>`
                     : "";
+                const defZhHtml = w.definitionZh ? ` <span class="def-zh">（${escapeHtml(w.definitionZh)}）</span>` : "";
                 return `
                     <article class="answer-card">
                         <div class="answer-card-top">
@@ -1420,10 +2223,11 @@
                             <button type="button" class="audio-play-btn" onclick="speakByIndex(${idx})">🔊 唸一次</button>
                         </div>
                         <div class="answer-sub">[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)} · ${escapeHtml(w.breakdown)} ${escapeHtml(w.ipa)}</div>
-                        <div class="answer-detail"><strong>Definition：</strong>${escapeHtml(w.definition)}</div>
-                        <div class="answer-detail sentence"><strong>Example：</strong>${highlightTargetText(w.sentence, w)}</div>
+                        <div class="answer-detail">${lineSpeakButton(w.definition, "Play definition")}<strong>Definition：</strong>${escapeHtml(w.definition)}${defZhHtml}</div>
+                        ${renderExamplesHtml(w, true)}
                         ${collocHtml}
-                        <div class="answer-detail frame"><strong>造句框：</strong>${highlightTargetText(w.sentenceFrame, w)}</div>
+                        ${renderTipsHtml(w, true)}
+                        ${renderBuilderHtml(w, true)}
                     </article>
                 `;
             }).join("");
@@ -1877,12 +2681,17 @@
             const collocText = (wordObj.collocations && wordObj.collocations.length)
                 ? `<br><span style="font-size:15px; color:#1e40af; font-weight:normal;">🔗 搭配詞：${escapeHtml(wordObj.collocations.join(" / "))}</span>`
                 : "";
+            const defZhText = wordObj.definitionZh ? `（${escapeHtml(wordObj.definitionZh)}）` : "";
+            const firstExZh = (wordObj.examples && wordObj.examples[0] && wordObj.examples[0].zh)
+                ? `<br><span style="font-size:14px; color:#475569; font-weight:normal;">${escapeHtml(wordObj.examples[0].zh)}</span>`
+                : "";
             wordDisplay.innerHTML =
                 `${escapeHtml(wordObj.word)} <span style="font-size:22px; color:#2e7d32; font-weight:normal;">(${escapeHtml(wordObj.posType)})</span><br>` +
                 `<span style="font-size:19px; color:#666;">${escapeHtml(wordObj.breakdown)} &nbsp; ${escapeHtml(wordObj.ipa)}</span><br>` +
                 `<span style="font-size:18px; color:#2e7d32; font-weight:normal;">[${escapeHtml(wordObj.pos)}] ${escapeHtml(wordObj.translation)}</span><br>` +
-                `<span style="font-size:15px; color:#555; font-style:italic; font-weight:normal; display:inline-block; margin-top:4px;">💡 ${escapeHtml(wordObj.definition)}</span><br>` +
+                `<span style="font-size:15px; color:#555; font-style:italic; font-weight:normal; display:inline-block; margin-top:4px;">💡 ${escapeHtml(wordObj.definition)}${defZhText}</span><br>` +
                 `<span style="font-size:15px; color:#1b5e20; font-weight:normal; display:inline-block; margin-top:2px;">📝 ${escapeHtml(wordObj.sentence)}</span>` +
+                firstExZh +
                 collocText +
                 `<br><span style="font-size:14px; color:#475569; font-weight:normal;">✍️ 造句框：${escapeHtml(wordObj.sentenceFrame)}</span>`;
             await waitMs(3000);
@@ -2057,23 +2866,25 @@
                 const badgeHtml = count > 0 ? `<span class="mistake-badge">⚠️ 歷史錯過 ${count} 次</span>` : '';
                 const wordIdx = airbornWords.findIndex(item => item.num === w.num);
                 const collocLine = (w.collocations && w.collocations.length)
-                    ? `<div class="exam-item-sub">🔗 搭配詞：${escapeHtml(w.collocations.join(" / "))}</div>`
+                    ? `<div class="exam-item-sub">🔗 搭配詞：${w.collocations.map(c => highlightTargetText(c, w)).join(" / ")}</div>`
                     : "";
+                const defZhHtml = w.definitionZh ? ` <span class="def-zh">（${escapeHtml(w.definitionZh)}）</span>` : "";
                 return `
                     <div class="exam-review-item" id="reviewItem_${idx}">
                         <div class="exam-item-left">
                             <input type="checkbox" class="exam-checkbox" id="chk_${idx}" onchange="toggleMistakeCheckbox(${idx}, '${w.num}')">
-                            <div>
+                            <div style="flex:1; min-width:0;">
                                 <div class="exam-item-word">
                                     #${w.num}. ${escapeHtml(w.word)}
                                     <span style="font-size:15px; color:#718096; font-weight:normal;">(${escapeHtml(w.posType)})</span>
                                     ${badgeHtml}
                                 </div>
                                 <div class="exam-item-sub">[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)} • ${escapeHtml(w.breakdown)} ${escapeHtml(w.ipa)}</div>
-                                <div class="exam-item-sub">💡 ${escapeHtml(w.definition)}</div>
-                                <div class="exam-item-sub" style="color:#0369a1;">📝 ${highlightTargetText(w.sentence, w)}</div>
+                                <div class="exam-item-sub">${lineSpeakButton(w.definition, "Play definition")}💡 ${escapeHtml(w.definition)}${defZhHtml}</div>
+                                ${renderExamplesHtml(w, true)}
                                 ${collocLine}
-                                <div class="exam-item-sub">✍️ 造句框：${highlightTargetText(w.sentenceFrame, w)}</div>
+                                ${renderTipsHtml(w, true)}
+                                ${renderBuilderHtml(w, true)}
                             </div>
                         </div>
                         <button type="button" class="audio-play-btn" onclick="speakByIndex(${wordIdx})">🔊 唸一次</button>
@@ -2201,7 +3012,7 @@
                                         <span style="font-size:14px; color:#718096; font-weight:normal;">(${escapeHtml(w.posType)})</span>
                                         <span class="mistake-badge">❌ 累積錯過 ${count} 次</span>
                                     </div>
-                                    <div class="exam-item-sub">[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)} • 💡 ${escapeHtml(w.definition)}</div>
+                                    <div class="exam-item-sub">[${escapeHtml(w.pos)}] ${escapeHtml(w.translation)} • ${lineSpeakButton(w.definition, "Play definition")}💡 ${escapeHtml(w.definition)}${w.definitionZh ? `（${escapeHtml(w.definitionZh)}）` : ""}</div>
                                 </div>
                             </div>
                             <div style="display:flex; gap:6px;">
